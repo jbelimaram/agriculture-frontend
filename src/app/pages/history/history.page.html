@@ -1,0 +1,220 @@
+<!-- src/app/pages/history/history.page.html -->
+<div class="page-wrapper">
+  <!-- HEADER COMPOSANT (du SharedModule) -->
+  <app-header></app-header>
+
+  <!-- Contenu principal -->
+  <div class="main-content">
+    <div class="history-container">
+      <h1 class="page-title">{{ 'HISTORY.TITLE' | translate }}</h1>
+      
+      <!-- Barre de recherche -->
+      <div class="search-section">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input 
+            type="text" 
+            [(ngModel)]="searchQuery" 
+            (keyup.enter)="performSearch()"
+            [placeholder]="'HISTORY.SEARCH.PLACEHOLDER' | translate"
+            [disabled]="searchInProgress">
+          <div class="search-actions">
+            <button class="search-clear-btn" (click)="clearSearch()" *ngIf="searchQuery">
+              <i class="fas fa-times"></i>
+            </button>
+            <button class="search-btn" (click)="performSearch()" [disabled]="searchInProgress">
+              <i class="fas" [ngClass]="searchInProgress ? 'fa-spinner fa-spin' : 'fa-search'"></i>
+              {{ searchInProgress ? ('HISTORY.SEARCH.SEARCHING' | translate) : ('HISTORY.SEARCH.BUTTON' | translate) }}
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="history-controls">
+        <div class="filter-group">
+          <label for="filter-type">{{ 'HISTORY.FILTERS.TYPE' | translate }} :</label>
+          <select id="filter-type" [(ngModel)]="selectedType" (change)="applyFilters()">
+            <option value="all">{{ 'HISTORY.FILTERS.ALL_TYPES' | translate }}</option>
+            <option value="irrigation">{{ 'HISTORY.FILTERS.IRRIGATION' | translate }}</option>
+            <option value="maladie">{{ 'HISTORY.FILTERS.DISEASE' | translate }}</option>
+            <option value="rendement">{{ 'HISTORY.FILTERS.YIELD' | translate }}</option>
+            <option value="alerte">{{ 'HISTORY.FILTERS.ALERT' | translate }}</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label for="filter-date">{{ 'HISTORY.FILTERS.DATE' | translate }} :</label>
+          <select id="filter-date" [(ngModel)]="selectedDate" (change)="applyFilters()">
+            <option value="all">{{ 'HISTORY.FILTERS.ALL_DATES' | translate }}</option>
+            <option value="today">{{ 'HISTORY.FILTERS.TODAY' | translate }}</option>
+            <option value="week">{{ 'HISTORY.FILTERS.THIS_WEEK' | translate }}</option>
+            <option value="month">{{ 'HISTORY.FILTERS.THIS_MONTH' | translate }}</option>
+          </select>
+        </div>
+        
+        <button class="export-btn" (click)="exportData()">
+          <i class="fas fa-download"></i> {{ 'HISTORY.EXPORT' | translate }} ({{ filteredData.length }})
+        </button>
+      </div>
+      
+      <div class="history-table-container">
+        <table id="history-table">
+          <thead>
+            <tr>
+              <th (click)="toggleSort('date')" class="sortable">
+                <span>{{ 'HISTORY.TABLE.DATE' | translate }}</span>
+                <i class="fas {{ getSortIcon('date') }}"></i>
+              </th>
+              <th (click)="toggleSort('type')" class="sortable">
+                <span>{{ 'HISTORY.TABLE.TYPE' | translate }}</span>
+                <i class="fas {{ getSortIcon('type') }}"></i>
+              </th>
+              <th (click)="toggleSort('operation')" class="sortable">
+                <span>{{ 'HISTORY.TABLE.OPERATION' | translate }}</span>
+                <i class="fas {{ getSortIcon('operation') }}"></i>
+              </th>
+              <th (click)="toggleSort('details')" class="sortable">
+                <span>{{ 'HISTORY.TABLE.DETAILS' | translate }}</span>
+                <i class="fas {{ getSortIcon('details') }}"></i>
+              </th>
+              <th (click)="toggleSort('status')" class="sortable">
+                <span>{{ 'HISTORY.TABLE.STATUS' | translate }}</span>
+                <i class="fas {{ getSortIcon('status') }}"></i>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr *ngFor="let item of paginatedData" (click)="openDetailsModal(item)">
+              <td>{{ item.date }}</td>
+              <td>
+                <span [ngClass]="'operation-type type-' + item.type">
+                  {{ getTypeText(item.type) | translate }}
+                </span>
+              </td>
+              <td>{{ item.operationKey | translate }}</td>
+              <td class="operation-details" [title]="formatDetails(item)">{{ formatDetails(item) }}</td>
+              <td>
+                <span [ngClass]="'status status-' + item.status">
+                  {{ getStatusText(item.status) | translate }}
+                </span>
+              </td>
+            </tr>
+            <tr *ngIf="paginatedData.length === 0">
+              <td colspan="5" style="text-align: center; padding: 40px;">
+                <i class="fas fa-history" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                <p style="font-size: 16px; color: #666;">
+                  {{ 'HISTORY.NO_OPERATIONS_YET' | translate }}
+                </p>
+                <p style="font-size: 14px; color: #999; margin-top: 10px;">
+                  {{ 'HISTORY.WAITING_FOR_DATA' | translate }}
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="pagination" *ngIf="filteredData.length > 0 && totalPages > 0">
+        <div class="pagination-info">
+          {{ 'HISTORY.PAGINATION.SHOWING' | translate }} {{ getStartIndex() }} {{ 'HISTORY.PAGINATION.TO' | translate }} {{ getEndIndex() }} {{ 'HISTORY.PAGINATION.OF' | translate }} {{ filteredData.length }} {{ 'HISTORY.PAGINATION.OPERATIONS' | translate }}
+        </div>
+        
+        <div class="pagination-controls">
+          <button class="pagination-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          
+          <button class="pagination-btn" (click)="goToPage(1)" [disabled]="currentPage === 1">
+            1
+          </button>
+          
+          <span *ngIf="currentPage > 3" class="pagination-ellipsis">...</span>
+          
+          <ng-container *ngFor="let page of getPageNumbers()">
+            <button *ngIf="page > 1 && page < totalPages" 
+                    class="pagination-btn" 
+                    [class.active]="page === currentPage"
+                    (click)="goToPage(page)">
+              {{ page }}
+            </button>
+          </ng-container>
+          
+          <span *ngIf="currentPage < totalPages - 2" class="pagination-ellipsis">...</span>
+          
+          <button *ngIf="totalPages > 1" 
+                  class="pagination-btn" 
+                  (click)="goToPage(totalPages)" 
+                  [disabled]="currentPage === totalPages">
+            {{ totalPages }}
+          </button>
+          
+          <button class="pagination-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        
+        <div class="pagination-size">
+          <label>{{ 'HISTORY.PAGINATION.ROWS_PER_PAGE' | translate }} :</label>
+          <select [(ngModel)]="rowsPerPage" (change)="currentPage=1; updatePagination(); renderTable()">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER COMPOSANT (du SharedModule) -->
+  <app-footer></app-footer>
+
+  <!-- Modale des détails -->
+  <div class="details-modal" *ngIf="detailsModalOpen">
+    <div class="modal-overlay" (click)="closeDetailsModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>{{ 'HISTORY.MODAL.TITLE' | translate }}</h3>
+        <button class="close-modal" (click)="closeDetailsModal()">&times;</button>
+      </div>
+      <div class="modal-body" *ngIf="selectedItem">
+        <div class="modal-info-item">
+          <label>{{ 'HISTORY.TABLE.DATE' | translate }} :</label>
+          <span>{{ selectedItem.date }}</span>
+        </div>
+        <div class="modal-info-item">
+          <label>{{ 'HISTORY.TABLE.TYPE' | translate }} :</label>
+          <span [ngClass]="'modal-type type-' + selectedItem.type">
+            {{ getTypeText(selectedItem.type) | translate }}
+          </span>
+        </div>
+        <div class="modal-info-item">
+          <label>{{ 'HISTORY.TABLE.OPERATION' | translate }} :</label>
+          <span>{{ selectedItem.operationKey | translate }}</span>
+        </div>
+        <div class="modal-info-item">
+          <label>{{ 'HISTORY.TABLE.STATUS' | translate }} :</label>
+          <span [ngClass]="'modal-status status-' + selectedItem.status">
+            {{ getStatusText(selectedItem.status) | translate }}
+          </span>
+        </div>
+        <div class="modal-details">
+          <label>{{ 'HISTORY.MODAL.FULL_DETAILS' | translate }} :</label>
+          <p>{{ formatDetails(selectedItem) }}</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn modal-btn-close" (click)="closeDetailsModal()">
+          {{ 'HISTORY.MODAL.CLOSE' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHATBOT MODAL -->
+  <app-chatbot-modal 
+    [isOpen]="chatbotOpen"
+    [page]="'history'"
+    (closeModal)="onChatbotClose()">
+  </app-chatbot-modal>
+</div>

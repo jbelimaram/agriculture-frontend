@@ -1,0 +1,367 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+// -------------------------------------------------------------------
+// COULEURS EXACTES COMME DANS VOTRE FICHIER HTML/CSS/JS ORIGINAL
+// -------------------------------------------------------------------
+:root {
+  // Couleurs principales IDENTIQUES à votre HTML
+  --primary: #2e7d32;          /* Vert principal - EXACTEMENT comme HTML */
+  --primary-dark: #1b5e20;     /* Vert foncé - EXACTEMENT comme HTML */
+  --primary-light: #81c784;    /* Vert clair - EXACTEMENT comme HTML */
+  --secondary: #ffa000;        /* Orange secondaire - EXACTEMENT comme HTML */
+  --dark: #263238;             /* Texte foncé (anthracite) - EXACTEMENT comme HTML */
+  --light: #f5f5f5;           /* Fond clair (gris très clair) - EXACTEMENT comme HTML */
+  --danger: #d32f2f;          /* Rouge erreur - EXACTEMENT comme HTML */
+  --success: #388e3c;         /* Vert succès - EXACTEMENT comme HTML */
+  --warning: #ff9800;         /* Orange avertissement */
+  --info: #2196f3;           /* Bleu info */
+  
+  // Variables additionnelles pour cohérence
+  --card-bg: #ffffff;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --border-color: #ddd;
+  --border-radius: 8px;
+  --text-light: #ffffff;
+}
+
+// -------------------------------------------------------------------
+// VARIABLES IONIC PERSONNALISÉES POUR CORRESPONDRE AUX COULEURS HTML
+// -------------------------------------------------------------------
+:root {
+  // Couleur primaire (vert)
+  --ion-color-primary: #2e7d32;
+  --ion-color-primary-rgb: 46, 125, 50;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1b5e20;
+  --ion-color-primary-tint: #81c784;
+  
+  // Couleur secondaire (orange)
+  --ion-color-secondary: #ffa000;
+  --ion-color-secondary-rgb: 255, 160, 0;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+  --ion-color-secondary-shade: #e09000;
+  --ion-color-secondary-tint: #ffaa1a;
+  
+  // Couleurs de statut
+  --ion-color-danger: #d32f2f;
+  --ion-color-danger-rgb: 211, 47, 47;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  
+  --ion-color-success: #286c2cd6;
+  --ion-color-success-rgb: 56, 142, 60;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  
+  --ion-color-warning: #ff9800;
+  --ion-color-warning-rgb: 255, 152, 0;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  
+  // Couleurs de fond et texte
+  --ion-color-light: #f5f5f5;
+  --ion-color-medium: #9e9e9e;
+  --ion-color-dark: #263238;
+  
+  // Variables de thème
+  --ion-background-color: #f5f5f5;
+  --ion-text-color: #263238;
+  --ion-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+// -------------------------------------------------------------------
+// STYLES GLOBAUX POUR TOUTE L'APPLICATION
+// -------------------------------------------------------------------
+
+// Styles de base pour le body
+body {
+  background-color: var(--light);
+  color: var(--dark);
+  font-family: var(--ion-font-family);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+// Styles pour ion-content
+ion-content {
+  --background: var(--light);
+  --color: var(--dark);
+  font-family: var(--ion-font-family);
+}
+
+// Styles pour ion-header
+ion-header {
+  --background: var(--primary);
+  --color: white;
+}
+
+ion-toolbar {
+  --background: var(--primary);
+  --color: white;
+  
+  ion-title {
+    color: white;
+    font-weight: 600;
+  }
+}
+
+// Styles pour les cartes
+ion-card {
+  --background: white;
+  --color: var(--dark);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  margin: 16px;
+  
+  ion-card-header {
+    background-color: rgba(var(--ion-color-primary-rgb), 0.05);
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  ion-card-title {
+    color: var(--primary);
+    font-weight: 600;
+  }
+}
+
+// Styles pour les boutons
+ion-button {
+  --border-radius: 8px;
+  font-weight: 500;
+  text-transform: none;
+  
+  &.button-primary {
+    --background: var(--primary);
+    --background-hover: var(--primary-dark);
+    --color: white;
+  }
+  
+  &.button-secondary {
+    --background: var(--secondary);
+    --background-hover: #e09000;
+    --color: black;
+  }
+  
+  &.button-outline {
+    --border-color: var(--primary);
+    --color: var(--primary);
+    --background-hover: rgba(var(--ion-color-primary-rgb), 0.1);
+  }
+}
+
+// Styles pour les formulaires
+ion-item {
+  --border-color: var(--border-color);
+  --border-radius: 8px;
+  margin-bottom: 16px;
+  
+  &.item-has-focus {
+    --border-color: var(--primary);
+    --highlight-color-focused: var(--primary);
+  }
+}
+
+ion-label {
+  color: var(--dark);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+ion-input, ion-textarea {
+  --background: white;
+  --color: var(--dark);
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  
+  &.ion-focused {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+  }
+}
+
+// Styles pour les alertes et messages
+.alert-message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 8px 0;
+  
+  &.alert-success {
+    background-color: rgba(56, 142, 60, 0.1);
+    color: var(--success);
+    border: 1px solid var(--success);
+  }
+  
+  &.alert-danger {
+    background-color: rgba(211, 47, 47, 0.1);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+  }
+  
+  &.alert-warning {
+    background-color: rgba(255, 152, 0, 0.1);
+    color: var(--warning);
+    border: 1px solid var(--warning);
+  }
+  
+  &.alert-info {
+    background-color: rgba(33, 150, 243, 0.1);
+    color: var(--info);
+    border: 1px solid var(--info);
+  }
+}
+
+// -------------------------------------------------------------------
+// CLASSES UTILITAIRES POUR LES COULEURS (optionnel mais utile)
+// -------------------------------------------------------------------
+.bg-primary {
+  background-color: var(--primary) !important;
+  color: white !important;
+}
+
+.bg-primary-light {
+  background-color: var(--primary-light) !important;
+  color: var(--dark) !important;
+}
+
+.bg-secondary {
+  background-color: var(--secondary) !important;
+  color: black !important;
+}
+
+.bg-light {
+  background-color: var(--light) !important;
+  color: var(--dark) !important;
+}
+
+.bg-dark {
+  background-color: var(--dark) !important;
+  color: white !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.text-secondary {
+  color: var(--secondary) !important;
+}
+
+.text-success {
+  color: var(--success) !important;
+}
+
+.text-danger {
+  color: var(--danger) !important;
+}
+
+.text-warning {
+  color: var(--warning) !important;
+}
+
+// -------------------------------------------------------------------
+// STYLES RESPONSIVE
+// -------------------------------------------------------------------
+@media (max-width: 768px) {
+  ion-card {
+    margin: 8px;
+    border-radius: 8px;
+  }
+  
+  .auth-container {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --border-radius: 6px;
+  }
+  
+  ion-button {
+    --padding-top: 14px;
+    --padding-bottom: 14px;
+  }
+}
+
+// -------------------------------------------------------------------
+// ANIMATIONS (optionnel)
+// -------------------------------------------------------------------
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease;
+}
+
+// -------------------------------------------------------------------
+// CLASS POUR LE CHATBOT MODAL (déjà existante)
+// -------------------------------------------------------------------
+.chatbot-modal-class {
+  --width: 350px;
+  --height: 500px;
+  --max-width: 90%;
+  --max-height: 80%;
+  --border-radius: 10px;
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  
+  @media (max-width: 768px) {
+    --width: 90%;
+    right: 5%;
+  }
+}

@@ -1,0 +1,970 @@
+{
+  "COMMON": {
+    "DEMO": "Démo",
+    "LOGIN": "Se connecter",
+    "REGISTER": "S'inscrire",
+    "TRY_DEMO": "Essayer la démo",
+    "HOME": "Accueil",
+    "SERVICES": "Services",
+    "CONTACT": "Contact",
+    "PRIVACY": "Confidentialité",
+    "TERMS": "Conditions d'utilisation",
+    "OK": "OK",
+    "CLOSE": "Fermer",
+    "ACTIVATED": "ACTIVÉ",
+    "DEACTIVATED": "DÉSACTIVÉ",
+    "WARNING": "Attention",
+    "ERROR": "Erreur",
+    "LOGOUT": "Déconnexion",
+    "DETAILS": "Détails"
+  },
+  "HEADER": {
+    "LOGO": "Agri{{accent}}",
+    "LOGO_ACCENT": "Tunisie"
+  },
+  "HERO": {
+    "TITLE": "L'agriculture <span class=\"accent-text\">intelligente</span>",
+    "SUBTITLE": "Optimisez votre irrigation et boostez vos rendements avec l'IA",
+    "SOIL_MOISTURE": "Humidité sol",
+    "TEMPERATURE": "Température",
+    "PLANT_HEALTH": "Santé plantes",
+    "SUNLIGHT": "Ensoleillement",
+    "GAS_SMOKE": "Gaz et fumée"
+  },
+  "FEATURES": {
+    "TITLE": "Pourquoi nous choisir ?",
+    "SUBTITLE": "Une solution complète pour votre exploitation",
+    "PRECISION": {
+      "TITLE": "Agriculture de précision",
+      "DESC": "Optimisez chaque parcelle avec des données en temps réel"
+    },
+    "WATER": {
+      "TITLE": "Économie d'eau",
+      "DESC": "Réduisez votre consommation jusqu'à 30%"
+    },
+    "YIELD": {
+      "TITLE": "Rendements optimisés",
+      "DESC": "Augmentez votre production avec des prédictions précises"
+    },
+    "DISEASE": {
+      "TITLE": "Détection des maladies",
+      "DESC": "Identifiez les maladies avant qu'elles ne se propagent"
+    }
+  },
+  "ADVANTAGES": {
+    "TITLE": "Nos avantages",
+    "SUBTITLE": "Ce qui nous rend différents",
+    "TURNKEY": {
+      "TITLE": "Solution clé en main",
+      "DESC": "De l'installation au suivi"
+    },
+    "SUPPORT": {
+      "TITLE": "Support technique",
+      "DESC": "Équipe disponible 7j/7"
+    },
+    "TRAINING": {
+      "TITLE": "Formation incluse",
+      "DESC": "Apprenez à utiliser les outils"
+    },
+    "UPDATES": {
+      "TITLE": "Mises à jour gratuites",
+      "DESC": "Nouvelles fonctionnalités sans frais"
+    }
+  },
+  "CTA": {
+    "TITLE": "Prêt à commencer ?",
+    "SUBTITLE": "Rejoignez gratuitement la communauté AgriTunisie",
+    "TRY_DEMO": "Tester la démo",
+    "REGISTER": "S'inscrire"
+  },
+  "FOOTER": {
+    "COPYRIGHT": "© 2026 AgriTunisie",
+    "CONTACT_EMAIL": "contact@agritunisie.tn",
+    "CONTACT_PHONE": "+216 XX XXX XXX",
+    "RIGHTS_RESERVED": "Tous droits réservés",
+    "PRIVACY": "Confidentialité",
+    "TERMS": "Conditions",
+    "CONTACT": "Contact",
+    "RIGHTS": "Tous droits réservés"
+  },
+  "DEMO": {
+    "TABS": {
+      "IRRIGATION": "Irrigation",
+      "HEALTH": "Santé",
+      "YIELD": "Rendement"
+    },
+    "IRRIGATION": {
+      "TITLE": "Irrigation Intelligente",
+      "SELECT_PLOT": "Sélectionnez une parcelle",
+      "AI_DECISION": "Décision IA",
+      "ACTIVE": "IRRIGATION ACTIVÉE",
+      "INACTIVE": "IRRIGATION DÉSACTIVÉE",
+      "CONFIDENCE": "Confiance",
+      "SOIL_MOISTURE": "Humidité sol",
+      "TEMPERATURE": "Température"
+    },
+    "HEALTH": {
+      "TITLE": "Santé des Plantes",
+      "IMAGE_ANALYSIS": "Analyse par image",
+      "SIMULATE": "Simuler une analyse",
+      "ANALYZING": "Analyse en cours...",
+      "PROBABILITY": "Probabilité",
+      "TREATMENT": "Traitement",
+      "CLOSE": "Fermer",
+      "COMMON_DISEASES": "Maladies courantes"
+    },
+    "YIELD": {
+      "TITLE": "Prédiction de Rendement",
+      "PARAMETERS": "Paramètres",
+      "SOIL_PH": "pH du sol",
+      "PREDICT": "Prédire le rendement",
+      "CALCULATING": "Calcul en cours...",
+      "POTENTIAL": "Potentiel",
+      "CROPS": {
+        "WHEAT": "Blé",
+        "CORN": "Maïs",
+        "TOMATO": "Tomate",
+        "OLIVE": "Olivier",
+        "SPINACH": "Épinard",
+        "LETTUCE": "Salade"
+      },
+      "IRRIGATION": {
+        "RAIN": "Pluie seule",
+        "SPRINKLER": "Aspersion",
+        "DRIP": "Goutte-à-goutte",
+        "GRAVITY": "Gravitaire",
+        "PIVOT": "Pivot"
+      }
+    },
+    "DISEASE": {
+      "DESCRIPTION": "Description",
+      "SYMPTOMS": "Symptômes",
+      "TREATMENT": "Traitement"
+    }
+  },
+  "DASHBOARD": {
+    "WELCOME": "Bonjour, {{name}} 👋",
+    "LOGOUT": "Déconnexion",
+    "FARM_INFO": {
+      "TITLE": "Mon Exploitation",
+      "NAME": "Nom",
+      "SIZE": "Superficie",
+      "REGION": "Région",
+      "FARMER": "Agriculteur",
+      "NOT_CONFIGURED": "Non configuré",
+      "NOT_SPECIFIED": "Non spécifiée"
+    },
+    "USER": {
+      "INFO": "Informations utilisateur",
+      "NAME": "Nom",
+      "EMAIL": "Email"
+    },
+    "ACTIVE_PLOT": {
+      "TITLE": "Parcelle Active",
+      "NAME": "Nom",
+      "CROP": "Culture",
+      "AREA": "Superficie",
+      "MONITORING": "Surveillance active",
+      "ACTIVATED": "Parcelle activée"
+    },
+    "NAV": {
+      "DASHBOARD": "Tableau de bord",
+      "IRRIGATION": "Irrigation",
+      "PLANT_HEALTH": "Santé des Plantes",
+      "YIELD_PREDICTION": "Prédiction Rendement",
+      "HISTORY": "Historique",
+      "FORUM": "Forum"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifications",
+      "NO_NOTIFICATIONS": "Aucune notification"
+    },
+    "ALERTS": {
+      "TITLE": "Alertes",
+      "VIEW": "Voir",
+      "NO_ALERTS": "Aucune alerte"
+    },
+    "METRICS": {
+      "TITLE": "Métriques en Temps Réel",
+      "SOIL_MOISTURE": "Humidité Sol",
+      "TEMPERATURE": "Température",
+      "AIR_HUMIDITY": "Humidité Air",
+      "DRY": "Sec",
+      "IDEAL": "Idéal",
+      "TOO_WET": "Trop humide",
+      "THRESHOLD": "Seuil",
+      "OPTIMAL": "Optimal"
+    },
+    "IRRIGATION": {
+      "TITLE": "Irrigation Intelligente",
+      "DETAILS": "Détails IA",
+      "AI_DECISION": "Décision IA",
+      "AI_CONFIDENCE": "Confiance IA",
+      "LAST_DECISION": "Dernière décision",
+      "AI_EXPLANATION": "Explication IA",
+      "STATUS": "Statut irrigation",
+      "ACTIVE": "ACTIVÉ",
+      "INACTIVE": "DÉSACTIVÉ",
+      "DECISION": "Décision IA",
+      "CONFIDENCE": "Confiance",
+      "LAST": "Dernière décision",
+      "EXPLANATION": "Explication IA"
+    },
+    "HEALTH": {
+      "TITLE": "Santé des Plantes",
+      "ANALYZE": "Analyser une plante",
+      "ANALYSES_DONE": "Analyses effectuées",
+      "THIS_MONTH": "Ce mois",
+      "DISEASES_DETECTED": "Maladies détectées",
+      "LAST_24H": "Dernières 24h",
+      "HEALTHY_PLANTS": "Plantes saines",
+      "OUT_OF": "Sur {{total}} analysées",
+      "LAST_ANALYSIS": "Dernière analyse",
+      "NEW_ANALYSIS": "Nouvelle analyse",
+      "ANALYZE": "Analyser",
+      "ANALYSES": "Analyses",
+      "DISEASES": "Maladies",
+      "HEALTHY": "Saines"
+    },
+    "YIELD": {
+      "TITLE": "Prédiction de Rendement",
+      "CALCULATE": "Calculer le rendement",
+      "CURRENT_ESTIMATION": "Estimation actuelle",
+      "NO_PREDICTION": "Aucune prédiction disponible",
+      "CREATE_FIRST": "Créez votre première prédiction",
+      "HISTORY": "Historique",
+      "BENEFITS": "Avantages",
+      "PLOT_DETAILS": "Détails parcelle",
+      "LAST_HARVEST": "Dernière récolte",
+      "NO_DATA": "Aucune donnée disponible",
+      "ESTIMATION": "Estimation",
+      "CALCULATE": "Calculer"
+    },
+    "CHATBOT": {
+      "TITLE": "Assistant AgriSmart",
+      "PLACEHOLDER": "Posez votre question...",
+      "GREETING": "Bonjour ! Je suis votre assistant AgriSmart. Comment puis-je vous aider avec votre tableau de bord aujourd'hui ?"
+    },
+    "FOOTER": {
+      "RIGHTS": "Tous droits réservés"
+    },
+    "PARCEL": {
+      "ACTIVE": "Parcelle active",
+      "INFO": "Informations parcelle",
+      "NAME": "Nom",
+      "CROP": "Culture",
+      "AREA": "Superficie",
+      "SOIL_TYPE": "Type de sol"
+    }
+  },
+  "DISEASES": {
+    "TITLE": "Santé des Plantes",
+    "LOGOUT": "Déconnexion",
+    "NAV": {
+      "DASHBOARD": "Tableau de bord",
+      "IRRIGATION": "Irrigation",
+      "YIELD": "Rendement",
+      "HISTORY": "Historique",
+      "PLANT_HEALTH": "Santé des plantes"
+    },
+    "IMAGE_ANALYSIS": {
+      "TITLE": "Analyse par Image",
+      "TIPS": {
+        "TITLE": "Conseils pour une bonne photo",
+        "NATURAL_LIGHT": "Lumière naturelle",
+        "CLOSE_UP": "Cadrage serré",
+        "DETAILS": "Détails visibles",
+        "STABLE": "Photo stable"
+      },
+      "UPLOAD_TEXT": "Glissez-déposez une image ici ou cliquez pour sélectionner",
+      "SELECT": "Sélectionner",
+      "TAKE_PHOTO": "Prendre une photo",
+      "PREVIEW": "Aperçu de l'image",
+      "ANALYZE": "Analyser l'Image",
+      "ANALYZING": "Analyse en cours...",
+      "CANCEL": "Annuler",
+      "PROGRESS": {
+        "ANALYZING": "Analyse de l'image en cours..."
+      },
+      "RESULTS": {
+        "TITLE": "Résultats de l'Analyse",
+        "DISEASE": "Maladie Détectée",
+        "PROBABILITY": "Probabilité",
+        "TREATMENT": "Traitement Recommandé",
+        "MORE_INFO": "Plus d'Informations"
+      }
+    },
+    "KNOWLEDGE_BASE": {
+      "TITLE": "Base de Connaissances",
+      "SEARCH_PLACEHOLDER": "Rechercher une maladie, une plante ou un symptôme...",
+      "RESULTS_COUNT": "{{count}} maladie(s) trouvée(s)",
+      "FILTER_BY_PLANT": "Filtrer par plante",
+      "ALL_PLANTS": "Toutes les plantes",
+      "VIEW_DETAILS": "Voir les détails",
+      "NO_RESULTS": "Aucune maladie trouvée",
+      "RESET_FILTERS": "Réinitialiser les filtres",
+      "PREVIOUS": "Précédent",
+      "NEXT": "Suivant",
+      "PAGE": "Page"
+    },
+    "PLANTS": {
+      "TOMATO": "Tomate",
+      "POTATO": "Pomme de terre",
+      "WHEAT": "Blé",
+      "CORN": "Maïs",
+      "GRAPE": "Raisin",
+      "SPINACH": "Épinard",
+      "LETTUCE": "Salade",
+      "OLIVE": "Olivier"
+    },
+    "DETAILS": {
+      "DESCRIPTION": "Description",
+      "SYMPTOMS": "Symptômes",
+      "TREATMENT": "Traitement",
+      "PREVENTION": "Prévention"
+    },
+    "CHATBOT": {
+      "TITLE": "Assistant AgriSmart",
+      "GREETING": "Bonjour ! Je suis votre assistant AgriSmart spécialisé dans les maladies des plantes. Comment puis-je vous aider aujourd'hui ?",
+      "PLACEHOLDER": "Posez votre question sur les maladies des plantes..."
+    },
+    "CAMERA": {
+      "SWITCH": "Changer"
+    },
+    "FOOTER": {
+      "RIGHTS_RESERVED": "Tous droits réservés",
+      "PRIVACY": "Confidentialité",
+      "TERMS": "Conditions",
+      "CONTACT": "Contact"
+    }
+  },
+  "FARM_SETUP": {
+    "STEPS": {
+      "FARM_INFO": "Infos Ferme",
+      "LOCATION": "Localisation",
+      "PLOTS": "Parcelles",
+      "CROPS": "Cultures",
+      "CONFIRMATION": "Confirmation"
+    },
+    "FARM_INFO": {
+      "TITLE": "Informations de votre ferme",
+      "NAME": "Nom de la ferme",
+      "NAME_PLACEHOLDER": "Ex: Ferme du Soleil Levant",
+      "SIZE": "Superficie totale (ha)",
+      "SIZE_PLACEHOLDER": "Ex: 5.0"
+    },
+    "LOCATION": {
+      "TITLE": "Localisation de votre ferme",
+      "INSTRUCTIONS": "Localisez votre ferme sur la carte",
+      "REGION": "Région",
+      "SELECT_REGION": "Sélectionnez votre région...",
+      "LOCATE_ME": "Me localiser",
+      "SATELLITE": "Satellite",
+      "LOCATING": "Localisation...",
+      "YOUR_POSITION": "Votre position",
+      "DEFAULT_POSITION": "Position par défaut"
+    },
+    "PLOTS": {
+      "TITLE": "Configuration des parcelles",
+      "SOIL_INFO": "Le type de sol est recommandé pour une irrigation précise",
+      "MAIN_PLOT": "Parcelle principale",
+      "SECOND_PLOT": "Deuxième parcelle",
+      "THIRD_PLOT": "Troisième parcelle",
+      "NAME": "Nom de la parcelle",
+      "NAME_PLACEHOLDER": "Ex: Champ Nord, Serre 1",
+      "AREA": "Superficie (ha)",
+      "AREA_PLACEHOLDER": "Ex: 2.0",
+      "SOIL_TYPE": "Type de sol",
+      "SELECT_SOIL": "Sélectionnez le type de sol...",
+      "ADD_PLOT": "Ajouter une troisième parcelle",
+      "IRRIGATION_TYPE": "Type d'irrigation",
+      "SELECT_IRRIGATION": "Sélectionnez le type d'irrigation..."
+    },
+    "SOIL_TYPES": {
+      "CLAY": "Argileux",
+      "SANDY": "Sableux",
+      "LOAMY": "Limoneux",
+      "PEATY": "Tourbeux"
+    },
+    "IRRIGATION_TYPES": {
+      "DRIP": "Goutte-à-goutte",
+      "SPRINKLER": "Aspersion",
+      "SURFACE": "Surface"
+    },
+    "CROPS": {
+      "TITLE": "Cultures principales",
+      "INSTRUCTIONS": "Sélectionnez les cultures principales de vos parcelles",
+      "FOR_PLOT": "Pour",
+      "OLIVE": "Olivier",
+      "POTATO": "Pomme de terre",
+      "TOMATO": "Tomate",
+      "SPINACH": "Épinard",
+      "LETTUCE": "Salade",
+      "SOIL_REQUIRED": "Sélectionnez d'abord le type de sol pour choisir une culture"
+    },
+    "CONFIRMATION": {
+      "TITLE": "Configuration terminée !",
+      "SUBTITLE": "Vérifiez les informations ci-dessous",
+      "NOT_SPECIFIED": "Non spécifié",
+      "NOT_SELECTED": "Non sélectionnée",
+      "AGREE": "Je confirme que ces informations sont exactes"
+    },
+    "NAV": {
+      "PREVIOUS": "Précédent",
+      "NEXT": "Suivant",
+      "FINISH": "Terminer la configuration"
+    },
+    "CONFIGURING": "Configuration en cours...",
+    "ERRORS": {
+      "LOGIN_REQUIRED": "Veuillez d'abord vous connecter",
+      "ALREADY_CONFIGURED": "Votre ferme est déjà configurée",
+      "NAME_REQUIRED": "Le nom de la ferme est requis",
+      "SIZE_REQUIRED": "La superficie totale est requise",
+      "SIZE_POSITIVE": "La superficie doit être supérieure à 0",
+      "REGION_REQUIRED": "Veuillez sélectionner une région",
+      "TERMS_REQUIRED": "Veuillez confirmer les informations",
+      "PARCEL1_NAME_REQUIRED": "Le nom de la première parcelle est requis",
+      "PARCEL1_AREA_REQUIRED": "La superficie de la première parcelle est requise",
+      "PARCEL1_AREA_POSITIVE": "La superficie de la première parcelle doit être supérieure à 0",
+      "PARCEL1_SOIL_REQUIRED": "Le type de sol de la première parcelle est requis",
+      "PARCEL1_IRRIGATION_REQUIRED": "Le type d'irrigation de la première parcelle est requis",
+      "PARCEL2_NAME_MISSING": "La parcelle 2 a des données mais pas de nom",
+      "PARCEL2_AREA_MISSING": "La parcelle 2 a un nom mais pas de superficie",
+      "PARCEL2_AREA_POSITIVE": "La superficie de la parcelle 2 doit être supérieure à 0",
+      "PARCEL2_SOIL_REQUIRED": "Le type de sol de la parcelle 2 est requis",
+      "PARCEL2_IRRIGATION_REQUIRED": "Le type d'irrigation de la parcelle 2 est requis",
+      "PARCEL3_NAME_MISSING": "La parcelle 3 a des données mais pas de nom",
+      "PARCEL3_AREA_MISSING": "La parcelle 3 a un nom mais pas de superficie",
+      "PARCEL3_AREA_POSITIVE": "La superficie de la parcelle 3 doit être supérieure à 0",
+      "PARCEL3_SOIL_REQUIRED": "Le type de sol de la parcelle 3 est requis",
+      "PARCEL3_IRRIGATION_REQUIRED": "Le type d'irrigation de la parcelle 3 est requis",
+      "CROP_REQUIRED": "Veuillez sélectionner une culture",
+      "LOCATION_FAILED": "Impossible d'obtenir votre position",
+      "CONFIGURATION_FAILED": "Erreur lors de la configuration",
+      "SOIL_REQUIRED_FOR_CROP": "Veuillez d'abord sélectionner le type de sol"
+    },
+    "SUCCESS": {
+      "LOCATION_FOUND": "Position obtenue",
+      "CONFIGURED": "Ferme configurée avec succès !"
+    }
+  },
+  "FORUM": {
+    "LOGOUT": "Déconnexion",
+    "NAV": {
+      "DASHBOARD": "Tableau de bord",
+      "IRRIGATION": "Irrigation",
+      "YIELD": "Rendement",
+      "HISTORY": "Historique",
+      "PLANT_HEALTH": "Santé des plantes",
+      "FORUM": "Forum"
+    },
+    "WELCOME": {
+      "TITLE": "Forum Agricole Communautaire",
+      "SUBTITLE": "Échangez vos expériences, posez vos questions et obtenez des conseils d'agriculteurs"
+    },
+    "SEARCH": {
+      "PLACEHOLDER": "Rechercher un sujet...",
+      "BUTTON": "Rechercher"
+    },
+    "NEW_TOPIC": "Nouveau sujet",
+    "TESTIMONIALS": {
+      "TITLE": "Témoignages d'agriculteurs",
+      "TESTIMONIAL_1": "Ce forum m'a sauvé ma récolte de tomates cette année !",
+      "AUTHOR_1": "Karim, maraîcher à Sousse",
+      "TESTIMONIAL_2": "Grâce aux conseils partagés ici, j'ai optimisé mon irrigation de 30%.",
+      "AUTHOR_2": "Fatma, viticultrice à Bizerte"
+    },
+    "CATEGORIES": {
+      "ALL": "Tous les sujets",
+      "IRRIGATION": "Irrigation",
+      "DISEASES": "Maladies"
+    },
+    "TOPICS": {
+      "RECENT": "Sujets récents",
+      "NO_TOPICS": "Aucun sujet trouvé",
+      "REPLIES": "réponses",
+      "VIEWS": "vues",
+      "IMAGES": "images",
+      "POSTED_ON": "Publié le",
+      "SOLVED": "Résolu",
+      "UNSOLVED": "En cours",
+      "ADD_REPLY": "Ajouter une réponse",
+      "REPLY_PLACEHOLDER": "Partagez votre expérience ou conseil...",
+      "CLOSE": "Fermer",
+      "PUBLISH_REPLY": "Publier la réponse",
+      "HELPFUL": "Utile"
+    },
+    "SORT": {
+      "BY": "Trier par",
+      "RECENT": "Récents",
+      "POPULAR": "Populaires",
+      "UNSOLVED": "Non résolus"
+    },
+    "MODAL": {
+      "NEW_TOPIC": {
+        "TITLE": "Créer un nouveau sujet",
+        "TITLE_LABEL": "Titre du sujet",
+        "TITLE_PLACEHOLDER": "Ex: Problème de mildiou sur mes tomates",
+        "CATEGORY_LABEL": "Catégorie",
+        "CATEGORY_PLACEHOLDER": "-- Choisir une catégorie --",
+        "CONTENT_LABEL": "Description",
+        "CONTENT_PLACEHOLDER": "Décrivez votre problème ou question en détail...",
+        "IMAGES_LABEL": "Ajouter des images (optionnel)",
+        "SELECT_FILES": "Sélectionner des fichiers",
+        "IMAGES_HINT": "Cliquez pour sélectionner des images (max 5)",
+        "PUBLISH": "Publier"
+      }
+    },
+    "DELETE_CONFIRM": {
+      "TITLE": "Supprimer le sujet",
+      "MESSAGE": "Êtes-vous sûr de vouloir supprimer ce sujet ? Cette action est irréversible.",
+      "CONFIRM": "Supprimer",
+      "CANCEL": "Annuler"
+    },
+    "NOTIFICATIONS": {
+      "TITLE_REQUIRED": "Veuillez saisir un titre",
+      "CATEGORY_REQUIRED": "Veuillez choisir une catégorie",
+      "CONTENT_REQUIRED": "Veuillez saisir une description",
+      "TOPIC_CREATED": "Votre sujet a été publié avec succès !",
+      "TOPIC_DELETED": "Sujet supprimé avec succès",
+      "REPLY_REQUIRED": "Veuillez saisir une réponse",
+      "REPLY_ADDED": "Votre réponse a été publiée !",
+      "FEEDBACK_THANKS": "Merci pour votre retour !",
+      "LOGOUT": "Déconnexion en cours..."
+    },
+    "FOOTER": {
+      "RIGHTS_RESERVED": "Tous droits réservés",
+      "PRIVACY": "Confidentialité",
+      "TERMS": "Conditions",
+      "CONTACT": "Contact"
+    },
+    "TOPICS_DATA": {
+      "TOMATO_MILDEW": {
+        "TITLE": "Problème de mildiou sur mes tomates",
+        "EXCERPT": "Depuis une semaine, mes plants de tomates présentent des taches brunes...",
+        "CONTENT": "Depuis une semaine, mes plants de tomates présentent des taches brunes sur les feuilles. J'ai essayé un traitement au bicarbonate de soude mais sans succès. Les feuilles jaunissent et tombent. Quelqu'un a-t-il une solution naturelle efficace ? J'ai un champ de 100 plants et je commence à m'inquiéter pour ma récolte."
+      },
+      "IRRIGATION_OPTIMIZATION": {
+        "TITLE": "Optimisation du système d'irrigation",
+        "EXCERPT": "Je cherche à améliorer mon système d'arrosage pour économiser l'eau...",
+        "CONTENT": "Je cherche à améliorer mon système d'arrosage pour économiser l'eau. Actuellement j'utilise un système par aspersion mais je perds beaucoup d'eau par évaporation. Est-ce que le goutte-à-goutte est vraiment plus efficace en Tunisie avec notre climat ? Quel matériel recommandez-vous pour un champ de 2 hectares ? J'ai un budget limité mais je veux investir dans du durable."
+      },
+      "DRIP_AUTOMATION": {
+        "TITLE": "Système de goutte-à-goutte automatisé",
+        "EXCERPT": "Je souhaite automatiser mon irrigation, des conseils sur le matériel ?",
+        "CONTENT": "Je souhaite automatiser mon irrigation avec un système de goutte-à-goutte connecté. J'ai vu qu'il existe des kits avec des capteurs d'humidité du sol et des vannes automatiques. Avez-vous des retours d'expérience sur ces systèmes ? Sont-ils fiables dans notre climat chaud ? J'aimerais pouvoir contrôler l'irrigation depuis mon téléphone."
+      },
+      "CITRUS_PESTS": {
+        "TITLE": "Ravageurs sur les agrumes",
+        "EXCERPT": "Mes orangers sont attaqués par des insectes, quelle solution naturelle ?",
+        "CONTENT": "Mes orangers sont attaqués par des insectes (je pense à des cochenilles). Les feuilles sont collantes et noircissent à cause de la fumagine. J'aimerais une solution naturelle sans pesticides chimiques. Quelqu'un a-t-il déjà utilisé le savon noir ou les nématodes ? J'ai environ 50 arbres et je vois les dégâts augmenter chaque jour."
+      },
+      "SPRINKLER_ISSUE": {
+        "TITLE": "Problème d'irrigation par aspersion",
+        "EXCERPT": "Mon système d'aspersion ne couvre pas uniformément toute la parcelle...",
+        "CONTENT": "Mon système d'aspersion ne couvre pas uniformément toute la parcelle. J'ai des zones trop arrosées et d'autres pas assez, ce qui crée des inégalités de croissance. J'ai vérifié la pression (elle est à 3 bars) et les buses (elles semblent propres), tout semble normal. Est-ce un problème de conception ou d'installation ? Dois-je ajouter des arroseurs ?"
+      },
+      "VINE_FUNGUS": {
+        "TITLE": "Maladies fongiques sur vignes",
+        "EXCERPT": "Mes vignes sont atteintes par des maladies fongiques après les pluies...",
+        "CONTENT": "Mes vignes sont atteintes par des maladies fongiques après les pluies de printemps. Je vois un duvet blanc sur les grappes (probablement de l'oïdium) et des taches noires sur les feuilles. J'utilise de la bouillie bordelaise mais je cherche des alternatives moins agressives pour le sol et l'environnement. Des conseils pour des traitements biologiques ?"
+      }
+    },
+    "REPLIES_DATA": {
+      "MILDEW_GARLIC": "Pour le mildiou, essayez une décoction d'ail. Faites bouillir 100g d'ail dans 1L d'eau, laissez refroidir et pulvérisez tous les 3 jours. Ça marche très bien et c'est naturel !",
+      "MILDEW_MILK": "Moi j'utilise du lait écrémé dilué dans l'eau (1/10), ça marche bien contre les champignons. Pulvérisez tôt le matin pour éviter les brûlures.",
+      "DRIP_ADVICE": "Le goutte-à-goutte permet d'économiser jusqu'à 40% d'eau par rapport à l'aspersion. Je recommande le système X de la marque Y, très fiable et adapté à notre climat.",
+      "MULCHING": "Pensez aussi à pailler le sol pour réduire l'évaporation. Avec le goutte-à-goutte et le paillage, vous pouvez économiser jusqu'à 50% d'eau.",
+      "IOT_EXPERIENCE": "J'utilise un système connecté depuis 2 ans. Très satisfait ! Je peux tout contrôler depuis mon téléphone. Investissement rentabilisé en 2 saisons."
+    }
+  },
+  "HISTORY": {
+    "TITLE": "Historique des Opérations",
+    "LOGOUT": "Déconnexion",
+    "NAV": {
+      "DASHBOARD": "Tableau de bord",
+      "IRRIGATION": "Irrigation",
+      "HISTORY": "Historique",
+      "PLANT_HEALTH": "Santé des plantes",
+      "YIELD_PREDICTION": "Prédiction Rendement"
+    },
+    "SEARCH": {
+      "PLACEHOLDER": "Rechercher dans l'historique...",
+      "BUTTON": "Rechercher",
+      "SEARCHING": "Recherche..."
+    },
+    "FILTERS": {
+      "TYPE": "Filtrer par type",
+      "ALL_TYPES": "Tous les types",
+      "IRRIGATION": "Irrigation",
+      "DISEASE": "Détection de maladies",
+      "YIELD": "Prédiction de rendement",
+      "ALERT": "Alertes",
+      "DATE": "Filtrer par date",
+      "ALL_DATES": "Toutes dates",
+      "TODAY": "Aujourd'hui",
+      "THIS_WEEK": "Cette semaine",
+      "THIS_MONTH": "Ce mois"
+    },
+    "TABLE": {
+      "DATE": "Date",
+      "TYPE": "Type",
+      "OPERATION": "Opération",
+      "DETAILS": "Détails",
+      "STATUS": "Statut"
+    },
+    "TYPES": {
+      "IRRIGATION": "Irrigation",
+      "DISEASE": "Santé plantes",
+      "YIELD": "Prédiction rendement",
+      "ALERT": "Alerte"
+    },
+    "STATUS": {
+      "SUCCESS": "Réussi",
+      "WARNING": "Alerte",
+      "ERROR": "Erreur",
+      "INFO": "Information"
+    },
+    "NO_OPERATIONS_YET": "Aucune opération enregistrée pour le moment",
+    "WAITING_FOR_DATA": "Les opérations d'irrigation, de détection de maladies et de prédiction de rendement apparaîtront ici automatiquement",
+    "NO_RESULTS": "Aucune opération trouvée pour les filtres sélectionnés.",
+    "NO_RESULTS_FOR": "Aucun résultat trouvé pour",
+    "RESET_FILTERS": "Réinitialiser les filtres",
+    "PAGINATION": {
+      "SHOWING": "Affichage",
+      "TO": "à",
+      "OF": "sur",
+      "OPERATIONS": "opérations",
+      "ROWS_PER_PAGE": "Lignes par page"
+    },
+    "FOOTER": {
+      "RIGHTS_RESERVED": "Tous droits réservés",
+      "PRIVACY": "Confidentialité",
+      "TERMS": "Conditions",
+      "CONTACT": "Contact"
+    },
+    "MODAL": {
+      "TITLE": "Détails de l'opération",
+      "FULL_DETAILS": "Détails complets",
+      "CLOSE": "Fermer"
+    },
+    "CHATBOT": {
+      "TITLE": "Assistant AgriSmart",
+      "PLACEHOLDER": "Posez votre question sur l'historique...",
+      "GREETING": "Bonjour ! Je suis votre assistant AgriSmart. Comment puis-je vous aider avec votre historique aujourd'hui ?",
+      "DEFAULT_RESPONSE": "Je suis désolé, je ne peux pas répondre à cette question pour le moment. Mon rôle est de vous aider avec l'historique des opérations.",
+      "HISTORY_RESPONSE": "L'historique montre toutes les opérations effectuées sur votre ferme. Vous pouvez filtrer par type (irrigation, maladie, rendement, alerte) ou par date.",
+      "IRRIGATION_RESPONSE": "Les données d'irrigation montrent les arrosages programmés et manuels effectués, ainsi que les vérifications du système.",
+      "DISEASE_RESPONSE": "La section maladies montre les détections de problèmes sur vos cultures et les traitements appliqués.",
+      "YIELD_RESPONSE": "Les prédictions de rendement montrent les estimations de production pour vos cultures, basées sur les paramètres du sol, climat et pratiques culturales.",
+      "ALERT_RESPONSE": "Les alertes vous informent des événements importants comme les niveaux d'eau bas, les capteurs défaillants ou les prévisions météo critiques.",
+      "GREETING_RESPONSE": "Bonjour ! Comment puis-je vous assister concernant l'historique de vos opérations agricoles ?",
+      "THANKS_RESPONSE": "De rien ! N'hésitez pas si vous avez d'autres questions."
+    },
+    "EXPORT": "Exporter",
+    "OPERATIONS": {
+      "AUTO_IRRIGATION": "Arrosage automatique",
+      "MANUAL_IRRIGATION": "Arrosage manuel",
+      "DISEASE_DETECTION": "Détection de maladie",
+      "DISEASE_TREATMENT": "Traitement de maladie",
+      "YIELD_PREDICTION": "Prédiction de rendement",
+      "LOW_WATER_ALERT": "Niveau d'eau bas",
+      "SENSOR_FAILURE": "Capteur défaillant",
+      "WEATHER_ALERT": "Alerte météo"
+    },
+    "DETAILS": {
+      "IRRIGATION": "Durée: {{duree}}min - Volume: {{volume}}L - Parcelle: {{parcelle}}",
+      "DISEASE": "Maladie: {{maladie}} - Probabilité: {{probabilite}}% - Traitement: {{traitement}}",
+      "YIELD": "Culture: {{culture}} - Superficie: {{superficie}}ha - Rendement: {{rendement}} kg/ha - Potentiel: {{potentiel}}%",
+      "ALERT": "{{message}}"
+    }
+  },
+  "IRRIGATION": {
+    "LOGOUT": "Déconnexion",
+    "NAV": {
+      "DASHBOARD": "Tableau de bord",
+      "IRRIGATION": "Irrigation",
+      "YIELD": "Rendement",
+      "HISTORY": "Historique",
+      "PLANT_HEALTH": "Santé des plantes",
+      "FORUM": "Forum"
+    },
+    "PARCELLE": {
+      "TITLE": "Sélection de la Parcelle",
+      "SELECT": "Parcelle surveillée",
+      "CROP": "Culture",
+      "SOIL_TYPE": "Type de sol",
+      "AREA": "Superficie",
+      "DESCRIPTION": "Description",
+      "NO_PLOTS": "Aucune parcelle configurée"
+    },
+    "WEATHER": {
+      "TITLE": "Météo",
+      "LOADING": "Chargement...",
+      "FORECAST": "Prévisions 5 jours"
+    },
+    "AI": {
+      "TITLE": "Décision d'Irrigation IA",
+      "LAST_DECISION": "Dernière décision",
+      "ACTIVE": "IRRIGATION ACTIVÉE",
+      "INACTIVE": "IRRIGATION DÉSACTIVÉE",
+      "WAITING": "En attente...",
+      "CONFIDENCE": "Confiance",
+      "EXPLANATION": "Explication",
+      "FACTORS": "Facteurs",
+      "NO_DATA": "Données insuffisantes",
+      "DECISION": "Décision IA",
+      "LAST": "Dernière décision"
+    },
+    "SENSORS": {
+      "TITLE": "Capteurs",
+      "SOIL_MOISTURE": "Humidité sol",
+      "TEMPERATURE": "Température",
+      "AIR_HUMIDITY": "Humidité air",
+      "THRESHOLD": "Seuil",
+      "OPTIMAL": "Optimal"
+    },
+    "ALERTS": {
+      "TITLE": "Alertes",
+      "NO_ALERTS": "Aucune alerte",
+      "IA_ACTIVE": "Irrigation activée",
+      "IA_INACTIVE": "Irrigation désactivée"
+    },
+    "FOOTER": {
+      "PRIVACY": "Confidentialité",
+      "TERMS": "Conditions",
+      "CONTACT": "Contact"
+    },
+    "CHATBOT": {
+      "TITLE": "Assistant",
+      "PLACEHOLDER": "Votre question...",
+      "GREETING": "Bonjour ! Comment puis-je vous aider ?",
+      "DEFAULT_RESPONSE": "Je suis votre assistant irrigation."
+    }
+  },
+  "RENDEMENT": {
+    "TITLE": "Prédiction de Rendement Avancée",
+    "CROP_SELECTION": {
+      "TITLE": "Sélectionnez votre culture"
+    },
+    "CROPS": {
+      "OLIVE": "Olivier",
+      "TOMATO": "Tomate",
+      "POTATO": "Pomme de terre",
+      "SPINACH": "Épinard",
+      "LETTUCE": "Salade",
+      "BELL_PEPPER": "Poivron",
+      "ORANGE": "Orange",
+      "POMEGRANATE": "Grenade"
+    },
+    "CROP_INFO": {
+      "GROWTH_PERIOD": "Période de croissance",
+      "WATER_NEED": "Besoin en eau",
+      "TEMP_RANGE": "Température optimale",
+      "OLIVE_WATER": "Modéré",
+      "OLIVE_TEMP": "15-30°C",
+      "TOMATO_WATER": "Élevé",
+      "TOMATO_TEMP": "18-28°C",
+      "POTATO_WATER": "Modéré",
+      "POTATO_TEMP": "15-25°C",
+      "SPINACH_WATER": "Élevé",
+      "SPINACH_TEMP": "15-20°C",
+      "LETTUCE_WATER": "Élevé",
+      "LETTUCE_TEMP": "15-20°C",
+      "BELL_PEPPER_WATER": "Modéré",
+      "BELL_PEPPER_TEMP": "20-28°C",
+      "ORANGE_WATER": "Élevé",
+      "ORANGE_TEMP": "20-30°C",
+      "POMEGRANATE_WATER": "Faible",
+      "POMEGRANATE_TEMP": "20-35°C"
+    },
+    "PARAMETERS": {
+      "SOIL_PROPERTIES": "Propriétés du sol",
+      "AREA": "Superficie (hectares)",
+      "SOIL_TYPE": "Type de sol",
+      "SOIL_PH": "pH du sol",
+      "ORGANIC_MATTER": "Matière organique (%)",
+      "SOIL_NUTRIENTS": "Nutriments du sol",
+      "NITROGEN": "Azote (N) - kg/ha",
+      "PHOSPHORUS": "Phosphore (P) - kg/ha",
+      "POTASSIUM": "Potassium (K) - kg/ha",
+      "CLIMATE_CONDITIONS": "Conditions climatiques",
+      "RAINFALL": "Précipitations (annuelle)",
+      "TEMPERATURE": "Température moyenne (°C)",
+      "HUMIDITY": "Humidité relative (%)",
+      "SUNLIGHT": "Ensoleillement (h/jour)",
+      "CULTURAL_PRACTICES": "Pratiques culturales",
+      "PLANTING_DENSITY": "Densité de plantation (plants/ha)",
+      "IRRIGATION_TYPE": "Type d'irrigation",
+      "PESTICIDE_USE": "Utilisation de pesticides",
+      "CROP_ROTATION": "Rotation des cultures"
+    },
+    "SOIL_TYPES": {
+      "CLAY": "Argileux",
+      "SILTY": "Limoneux",
+      "SANDY": "Sableux",
+      "LOAMY": "Loameux"
+    },
+    "IRRIGATION_TYPES": {
+      "RAIN": "Pluie seule",
+      "GRAVITY": "Gravitaire",
+      "SPRINKLER": "Aspersion",
+      "DRIP": "Goutte-à-goutte",
+      "PIVOT": "Pivot centrale"
+    },
+    "PESTICIDE_USAGE": {
+      "NONE": "Aucun",
+      "LOW": "Faible",
+      "MODERATE": "Modérée",
+      "HIGH": "Élevée"
+    },
+    "ROTATIONS": {
+      "NONE": "Aucune",
+      "CEREAL_LEGUME": "Céréale-Légumineuse",
+      "THREE_YEAR": "Rotation triennale",
+      "COMPLEX": "Rotation complexe"
+    },
+    "PREDICT_BUTTON": "Prédire le rendement",
+    "CALCULATING": "Calcul en cours...",
+    "INFO": {
+      "SOIL_TYPE": "Le type de sol influence la rétention d'eau et des nutriments. Les sols loameux sont généralement les plus productifs.",
+      "SOIL_PH": "Le pH optimal pour la plupart des cultures est entre 6.0 et 7.0. Un pH trop acide ou trop basique limite la disponibilité des nutriments.",
+      "ORGANIC_MATTER": "La matière organique améliore la structure du sol, la rétention d'eau et fournit des nutriments. Idéalement entre 3-5%.",
+      "NITROGEN": "L'azote est essentiel pour la croissance végétative et la formation des protéines. Une carence réduit la croissance, un excès peut brûler les plantes.",
+      "PHOSPHORUS": "Le phosphore est crucial pour le développement racinaire, la floraison et la maturation. Important surtout en début de cycle.",
+      "POTASSIUM": "Le potassium améliore la résistance aux maladies et la qualité des fruits. Important pour la régulation hydrique.",
+      "RAINFALL": "Les précipitations annuelles nécessaires varient selon les cultures. Trop d'eau peut causer des maladies, trop peu nécessite une irrigation.",
+      "TEMPERATURE": "Chaque culture a une plage de température optimale. Les températures extrêmes peuvent ralentir la croissance ou endommager les plantes.",
+      "HUMIDITY": "L'humidité influence la transpiration et les maladies fongiques. Un équilibre est nécessaire pour une croissance optimale.",
+      "SUNLIGHT": "La durée d'ensoleillement quotidienne affecte la photosynthèse. La plupart des cultures nécessitent au moins 6 heures de soleil par jour.",
+      "PLANTING_DENSITY": "La densité optimale varie selon la culture et la variété. Une densité trop élevée peut réduire le rendement par compétition.",
+      "IRRIGATION_TYPE": "Le goutte-à-goutte est le plus efficace (90-95%), suivi de l'aspersion (75-85%) et du gravitaire (60-70%).",
+      "PESTICIDE_USE": "Une utilisation modérée est généralement optimale. Une utilisation excessive peut nuire à l'environnement et aux auxiliaires de culture.",
+      "CROP_ROTATION": "La rotation des cultures améliore la santé du sol, réduit les maladies et les parasites, et peut augmenter les rendements de 10-25%."
+    },
+    "RESULTS": {
+      "TITLE": "Résultats de prédiction",
+      "ESTIMATED_YIELD": "Rendement estimé",
+      "KG_PER_HA": "kg/ha",
+      "YIELD_KG_HA": "Rendement (kg/ha)",
+      "EXPORT_CSV": "Exporter en CSV",
+      "SAVE_PLACEHOLDER": "Nommez cette prédiction (ex: Champ Nord 2025)",
+      "SAVE_PREDICTION": "Enregistrer cette prédiction"
+    },
+    "CHATBOT": {
+      "TITLE": "Assistant Prédiction de Rendement IA",
+      "GREETING": "Bonjour ! Je suis votre assistant IA pour la prédiction de rendement. Je peux vous aider à comprendre les paramètres, interpréter les résultats et optimiser vos cultures.",
+      "PLACEHOLDER": "Posez votre question..."
+    }
+  },
+  "WEATHER": {
+    "DAYS": {
+      "SUN": "DIM",
+      "MON": "LUN",
+      "TUE": "MAR",
+      "WED": "MER",
+      "THU": "JEU",
+      "FRI": "VEN",
+      "SAT": "SAM"
+    }
+  },
+  "LOGIN": {
+    "WELCOME_TITLE": "Bienvenue sur AgriTunisie",
+    "WELCOME_SUBTITLE": "Plateforme d'agriculture intelligente pour une gestion optimisée de votre exploitation",
+    "TITLE": "Connexion",
+    "EMAIL": "Email",
+    "EMAIL_PLACEHOLDER": "exemple@domaine.com",
+    "PASSWORD": "Mot de passe",
+    "PASSWORD_PLACEHOLDER": "Votre mot de passe",
+    "SHOW_PASSWORD": "Afficher/masquer le mot de passe",
+    "CAPTCHA": "Vérification de sécurité",
+    "CAPTCHA_PLACEHOLDER": "Saisissez le code",
+    "CAPTCHA_HINT": "Code CAPTCHA dans la boîte grise",
+    "REFRESH_CAPTCHA": "Rafraîchir le CAPTCHA",
+    "REMEMBER_ME": "Se souvenir de moi",
+    "FORGOT_PASSWORD": "Mot de passe oublié ?",
+    "LOGIN_BUTTON": "Se connecter",
+    "LOGGING_IN": "Connexion en cours...",
+    "GOOGLE_LOGIN": "Se connecter avec Google",
+    "OR": "ou",
+    "CREATE_ACCOUNT": "Créer un compte",
+    "SECURE_CONNECTION": "Connexion sécurisée - Projet étudiant",
+    "BACK_TO_HOME": "Retour à la page d'accueil",
+    "RESET_TITLE": "Réinitialiser votre mot de passe",
+    "RESET_INSTRUCTION": "Saisissez votre adresse email pour recevoir un lien de réinitialisation.",
+    "RESET_INFO": "Le lien sera valide pendant 1 heure",
+    "SEND_LINK": "Envoyer le lien",
+    "SENDING": "Envoi en cours...",
+    "CANCEL": "Annuler",
+    "CLOSE": "Fermer",
+    "RESET_SUCCESS": "Lien envoyé à {{email}}",
+    "WARNING_REMAINING_ATTEMPTS": "Il vous reste {{count}} tentative(s).",
+    "ERRORS": {
+      "EMAIL_REQUIRED": "L'adresse email est requise",
+      "EMAIL_INVALID": "Email invalide",
+      "PASSWORD_REQUIRED": "Le mot de passe est requis",
+      "PASSWORD_MINLENGTH": "Minimum 6 caractères",
+      "CAPTCHA_REQUIRED": "Le code CAPTCHA est requis",
+      "CAPTCHA_INCORRECT": "Code CAPTCHA incorrect",
+      "TOO_MANY_ATTEMPTS": "Trop de tentatives. Rechargez la page.",
+      "INVALID_CREDENTIALS": "Email ou mot de passe incorrect",
+      "CONNECTION_ERROR": "Erreur de connexion"
+    }
+  },
+  "REGISTER": {
+    "WELCOME_TITLE": "Rejoignez AgriTunisie",
+    "WELCOME_SUBTITLE": "Optimisez la gestion de votre exploitation avec nos outils intelligents",
+    "TITLE": "Créer un compte",
+    "FIRST_NAME": "Prénom",
+    "FIRST_NAME_PLACEHOLDER": "Votre prénom",
+    "LAST_NAME": "Nom",
+    "LAST_NAME_PLACEHOLDER": "Votre nom",
+    "EMAIL": "Email",
+    "EMAIL_PLACEHOLDER": "exemple@domaine.com",
+    "PHONE": "Téléphone",
+    "PHONE_PLACEHOLDER": "+216 XX XXX XXX",
+    "PHONE_HINT": "Format: +216 22 333 444 ou 22 333 444",
+    "PASSWORD": "Mot de passe",
+    "PASSWORD_PLACEHOLDER": "8 caractères minimum",
+    "CONFIRM_PASSWORD": "Confirmer le mot de passe",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "Ressaisir le mot de passe",
+    "SHOW_PASSWORD": "Afficher/masquer le mot de passe",
+    "PASSWORD_CRITERIA": {
+      "LENGTH": "8 caractères minimum",
+      "UPPERCASE": "1 lettre majuscule",
+      "LOWERCASE": "1 lettre minuscule",
+      "NUMBER": "1 chiffre",
+      "SPECIAL": "1 caractère spécial (@$!%*?&)"
+    },
+    "TERMS_ACCEPT": "J'accepte les",
+    "TERMS_LINK": "conditions d'utilisation",
+    "PRIVACY_LINK": "politique de confidentialité",
+    "AND": "et la",
+    "TERMS_TITLE": "Conditions d'utilisation",
+    "TERMS_CONTENT": "<div style='text-align: left; padding: 10px;'><h3>Conditions Générales d'Utilisation</h3><p><strong>AgriTunisie - Plateforme d'Agriculture Intelligente</strong></p><p><strong>1. Acceptation des conditions</strong></p><p>En créant un compte, vous acceptez nos conditions.</p><p><strong>2. Description du service</strong></p><p>AgriTunisie fournit des outils d'aide à la décision pour l'agriculture.</p><p><strong>3. Compte utilisateur</strong></p><p>Vous êtes responsable de la confidentialité de votre compte.</p><p><strong>4. Données agricoles</strong></p><p>Vos données sont utilisées uniquement pour améliorer les services.</p><p><strong>5. Responsabilité</strong></p><p>AgriTunisie ne peut être tenu responsable des décisions agricoles basées sur les prédictions.</p><p><strong>Projet étudiant - Version 1.0</strong></p></div>",
+    "PRIVACY_TITLE": "Politique de confidentialité",
+    "PRIVACY_CONTENT": "<div style='text-align: left; padding: 10px;'><h3>Politique de Confidentialité</h3><p><strong>AgriTunisie respecte votre vie privée</strong></p><p><strong>1. Données collectées</strong></p><p>Nom, email, téléphone, données de ferme (parcelles, cultures).</p><p><strong>2. Utilisation des données</strong></p><p>Pour fournir et améliorer nos services agricoles.</p><p><strong>3. Protection des données</strong></p><p>Chiffrement et accès restreint à vos données.</p><p><strong>4. Vos droits</strong></p><p>Accès, modification et suppression de vos données.</p><p><strong>Contact : privacy@agritunisie.tn</strong></p></div>",
+    "ALREADY_MEMBER": "Déjà membre ?",
+    "LOGIN_LINK": "Se connecter",
+    "REGISTER_BUTTON": "S'inscrire",
+    "REGISTERING": "Création du compte...",
+    "SECURE_DATA": "Données sécurisées",
+    "SUCCESS_MESSAGE": "Compte créé avec succès !",
+    "ERRORS": {
+      "FIRST_NAME_REQUIRED": "Le prénom est requis",
+      "FIRST_NAME_MINLENGTH": "Minimum 2 caractères",
+      "LAST_NAME_REQUIRED": "Le nom est requis",
+      "LAST_NAME_MINLENGTH": "Minimum 2 caractères",
+      "EMAIL_REQUIRED": "L'email est requis",
+      "EMAIL_INVALID": "Format d'email invalide",
+      "PHONE_REQUIRED": "Le téléphone est requis",
+      "PASSWORD_REQUIRED": "Le mot de passe est requis",
+      "PASSWORD_MINLENGTH": "Minimum 8 caractères",
+      "CONFIRM_PASSWORD_REQUIRED": "La confirmation est requise",
+      "PASSWORD_MISMATCH": "Les mots de passe ne correspondent pas",
+      "TERMS_REQUIRED": "Vous devez accepter les conditions",
+      "REGISTRATION_FAILED": "Impossible de créer le compte.",
+      "CONNECTION_ERROR": "Une erreur est survenue lors de l'inscription."
+    }
+  }
+}

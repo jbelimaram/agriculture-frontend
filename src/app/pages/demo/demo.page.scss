@@ -1,0 +1,679 @@
+:host {
+  // === PALETTE PRINCIPALE (depuis page accueil) ===
+  --primary: #2E7D32;
+  --primary-light: #4CAF50;
+  --primary-dark: #1B5E20;
+  --text-dark: #2D3748;
+  --text-light: #4A5568;
+  --text-lighter: #718096;
+  --bg-light: #F7FAFC;
+  --bg-white: #FFFFFF;
+  
+  // Ombres (depuis page accueil)
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.03);
+  
+  // === EXTENSIONS POUR LA PAGE DEMO ===
+  --bg-primary: var(--bg-light);
+  --bg-secondary: #f1f5f9;
+  --bg-tertiary: #e9eef3;
+  --card-bg: var(--bg-white);
+  --card-bg-alt: #fcfcfd;
+  
+  // Texte - utilisant les variables de la page accueil
+  --text-primary: var(--text-dark);
+  --text-secondary: var(--text-light);
+  --text-muted: var(--text-lighter);
+  
+  // Bordures
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e1;
+  
+  // Accents verts
+  --green-primary: var(--primary);
+  --green-light: var(--primary-light);
+  --green-dark: var(--primary-dark);
+  --green-lighter: #9fd9b4;
+  --green-soft: #e8f3ed;
+  
+  // Accents secondaires
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+  --accent-info: #3b82f6;
+  
+  // Effets
+  --glass-effect: rgba(255, 255, 255, 0.9);
+  --blur-amount: blur(8px);
+}
+
+/* ===== HEADER STYLES ===== */
+ion-toolbar {
+  --background: var(--bg-white);
+  --border-width: 0;
+  box-shadow: var(--shadow-sm);
+  padding: 0.5rem 1rem;
+  height: 70px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  cursor: pointer;
+  white-space: nowrap;
+  
+  .accent {
+    color: var(--green-primary);
+  }
+}
+
+/* BOUTONS FR|AR À CÔTÉ DE AgriTunisie - SANS CADRE */
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-family: 'Inter', 'Tajawal', sans-serif;
+  
+  &:hover {
+    color: var(--green-primary);
+  }
+  
+  &.active {
+    color: var(--green-primary);
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.lang-separator {
+  color: var(--border-medium);
+  font-weight: 300;
+  font-size: 0.9rem;
+}
+
+/* LIENS DE NAVIGATION AU MILIEU */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  ion-button {
+    --color: var(--text-light);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-transform: none;
+    --padding-start: 1rem;
+    --padding-end: 1rem;
+    
+    &:hover {
+      --color: var(--green-primary);
+      --background: var(--green-soft);
+    }
+    
+    &.active {
+      --color: var(--green-primary);
+      --background: var(--green-soft);
+      font-weight: 600;
+    }
+    
+    ion-icon {
+      font-size: 1.1rem;
+      margin-right: 0.3rem;
+      color: var(--text-lighter);
+    }
+    
+    &:hover ion-icon {
+      color: var(--green-primary);
+    }
+    
+    &.active ion-icon {
+      color: var(--green-primary);
+    }
+  }
+}
+
+.register-btn {
+  --color: white;
+  --background: var(--green-primary);
+  font-weight: 600;
+  text-transform: none;
+  border-radius: 6px;
+  
+  &:hover {
+    --background: var(--green-dark);
+  }
+  
+  ion-icon {
+    color: white;
+  }
+}
+
+/* ===== CONTENU PRINCIPAL ===== */
+.demo-content {
+  --background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  font-family: 'Inter', 'Tajawal', sans-serif;
+  padding: 2rem;
+}
+
+.feature-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  
+  .section-icon {
+    font-size: 2.5rem;
+    color: var(--green-primary);
+  }
+  
+  .section-title {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+/* ===== FEATURE CARDS ===== */
+.feature-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--green-lighter);
+  }
+}
+
+.card-header {
+  background: var(--bg-secondary);
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  
+  .card-icon {
+    font-size: 1.4rem;
+    color: var(--green-primary);
+  }
+  
+  .card-title {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+/* ===== FORMULAIRES ===== */
+.custom-select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--border-light);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Inter', 'Tajawal', sans-serif;
+  background: white;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  
+  &:focus {
+    outline: none;
+    border-color: var(--green-primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+  }
+}
+
+/* ===== DÉCISION IRRIGATION ===== */
+.decision-card {
+  padding: 1.5rem;
+  border-radius: 10px;
+  color: white;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+  
+  h4 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  
+  p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+}
+
+.confidence-badge {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 40px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.metric-card {
+  background: var(--bg-secondary);
+  padding: 1.2rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid var(--border-light);
+  
+  .metric-icon {
+    font-size: 1.5rem;
+    color: var(--green-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .metric-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+  
+  .metric-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+}
+
+/* ===== SANTÉ ===== */
+.action-btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--green-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:hover:not(:disabled) {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  ion-icon {
+    font-size: 1.2rem;
+  }
+}
+
+.analysis-result {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  background: var(--bg-light);
+  border-radius: 8px;
+  border-left: 4px solid var(--green-primary);
+  
+  h4 {
+    color: var(--green-dark);
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .plant-name {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  
+  .probability-bar {
+    height: 8px;
+    background: var(--border-light);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+    
+    .probability-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-light), var(--green-primary));
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+  }
+  
+  .probability-text {
+    color: var(--green-primary);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  
+  .treatment-text {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+}
+
+.reset-btn {
+  padding: 0.5rem 1rem;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: var(--bg-light);
+    color: var(--accent-danger);
+    border-color: var(--accent-danger);
+  }
+}
+
+.diseases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.disease-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: var(--bg-light);
+    border-color: var(--green-lighter);
+    transform: translateX(5px);
+  }
+  
+  .disease-info {
+    h4 {
+      color: var(--text-primary);
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+    
+    p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.severity-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 40px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ===== RENDEMENT ===== */
+.range-container {
+  margin-bottom: 1.5rem;
+  
+  label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.custom-range {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  background: var(--border-light);
+  border-radius: 3px;
+  outline: none;
+  
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--green-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    
+    &:hover {
+      transform: scale(1.2);
+      background: var(--green-dark);
+    }
+  }
+}
+
+.result-card {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, var(--green-soft), white);
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid var(--border-light);
+  
+  .result-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green-primary);
+    margin-bottom: 0.3rem;
+    
+    small {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+  }
+  
+  .result-potential {
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+}
+
+/* ===== SUPPORT RTL ===== */
+:host-context([dir="rtl"]) {
+  .header-left {
+    flex-direction: row-reverse;
+  }
+  
+  .nav-links ion-button ion-icon {
+    margin-right: 0;
+    margin-left: 0.3rem;
+  }
+  
+  .analysis-result {
+    border-left: none;
+    border-right: 4px solid var(--green-primary);
+  }
+  
+  .disease-item:hover {
+    transform: translateX(-5px);
+  }
+  
+  .card-header {
+    flex-direction: row-reverse;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .header-content {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0.5rem 0;
+  }
+  
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin: 0.5rem 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .demo-content {
+    padding: 1rem;
+  }
+  
+  .section-header {
+    .section-icon {
+      font-size: 2rem;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .disease-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .severity-badge {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .decision-card {
+    padding: 1rem;
+    
+    h4 {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .metric-card {
+    .metric-value {
+      font-size: 1.2rem;
+    }
+  }
+}
+
+/* Animation pour l'apparition des résultats */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results-section {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Styles pour le scroll */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--green-lighter);
+  border-radius: 3px;
+  border: 1px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-primary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-lighter) var(--bg-primary);
+}

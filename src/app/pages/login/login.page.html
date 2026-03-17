@@ -1,0 +1,186 @@
+<ion-content>
+  <div class="auth-container">
+    <!-- Carte unique au milieu -->
+    <div class="auth-card">
+      
+      <!-- Partie gauche : Logo et branding - SANS GREEN -->
+      <div class="brand-section">
+        <div class="brand-content">
+          <img src="assets/photos/logo.png" alt="AgriTunisie" class="logo" 
+               loading="lazy" (error)="handleImageError($event)">
+          <h1>Agri<span class="tunisie">Tunisie</span></h1>
+          <!-- SUPPRIMÉ : <div class="green-tag">GREEN</div> -->
+        </div>
+      </div>
+
+      <!-- Partie droite : Formulaire -->
+      <div class="form-section">
+        <!-- Header avec titre et boutons FR|AR -->
+        <div class="form-header">
+          <h2><ion-icon name="log-in-outline"></ion-icon> {{ 'LOGIN.TITLE' | translate }}</h2>
+          
+          <!-- BOUTONS DE TRADUCTION APRÈS LE TITRE -->
+          <div class="language-selector">
+            <button class="lang-btn" 
+                    [class.active]="currentLang === 'fr'" 
+                    (click)="changeLanguage('fr')">
+              FR
+            </button>
+            <span class="lang-sep">|</span>
+            <button class="lang-btn" 
+                    [class.active]="currentLang === 'ar'" 
+                    (click)="changeLanguage('ar')">
+              AR
+            </button>
+          </div>
+        </div>
+        
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+          <!-- Erreur générale -->
+          <div class="error-message" *ngIf="formError">
+            <ion-icon name="alert-circle-outline"></ion-icon> {{ formError }}
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">{{ 'LOGIN.EMAIL' | translate }}</label>
+            <input type="email" id="email" formControlName="email" 
+                   placeholder="exemple@domaine.com" 
+                   [class.invalid]="emailInvalid">
+            <div class="error-message" *ngIf="emailInvalid">
+              {{ emailError }}
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="form-group">
+            <label for="password">{{ 'LOGIN.PASSWORD' | translate }}</label>
+            <div class="password-container">
+              <input [type]="showPassword ? 'text' : 'password'" id="password" 
+                     formControlName="password" 
+                     placeholder="Votre mot de passe"
+                     [class.invalid]="passwordInvalid">
+              <button type="button" class="toggle-password" (click)="togglePassword()">
+                <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+              </button>
+            </div>
+            <div class="error-message" *ngIf="passwordInvalid">
+              {{ passwordError }}
+            </div>
+          </div>
+
+          <!-- CAPTCHA - SUR UNE SEULE LIGNE -->
+          <div class="form-group">
+            <label for="captchaInput">{{ 'LOGIN.CAPTCHA' | translate }}</label>
+            <div class="captcha-row">
+              <div class="captcha-code">{{ captchaCode }}</div>
+              <button type="button" class="refresh-captcha" (click)="refreshCaptcha()">
+                <ion-icon name="refresh-outline"></ion-icon>
+              </button>
+              <input type="text" id="captchaInput" formControlName="captcha" 
+                     placeholder="Saisissez le code"
+                     [class.invalid]="captchaInvalid">
+            </div>
+            <div class="error-message" *ngIf="captchaInvalid">
+              {{ captchaError }}
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div class="form-footer">
+            <label class="remember-me">
+              <input type="checkbox" formControlName="remember">
+              <span>{{ 'LOGIN.REMEMBER_ME' | translate }}</span>
+            </label>
+            <a href="#" class="forgot-link" (click)="openResetModal($event)">
+              {{ 'LOGIN.FORGOT_PASSWORD' | translate }}
+            </a>
+          </div>
+
+          <!-- Bouton connexion -->
+          <button type="submit" class="btn-primary" [disabled]="loginForm.invalid || isLoading">
+            <ion-spinner *ngIf="isLoading" name="dots" class="btn-spinner"></ion-spinner>
+            <span *ngIf="!isLoading">{{ 'LOGIN.LOGIN_BUTTON' | translate }}</span>
+            <span *ngIf="isLoading">{{ 'LOGIN.LOGGING_IN' | translate }}</span>
+          </button>
+
+          <!-- BOUTON GOOGLE -->
+          <div class="google-login-container">
+            <button type="button" class="google-btn" (click)="signInWithGoogle()" [disabled]="isLoading">
+              <ion-icon name="logo-google"></ion-icon>
+              <span>{{ 'LOGIN.GOOGLE_LOGIN' | translate }}</span>
+            </button>
+          </div>
+
+          <!-- BOUTON CRÉER UN COMPTE -->
+          <div class="register-container">
+            <button type="button" class="register-btn" (click)="goToRegister()" [disabled]="isLoading">
+              <ion-icon name="person-add-outline"></ion-icon>
+              <span>{{ 'LOGIN.CREATE_ACCOUNT' | translate }}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RÉINITIALISATION MOT DE PASSE -->
+  <div id="resetPasswordModal" class="modal" [class.active]="showResetModal" role="dialog" 
+       aria-modal="true" aria-labelledby="modal-title" [attr.aria-hidden]="!showResetModal">
+    <div class="modal-overlay" (click)="closeResetModal()" tabindex="-1">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="modal-title"><ion-icon name="mail-outline"></ion-icon> {{ 'LOGIN.RESET_TITLE' | translate }}</h3>
+          <button type="button" class="close-modal" (click)="closeResetModal()" 
+                  [attr.aria-label]="('LOGIN.CLOSE' | translate)">
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>{{ 'LOGIN.RESET_INSTRUCTION' | translate }}</p>
+          
+          <!-- Info sécurité -->
+          <div class="reset-info">
+            <ion-icon name="information-circle-outline"></ion-icon>
+            <small>{{ 'LOGIN.RESET_INFO' | translate }}</small>
+          </div>
+          
+          <form [formGroup]="resetForm" (ngSubmit)="onResetSubmit()" novalidate>
+            <div class="form-group">
+              <label for="resetEmail">
+                <ion-icon name="mail-outline"></ion-icon> {{ 'LOGIN.EMAIL' | translate }}
+              </label>
+              <input type="email" id="resetEmail" formControlName="email" 
+                     [placeholder]="'LOGIN.EMAIL_PLACEHOLDER' | translate" required>
+              <div id="reset-email-error" class="error-message" aria-live="assertive" 
+                   *ngIf="resetForm.get('email')?.invalid && resetForm.get('email')?.touched">
+                <ion-icon name="alert-circle-outline"></ion-icon> {{ getEmailError() }}
+              </div>
+            </div>
+            
+            <!-- Message succès -->
+            <div id="reset-success" class="success-message" aria-live="assertive" 
+                 [style.display]="resetSuccess ? 'flex' : 'none'">
+              <ion-icon name="checkmark-circle-outline"></ion-icon> 
+              <span>{{ successMessage }}</span>
+            </div>
+            
+            <!-- Boutons -->
+            <div class="modal-actions">
+              <button type="submit" class="btn-primary" [disabled]="isResetting">
+                <ion-spinner *ngIf="isResetting" name="dots" class="btn-spinner"></ion-spinner>
+                <ion-icon *ngIf="!isResetting" name="paper-plane-outline"></ion-icon> 
+                <span>
+                  {{ isResetting ? ('LOGIN.SENDING' | translate) : ('LOGIN.SEND_LINK' | translate) }}
+                </span>
+              </button>
+              <button type="button" class="btn-secondary" (click)="closeResetModal()">
+                {{ 'LOGIN.CANCEL' | translate }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

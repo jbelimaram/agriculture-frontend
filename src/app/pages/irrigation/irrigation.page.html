@@ -1,0 +1,193 @@
+<!-- src/app/pages/irrigation/irrigation.page.html -->
+<div class="page-wrapper">
+  <!-- HEADER COMPOSANT -->
+  <app-header></app-header>
+
+  <div class="irrigation-container">
+    
+    <!-- SECTION HAUT (parcelle + météo) -->
+    <div class="top-section">
+      <!-- Carte de sélection de parcelle - COMPLÈTEMENT VIDÉE -->
+      <div class="parcelle-selector-card">
+        <h3><i class="fas fa-map"></i> {{ 'IRRIGATION.PARCELLE.TITLE' | translate }}</h3>
+        
+        <div class="selector-container">
+          <label for="parcelle-select">{{ 'IRRIGATION.PARCELLE.SELECT' | translate }} :</label>
+          <select id="parcelle-select" 
+                  [(ngModel)]="selectedParcelle" 
+                  (change)="onParcelleChange()"
+                  class="parcelle-dropdown">
+            <!-- AUCUNE OPTION DE PARCELLE - complètement vide -->
+            <option value="" disabled selected>
+              {{ 'IRRIGATION.PARCELLE.NO_PLOTS' | translate }}
+            </option>
+          </select>
+        </div>
+        
+        <!-- AUCUNE INFORMATION DE PARCELLE -->
+      </div>
+
+      <!-- Carte météo -->
+      <div class="weather-card" *ngIf="weatherData; else weatherLoading">
+        <div class="weather-current">
+          <div class="weather-main">
+            <img [src]="'https://openweathermap.org/img/wn/' + weatherData.icon + '@2x.png'" 
+                 [alt]="weatherData.description">
+            <div>
+              <div class="weather-temp">{{weatherData.temp}}°C</div>
+              <div class="weather-desc">{{weatherData.description}}</div>
+            </div>
+          </div>
+          <div class="weather-location">
+            <i class="fas fa-map-marker-alt"></i> {{weatherData.city}}
+          </div>
+          <div class="weather-details">
+            <div class="weather-detail">
+              <i class="fas fa-droplet"></i>
+              <span>{{weatherData.humidity}}%</span>
+            </div>
+            <div class="weather-detail">
+              <i class="fas fa-wind"></i>
+              <span>{{weatherData.wind}} km/h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRÉVISIONS 5 JOURS - CORRIGÉ -->
+        <div class="weather-forecast" *ngIf="forecastData">
+          <h4>{{ 'IRRIGATION.WEATHER.FORECAST' | translate }}</h4>
+          <div class="forecast-grid">
+            <div *ngFor="let day of forecastData" class="forecast-day">
+              <div class="forecast-date">{{ getTranslatedDay(day.date) }}</div>
+              <img [src]="'https://openweathermap.org/img/wn/' + day.icon + '.png'" [alt]="day.description">
+              <div class="forecast-temp">{{day.temp}}°</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ng-template #weatherLoading>
+        <div class="weather-card loading">
+          <i class="fas fa-spinner fa-spin"></i> {{ 'IRRIGATION.WEATHER.LOADING' | translate }}
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- SECTION DÉCISION IA - CORRIGÉE SANS [object Object] -->
+    <div class="ai-decision-section">
+      <div class="ai-decision-card">
+        <div class="ai-header">
+          <h2><i class="fas fa-brain"></i> {{ 'IRRIGATION.AI.TITLE' | translate }}</h2>
+          <span class="ai-timestamp" *ngIf="lastDecisionTime">
+            {{ 'IRRIGATION.AI.LAST_DECISION' | translate }}: {{lastDecisionTime | date:'HH:mm'}}
+          </span>
+        </div>
+        
+        <div class="ai-status-main">
+          <div class="ai-state-indicator" [ngClass]="{'ai-on': irrigationDecision === true, 'ai-off': irrigationDecision === false}">
+            <div class="ai-state-icon">
+              <i class="fas" [ngClass]="irrigationDecision === true ? 'fa-toggle-on' : 'fa-toggle-off'"></i>
+            </div>
+            <div class="ai-state-text">
+              <h3>{{ getIrrigationStateText() }}</h3>
+              <p class="ai-confidence" *ngIf="aiConfidence !== null">
+                <i class="fas fa-chart-line"></i> {{ 'IRRIGATION.AI.CONFIDENCE' | translate }}: {{aiConfidence}}%
+              </p>
+            </div>
+          </div>
+          
+          <div class="ai-explanation-box">
+            <h4><i class="fas fa-info-circle"></i> {{ 'IRRIGATION.AI.EXPLANATION' | translate }}</h4>
+            <p>{{ getDecisionExplanation() }}</p>
+          </div>
+        </div>
+        
+        <div class="ai-factors">
+          <h4><i class="fas fa-calculator"></i> {{ 'IRRIGATION.AI.FACTORS' | translate }}</h4>
+          <div class="factors-grid">
+            <div class="factor">
+              <span class="factor-label">{{ 'IRRIGATION.SENSORS.SOIL_MOISTURE' | translate }}</span>
+              <span class="factor-value">--</span>
+            </div>
+            <div class="factor">
+              <span class="factor-label">{{ 'IRRIGATION.SENSORS.TEMPERATURE' | translate }}</span>
+              <span class="factor-value">--</span>
+            </div>
+            <div class="factor">
+              <span class="factor-label">{{ 'IRRIGATION.SENSORS.AIR_HUMIDITY' | translate }}</span>
+              <span class="factor-value">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grille des capteurs - SANS AUCUNE DONNÉE -->
+    <div class="sensors-section">
+      <h2><i class="fas fa-microchip"></i> {{ 'IRRIGATION.SENSORS.TITLE' | translate }}</h2>
+      <div class="sensors-grid">
+        
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-tint"></i> {{ 'IRRIGATION.SENSORS.SOIL_MOISTURE' | translate }}</h3>
+            <!-- AUCUNE VALEUR AFFICHÉE -->
+          </div>
+          <div class="chart-container">
+            <canvas #soilMoistureChart></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-thermometer-half"></i> {{ 'IRRIGATION.SENSORS.TEMPERATURE' | translate }}</h3>
+            <!-- AUCUNE VALEUR AFFICHÉE -->
+          </div>
+          <div class="chart-container">
+            <canvas #temperatureChart></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-cloud"></i> {{ 'IRRIGATION.SENSORS.AIR_HUMIDITY' | translate }}</h3>
+            <!-- AUCUNE VALEUR AFFICHÉE -->
+          </div>
+          <div class="chart-container">
+            <canvas #airHumidityChart></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section alertes -->
+    <div class="alerts-section">
+      <h2><i class="fas fa-exclamation-triangle"></i> {{ 'IRRIGATION.ALERTS.TITLE' | translate }}</h2>
+      <div class="alerts-container">
+        <div *ngFor="let alert of alerts" class="alert" [ngClass]="'alert-' + alert.priority">
+          <div class="alert-icon">
+            <i class="fas" [ngClass]="getAlertIcon(alert.priority)"></i>
+          </div>
+          <div class="alert-content">
+            <div class="alert-title">{{alert.title}}</div>
+            <div class="alert-message">{{alert.message}}</div>
+            <div class="alert-time">{{alert.timestamp | date:'HH:mm'}}</div>
+          </div>
+        </div>
+        <div *ngIf="alerts.length === 0" class="no-alerts">
+          <i class="fas fa-check-circle"></i>
+          <p>{{ 'IRRIGATION.ALERTS.NO_ALERTS' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER COMPOSANT -->
+  <app-footer></app-footer>
+
+  <!-- CHATBOT MODAL -->
+  <app-chatbot-modal 
+    [isOpen]="chatbotOpen"
+    [page]="'irrigation'"
+    (closeModal)="onChatbotClose()">
+  </app-chatbot-modal>
+</div>

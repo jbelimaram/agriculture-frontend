@@ -1,0 +1,398 @@
+<!-- Header avec le même style que app-header -->
+<header class="accueil-header">
+  <div class="header-container">
+    <!-- Logo uniquement (sans sélecteur de langue) -->
+    <div class="header-left">
+      <span class="logo-text">Agri<span class="accent">Tunisie</span></span>
+    </div>
+
+    <!-- Navigation admin avec boxes comme dans header -->
+    <nav class="nav-links">
+      <a (click)="setActiveTab('dashboard')" [class.active]="activeTab === 'dashboard'">
+        <i class="fas fa-chart-pie"></i> Dashboard
+      </a>
+      <a (click)="setActiveTab('users')" [class.active]="activeTab === 'users'">
+        <i class="fas fa-users"></i> Utilisateurs
+      </a>
+      <a (click)="setActiveTab('diseases')" [class.active]="activeTab === 'diseases'">
+        <i class="fas fa-bug"></i> Maladies
+      </a>
+      <a (click)="setActiveTab('forum')" [class.active]="activeTab === 'forum'">
+        <i class="fas fa-comments"></i> Forum
+      </a>
+    </nav>
+
+    <!-- Bouton de déconnexion (comme dans le header original) -->
+    <div class="nav-actions">
+      <button class="logout-btn" (click)="logout()" title="Déconnexion">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Contenu principal - avec padding bottom pour laisser place au footer fixe -->
+<div class="admin-content">
+  <div class="content-container">
+    
+    <!-- ===== ONGLET DASHBOARD ===== -->
+    <div *ngIf="activeTab === 'dashboard'" class="tab-content">
+      <h2 class="page-title"><i class="fas fa-chart-pie"></i> Tableau de bord admin</h2>
+      
+      <!-- Cartes de statistiques -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon users">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Utilisateurs</h3>
+            <p class="stat-number">{{ stats.totalUsers }}</p>
+            <p class="stat-detail">+{{ stats.newUsers }} ce mois</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon parcelles">
+            <i class="fas fa-tractor"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Parcelles</h3>
+            <p class="stat-number">{{ stats.totalParcelles }}</p>
+            <p class="stat-detail">{{ stats.totalArea }} ha</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon forum">
+            <i class="fas fa-comments"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Sujets forum</h3>
+            <p class="stat-number">{{ stats.totalTopics }}</p>
+            <p class="stat-detail">{{ stats.pendingTopics }} en attente</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon diseases">
+            <i class="fas fa-bug"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Maladies</h3>
+            <p class="stat-number">{{ stats.totalDiseases }}</p>
+            <p class="stat-detail">{{ stats.diseaseDetections }} détections</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Dernières inscriptions -->
+      <div class="recent-section">
+        <h3><i class="fas fa-clock"></i> Derniers inscrits</h3>
+        <table class="simple-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Date</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of recentUsers">
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.date | date:'dd/MM/yyyy' }}</td>
+              <td><span class="badge" [class.active]="user.status === 'actif'">{{ user.status }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== ONGLET UTILISATEURS ===== -->
+    <div *ngIf="activeTab === 'users'" class="tab-content">
+      <div class="tab-header">
+        <h2 class="page-title"><i class="fas fa-users"></i> Gestion des utilisateurs</h2>
+        <button class="btn-add" (click)="openUserModal()">
+          <i class="fas fa-plus"></i> Nouvel utilisateur
+        </button>
+      </div>
+      
+      <!-- Barre de recherche -->
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" [(ngModel)]="userSearchTerm" (input)="filterUsers()" 
+               placeholder="Rechercher un utilisateur...">
+      </div>
+      
+      <!-- Tableau des utilisateurs -->
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Parcelles</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span class="badge" [class.admin]="user.role === 'admin'">
+                {{ user.role }}
+              </span>
+            </td>
+            <td>{{ user.parcelles || 0 }}</td>
+            <td>
+              <span class="status" [class.actif]="user.status === 'actif'" 
+                    [class.inactif]="user.status === 'inactif'">
+                {{ user.status }}
+              </span>
+            </td>
+            <td class="actions">
+              <button class="btn-icon" (click)="openUserModal(user)" title="Modifier">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn-icon" (click)="toggleUserStatus(user)" 
+                      [title]="user.status === 'actif' ? 'Suspendre' : 'Activer'">
+                <i class="fas" [class.fa-ban]="user.status === 'actif'" 
+                             [class.fa-check-circle]="user.status === 'inactif'"></i>
+              </button>
+              <button class="btn-icon delete" (click)="confirmDeleteUser(user)" title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredUsers.length === 0">
+            <td colspan="6" class="empty-state">Aucun utilisateur trouvé</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ===== ONGLET MALADIES ===== -->
+    <div *ngIf="activeTab === 'diseases'" class="tab-content">
+      <div class="tab-header">
+        <h2 class="page-title"><i class="fas fa-bug"></i> Base des maladies</h2>
+        <button class="btn-add" (click)="openDiseaseModal()">
+          <i class="fas fa-plus"></i> Ajouter maladie
+        </button>
+      </div>
+      
+      <!-- Barre de recherche -->
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" [(ngModel)]="diseaseSearchTerm" (input)="filterDiseases()" 
+               placeholder="Rechercher une maladie...">
+      </div>
+      
+      <!-- Liste des maladies -->
+      <div class="diseases-list">
+        <div class="disease-card" *ngFor="let disease of filteredDiseases">
+          <div class="disease-header">
+            <h4>{{ disease.name }}</h4>
+            <span class="severity" [class]="disease.severity.toLowerCase()">
+              {{ disease.severity }}
+            </span>
+          </div>
+          <p class="disease-plants">
+            <i class="fas fa-leaf"></i> {{ disease.plants.join(', ') }}
+          </p>
+          <p class="disease-symptoms">
+            <strong>Symptômes:</strong> {{ disease.symptoms.join(', ') }}
+          </p>
+          <p class="disease-treatment">
+            <strong>Traitement:</strong> {{ disease.treatment }}
+          </p>
+          <div class="disease-actions">
+            <button class="btn-small" (click)="openDiseaseModal(disease)">
+              <i class="fas fa-edit"></i> Modifier
+            </button>
+            <button class="btn-small delete" (click)="confirmDeleteDisease(disease)">
+              <i class="fas fa-trash"></i> Supprimer
+            </button>
+          </div>
+        </div>
+        <div *ngIf="filteredDiseases.length === 0" class="empty-state">
+          Aucune maladie trouvée
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ONGLET FORUM ===== -->
+    <div *ngIf="activeTab === 'forum'" class="tab-content">
+      <h2 class="page-title"><i class="fas fa-comments"></i> Modération du forum</h2>
+      
+      <!-- Sujets signalés -->
+      <div class="reported-section">
+        <h3><i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i> Sujets signalés</h3>
+        <div class="reported-list">
+          <div class="reported-item" *ngFor="let report of reportedTopics">
+            <div class="reported-content">
+              <div class="reported-header">
+                <span class="reported-title">{{ report.title }}</span>
+                <span class="reported-count">{{ report.reports }} signalements</span>
+              </div>
+              <p class="reported-author">Par {{ report.author }} - {{ report.date | date:'dd/MM/yyyy' }}</p>
+            </div>
+            <div class="reported-actions">
+              <button class="btn-small" (click)="approveTopic(report)">
+                <i class="fas fa-check"></i> Approuver
+              </button>
+              <button class="btn-small delete" (click)="deleteTopic(report)">
+                <i class="fas fa-trash"></i> Supprimer
+              </button>
+            </div>
+          </div>
+          <div *ngIf="reportedTopics.length === 0" class="empty-state">
+            Aucun signalement en attente
+          </div>
+        </div>
+      </div>
+      
+      <!-- Derniers sujets -->
+      <div class="recent-topics">
+        <h3><i class="fas fa-clock"></i> Derniers sujets</h3>
+        <table class="simple-table">
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Auteur</th>
+              <th>Réponses</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let topic of recentTopics">
+              <td>{{ topic.title }}</td>
+              <td>{{ topic.author }}</td>
+              <td>{{ topic.replies }}</td>
+              <td>{{ topic.date | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <button class="btn-icon" (click)="viewTopic(topic)" title="Voir">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL UTILISATEUR -->
+<div class="modal" *ngIf="showUserModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>{{ editingUser ? 'Modifier' : 'Nouvel' }} utilisateur</h3>
+      <button class="close-modal" (click)="closeUserModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input type="text" [(ngModel)]="userForm.name" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="userForm.email" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Rôle</label>
+        <select [(ngModel)]="userForm.role" class="form-control">
+          <option value="user">Utilisateur</option>
+          <option value="admin">Administrateur</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Statut</label>
+        <select [(ngModel)]="userForm.status" class="form-control">
+          <option value="actif">Actif</option>
+          <option value="inactif">Inactif</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeUserModal()">Annuler</button>
+      <button class="btn-save" (click)="saveUser()">Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MALADIE -->
+<div class="modal" *ngIf="showDiseaseModal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>{{ editingDisease ? 'Modifier' : 'Nouvelle' }} maladie</h3>
+      <button class="close-modal" (click)="closeDiseaseModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nom de la maladie</label>
+        <input type="text" [(ngModel)]="diseaseForm.name" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Plantes concernées</label>
+        <select [(ngModel)]="diseaseForm.plants" multiple class="form-control">
+          <option value="Tomate">Tomate</option>
+          <option value="Blé">Blé</option>
+          <option value="Maïs">Maïs</option>
+          <option value="Pomme de terre">Pomme de terre</option>
+          <option value="Olivier">Olivier</option>
+        </select>
+        <small>Maintenez Ctrl pour sélectionner plusieurs</small>
+      </div>
+      <div class="form-group">
+        <label>Sévérité</label>
+        <select [(ngModel)]="diseaseForm.severity" class="form-control">
+          <option value="Faible">Faible</option>
+          <option value="Moyenne">Moyenne</option>
+          <option value="Haute">Haute</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Symptômes</label>
+        <textarea [(ngModel)]="diseaseForm.symptoms" class="form-control" rows="3"></textarea>
+        <small>Un par ligne</small>
+      </div>
+      <div class="form-group">
+        <label>Traitement</label>
+        <textarea [(ngModel)]="diseaseForm.treatment" class="form-control" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Prévention</label>
+        <textarea [(ngModel)]="diseaseForm.prevention" class="form-control" rows="2"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeDiseaseModal()">Annuler</button>
+      <button class="btn-save" (click)="saveDisease()">Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMATION SUPPRESSION -->
+<div class="modal" *ngIf="showDeleteModal">
+  <div class="modal-content small">
+    <div class="modal-header">
+      <h3>Confirmer la suppression</h3>
+      <button class="close-modal" (click)="showDeleteModal = false">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>Êtes-vous sûr de vouloir supprimer {{ deleteItemName }} ?</p>
+      <p class="warning">Cette action est irréversible.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="showDeleteModal = false">Annuler</button>
+      <button class="btn-delete" (click)="confirmDelete()">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

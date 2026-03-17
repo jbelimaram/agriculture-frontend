@@ -1,0 +1,67 @@
+<!-- Bouton flottant pour ouvrir le chat -->
+<button class="chatbot-toggle-btn" (click)="toggle()" *ngIf="!isOpen">
+  <ion-icon name="chatbubble-ellipses"></ion-icon>
+  <span class="notification-dot" *ngIf="hasNewResponse"></span>
+</button>
+
+<!-- Fenêtre de chat -->
+<div class="chatbot-window" *ngIf="isOpen">
+  <!-- Header avec dégradé vert -->
+  <div class="chatbot-header">
+    <h3>Assistant AgriTunisie</h3>
+    <button class="close-btn" (click)="close()">
+      <ion-icon name="close"></ion-icon>
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div class="chatbot-messages" #scrollMe>
+    <!-- Message de bienvenue -->
+    <div class="message bot-message">
+      <div class="message-content">
+        <p>{{ welcomeMessage }}</p>
+        <span class="message-time">{{ currentTime | date:'HH:mm' }}</span>
+      </div>
+    </div>
+
+    <!-- Messages dynamiques -->
+    <div *ngFor="let message of messages" 
+         [class]="message.sender === 'user' ? 'message user-message' : 'message bot-message'">
+      <div class="message-content">
+        <p>{{ message.text }}</p>
+        <div class="message-footer">
+          <span class="message-time">{{ message.timestamp | date:'dd-MM-yyyy HH:mm' }}</span>
+          <button *ngIf="message.sender === 'bot'" 
+                  class="copy-btn" 
+                  (click)="copyToClipboard(message.text)"
+                  title="Copier la réponse">
+            <ion-icon name="copy-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="message bot-message typing" *ngIf="isLoading">
+      <div class="message-content">
+        <div class="typing-indicator">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input area -->
+  <div class="chatbot-input">
+    <input type="text" 
+           [(ngModel)]="userInput"
+           (keyup.enter)="sendMessage()"
+           placeholder="Que voulez-vous savoir ?"
+           [disabled]="isLoading">
+    <button class="send-btn" (click)="sendMessage()" [disabled]="!userInput.trim() || isLoading">
+      <ion-icon name="send-outline"></ion-icon>
+    </button>
+  </div>
+</div>

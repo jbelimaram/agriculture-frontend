@@ -1,0 +1,544 @@
+<ion-header>
+  <ion-toolbar>
+    <!-- Logo à gauche -->
+    <ion-title slot="start">
+      <span class="logo-text">Agri<span class="accent">Tunisie</span></span>
+    </ion-title>
+
+    <!-- BOUTONS DE TRADUCTION -->
+    <div class="language-selector" slot="end">
+      <ion-button fill="clear" size="small" class="lang-btn" 
+                  [class.active]="currentLang === 'fr'" 
+                  (click)="changeLanguage('fr')">
+        FR
+      </ion-button>
+      <span class="lang-separator">|</span>
+      <ion-button fill="clear" size="small" class="lang-btn" 
+                  [class.active]="currentLang === 'ar'" 
+                  (click)="changeLanguage('ar')">
+        AR
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="farm-setup-content">
+  <div class="onboarding-container">
+    <!-- Barre de progression -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-bar-inner" [style.width]="progressWidth"></div>
+      </div>
+      <div class="progress-steps">
+        <div class="step" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
+          <div class="step-icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="step-label">{{ 'FARM_SETUP.STEPS.FARM_INFO' | translate }}</div>
+        </div>
+        <div class="step" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
+          <div class="step-icon">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <div class="step-label">{{ 'FARM_SETUP.STEPS.LOCATION' | translate }}</div>
+        </div>
+        <div class="step" [class.active]="currentStep === 3" [class.completed]="currentStep > 3">
+          <div class="step-icon">
+            <i class="fas fa-th-large"></i>
+          </div>
+          <div class="step-label">{{ 'FARM_SETUP.STEPS.PLOTS' | translate }}</div>
+        </div>
+        <div class="step" [class.active]="currentStep === 4" [class.completed]="currentStep > 4">
+          <div class="step-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <div class="step-label">{{ 'FARM_SETUP.STEPS.CROPS' | translate }}</div>
+        </div>
+        <div class="step" [class.active]="currentStep === 5" [class.completed]="currentStep > 5">
+          <div class="step-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="step-label">{{ 'FARM_SETUP.STEPS.CONFIRMATION' | translate }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <form id="farm-form" class="form-container" (ngSubmit)="submitForm()">
+      <!-- Étape 1: Informations générales -->
+      <div class="form-step" [class.active]="currentStep === 1">
+        <h2><i class="fas fa-home"></i> {{ 'FARM_SETUP.FARM_INFO.TITLE' | translate }}</h2>
+        
+        <div class="input-group">
+          <label for="farm-name">{{ 'FARM_SETUP.FARM_INFO.NAME' | translate }} *</label>
+          <input type="text" id="farm-name" [(ngModel)]="farmData.name" name="name" required 
+                 [placeholder]="'FARM_SETUP.FARM_INFO.NAME_PLACEHOLDER' | translate">
+        </div>
+        
+        <div class="input-group">
+          <label for="farm-size">{{ 'FARM_SETUP.FARM_INFO.SIZE' | translate }} *</label>
+          <input type="number" id="farm-size" [(ngModel)]="farmData.size" name="size" 
+                 required min="0.1" step="0.1" [placeholder]="'FARM_SETUP.FARM_INFO.SIZE_PLACEHOLDER' | translate">
+        </div>
+      </div>
+
+      <!-- Étape 2: Localisation (AVEC GÉOCODING) -->
+      <div class="form-step" [class.active]="currentStep === 2">
+        <h2><i class="fas fa-map-marked-alt"></i> {{ 'FARM_SETUP.LOCATION.TITLE' | translate }}</h2>
+        
+        <div class="map-instructions">
+          <p><i class="fas fa-info-circle"></i> Recherchez votre ville et cliquez sur la carte pour positionner votre ferme</p>
+        </div>
+        
+        <!-- Barre de recherche Géocoding avec placeholder SIMPLE -->
+        <div class="geocoding-container">
+          <div class="geocoding-search">
+            <i class="fas fa-search search-icon"></i>
+            <input 
+              type="text" 
+              #searchInput
+              placeholder="Rechercher une ville..."
+              (input)="onSearchInput(searchInput.value)"
+              (keyup.enter)="geocodeAndCenter(searchInput.value)"
+            >
+            <button type="button" class="geocode-btn" (click)="geocodeAndCenter(searchInput.value)">
+              <i class="fas fa-map-pin"></i> Localiser
+            </button>
+          </div>
+          
+          <!-- Suggestions d'autocomplétion -->
+          <div class="suggestions-container" *ngIf="suggestions.length > 0">
+            <div class="suggestion-item" *ngFor="let suggestion of suggestions" 
+                 (click)="selectSuggestion(suggestion)">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>{{ suggestion.display_name }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="map-section">
+          <div class="map-container">
+            <div #mapContainer id="farm-map" class="map-frame"></div>
+            <div class="map-controls">
+              <button type="button" class="map-btn locate-btn" (click)="locateMe()">
+                <i class="fas fa-location-arrow"></i> {{ 'FARM_SETUP.LOCATION.LOCATE_ME' | translate }}
+              </button>
+              <button type="button" class="map-btn" (click)="toggleSatellite()">
+                <i class="fas fa-satellite"></i> {{ 'FARM_SETUP.LOCATION.SATELLITE' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Affichage des coordonnées -->
+        <div class="coordinates-display" *ngIf="farmData.latitude && farmData.longitude">
+          <div class="coordinates-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <div class="coordinates-info">
+              <p class="coordinates-value">
+                Lat: {{ farmData.latitude | number:'1.4f' }}° | Long: {{ farmData.longitude | number:'1.4f' }}°
+              </p>
+              <p class="coordinates-address" *ngIf="farmData.address">{{ farmData.address }}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <label for="farm-region">{{ 'FARM_SETUP.LOCATION.REGION' | translate }} *</label>
+          <select id="farm-region" [(ngModel)]="farmData.region" name="region" required>
+            <option value="">{{ 'FARM_SETUP.LOCATION.SELECT_REGION' | translate }}</option>
+            <option *ngFor="let region of tunisianRegions" [value]="region.value">
+              {{ region.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Étape 3: Parcelles -->
+      <div class="form-step" [class.active]="currentStep === 3">
+        <h2><i class="fas fa-th-large"></i> {{ 'FARM_SETUP.PLOTS.TITLE' | translate }}</h2>
+        
+        <div class="parcels-info">
+          <div class="info-card">
+            <i class="fas fa-info-circle"></i>
+            <p>{{ 'FARM_SETUP.PLOTS.SOIL_INFO' | translate }}</p>
+          </div>
+        </div>
+        
+        <!-- Parcelle 1 -->
+        <div class="parcel-card">
+          <h3><i class="fas fa-1"></i> {{ 'FARM_SETUP.PLOTS.MAIN_PLOT' | translate }} *</h3>
+          <div class="input-group">
+            <label for="parcel1-name">{{ 'FARM_SETUP.PLOTS.NAME' | translate }} *</label>
+            <input type="text" id="parcel1-name" [(ngModel)]="farmData.parcels[0].name" 
+                   name="parcel1Name" required [placeholder]="'FARM_SETUP.PLOTS.NAME_PLACEHOLDER' | translate">
+          </div>
+          
+          <div class="input-row">
+            <div class="input-group">
+              <label for="parcel1-area">{{ 'FARM_SETUP.PLOTS.AREA' | translate }} *</label>
+              <input type="number" id="parcel1-area" [(ngModel)]="farmData.parcels[0].area" 
+                     name="parcel1Area" required min="0.1" step="0.1" [placeholder]="'FARM_SETUP.PLOTS.AREA_PLACEHOLDER' | translate">
+            </div>
+            
+            <div class="input-group">
+              <label for="parcel1-soil">{{ 'FARM_SETUP.PLOTS.SOIL_TYPE' | translate }} *</label>
+              <select id="parcel1-soil" [(ngModel)]="farmData.parcels[0].soilType" name="parcel1Soil" required>
+                <option value="">{{ 'FARM_SETUP.PLOTS.SELECT_SOIL' | translate }}</option>
+                <option value="clay">{{ 'FARM_SETUP.SOIL_TYPES.CLAY' | translate }}</option>
+                <option value="sandy">{{ 'FARM_SETUP.SOIL_TYPES.SANDY' | translate }}</option>
+                <option value="loamy">{{ 'FARM_SETUP.SOIL_TYPES.LOAMY' | translate }}</option>
+                <option value="peaty">{{ 'FARM_SETUP.SOIL_TYPES.PEATY' | translate }}</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Type d'irrigation pour parcelle 1 -->
+          <div class="input-group">
+            <label for="parcel1-irrigation">{{ 'FARM_SETUP.PLOTS.IRRIGATION_TYPE' | translate }} *</label>
+            <select id="parcel1-irrigation" [(ngModel)]="farmData.parcels[0].irrigationType" name="parcel1Irrigation" required>
+              <option value="">{{ 'FARM_SETUP.PLOTS.SELECT_IRRIGATION' | translate }}</option>
+              <option value="drip">{{ 'FARM_SETUP.IRRIGATION_TYPES.DRIP' | translate }}</option>
+              <option value="sprinkler">{{ 'FARM_SETUP.IRRIGATION_TYPES.SPRINKLER' | translate }}</option>
+              <option value="surface">{{ 'FARM_SETUP.IRRIGATION_TYPES.SURFACE' | translate }}</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Parcelle 2 -->
+        <div class="parcel-card">
+          <h3><i class="fas fa-2"></i> {{ 'FARM_SETUP.PLOTS.SECOND_PLOT' | translate }}</h3>
+          <div class="input-group">
+            <label for="parcel2-name">{{ 'FARM_SETUP.PLOTS.NAME' | translate }}</label>
+            <input type="text" id="parcel2-name" [(ngModel)]="farmData.parcels[1].name" 
+                   name="parcel2Name" [placeholder]="'FARM_SETUP.PLOTS.NAME_PLACEHOLDER' | translate">
+          </div>
+          
+          <div class="input-row">
+            <div class="input-group">
+              <label for="parcel2-area">{{ 'FARM_SETUP.PLOTS.AREA' | translate }}</label>
+              <input type="number" id="parcel2-area" [(ngModel)]="farmData.parcels[1].area" 
+                     name="parcel2Area" min="0.1" step="0.1" [placeholder]="'FARM_SETUP.PLOTS.AREA_PLACEHOLDER' | translate">
+            </div>
+            
+            <div class="input-group">
+              <label for="parcel2-soil">{{ 'FARM_SETUP.PLOTS.SOIL_TYPE' | translate }}</label>
+              <select id="parcel2-soil" [(ngModel)]="farmData.parcels[1].soilType" name="parcel2Soil">
+                <option value="">{{ 'FARM_SETUP.PLOTS.SELECT_SOIL' | translate }}</option>
+                <option value="clay">{{ 'FARM_SETUP.SOIL_TYPES.CLAY' | translate }}</option>
+                <option value="sandy">{{ 'FARM_SETUP.SOIL_TYPES.SANDY' | translate }}</option>
+                <option value="loamy">{{ 'FARM_SETUP.SOIL_TYPES.LOAMY' | translate }}</option>
+                <option value="peaty">{{ 'FARM_SETUP.SOIL_TYPES.PEATY' | translate }}</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Type d'irrigation pour parcelle 2 -->
+          <div class="input-group">
+            <label for="parcel2-irrigation">{{ 'FARM_SETUP.PLOTS.IRRIGATION_TYPE' | translate }}</label>
+            <select id="parcel2-irrigation" [(ngModel)]="farmData.parcels[1].irrigationType" name="parcel2Irrigation">
+              <option value="">{{ 'FARM_SETUP.PLOTS.SELECT_IRRIGATION' | translate }}</option>
+              <option value="drip">{{ 'FARM_SETUP.IRRIGATION_TYPES.DRIP' | translate }}</option>
+              <option value="sprinkler">{{ 'FARM_SETUP.IRRIGATION_TYPES.SPRINKLER' | translate }}</option>
+              <option value="surface">{{ 'FARM_SETUP.IRRIGATION_TYPES.SURFACE' | translate }}</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Option pour ajouter une 3ème parcelle -->
+        <div class="add-parcel-section" *ngIf="!showThirdParcel">
+          <button type="button" class="add-parcel-btn" (click)="addThirdParcel()">
+            <i class="fas fa-plus"></i> {{ 'FARM_SETUP.PLOTS.ADD_PLOT' | translate }}
+          </button>
+        </div>
+        
+        <!-- Parcelle 3 (optionnelle) -->
+        <div class="parcel-card" *ngIf="showThirdParcel">
+          <h3><i class="fas fa-3"></i> {{ 'FARM_SETUP.PLOTS.THIRD_PLOT' | translate }}</h3>
+          <div class="input-group">
+            <label for="parcel3-name">{{ 'FARM_SETUP.PLOTS.NAME' | translate }}</label>
+            <input type="text" id="parcel3-name" [(ngModel)]="farmData.parcels[2].name" 
+                   name="parcel3Name" [placeholder]="'FARM_SETUP.PLOTS.NAME_PLACEHOLDER' | translate">
+          </div>
+          
+          <div class="input-row">
+            <div class="input-group">
+              <label for="parcel3-area">{{ 'FARM_SETUP.PLOTS.AREA' | translate }}</label>
+              <input type="number" id="parcel3-area" [(ngModel)]="farmData.parcels[2].area" 
+                     name="parcel3Area" min="0.1" step="0.1" [placeholder]="'FARM_SETUP.PLOTS.AREA_PLACEHOLDER' | translate">
+            </div>
+            
+            <div class="input-group">
+              <label for="parcel3-soil">{{ 'FARM_SETUP.PLOTS.SOIL_TYPE' | translate }}</label>
+              <select id="parcel3-soil" [(ngModel)]="farmData.parcels[2].soilType" name="parcel3Soil">
+                <option value="">{{ 'FARM_SETUP.PLOTS.SELECT_SOIL' | translate }}</option>
+                <option value="clay">{{ 'FARM_SETUP.SOIL_TYPES.CLAY' | translate }}</option>
+                <option value="sandy">{{ 'FARM_SETUP.SOIL_TYPES.SANDY' | translate }}</option>
+                <option value="loamy">{{ 'FARM_SETUP.SOIL_TYPES.LOAMY' | translate }}</option>
+                <option value="peaty">{{ 'FARM_SETUP.SOIL_TYPES.PEATY' | translate }}</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Type d'irrigation pour parcelle 3 -->
+          <div class="input-group">
+            <label for="parcel3-irrigation">{{ 'FARM_SETUP.PLOTS.IRRIGATION_TYPE' | translate }}</label>
+            <select id="parcel3-irrigation" [(ngModel)]="farmData.parcels[2].irrigationType" name="parcel3Irrigation">
+              <option value="">{{ 'FARM_SETUP.PLOTS.SELECT_IRRIGATION' | translate }}</option>
+              <option value="drip">{{ 'FARM_SETUP.IRRIGATION_TYPES.DRIP' | translate }}</option>
+              <option value="sprinkler">{{ 'FARM_SETUP.IRRIGATION_TYPES.SPRINKLER' | translate }}</option>
+              <option value="surface">{{ 'FARM_SETUP.IRRIGATION_TYPES.SURFACE' | translate }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 4: Cultures -->
+      <div class="form-step" [class.active]="currentStep === 4">
+        <h2><i class="fas fa-seedling"></i> {{ 'FARM_SETUP.CROPS.TITLE' | translate }}</h2>
+        
+        <div class="cultures-instructions">
+          <p>{{ 'FARM_SETUP.CROPS.INSTRUCTIONS' | translate }}</p>
+        </div>
+        
+        <div class="cultures-selection">
+          <!-- Culture pour la parcelle 1 -->
+          <div class="culture-for-parcel">
+            <h4>{{ 'FARM_SETUP.CROPS.FOR_PLOT' | translate }} {{farmData.parcels[0].name || ('FARM_SETUP.PLOTS.MAIN_PLOT' | translate)}} :</h4>
+            <div class="crops-grid">
+              <!-- TOMATE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[0].crop === 'tomato'"
+                   (click)="selectCropForParcel(0, 'tomato')">
+                <i class="fas fa-apple-alt"></i>
+                <span>{{ 'FARM_SETUP.CROPS.TOMATO' | translate }}</span>
+              </div>
+              
+              <!-- POMME DE TERRE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[0].crop === 'potato'"
+                   (click)="selectCropForParcel(0, 'potato')">
+                <i class="fas fa-potato"></i>
+                <span>{{ 'FARM_SETUP.CROPS.POTATO' | translate }}</span>
+              </div>
+              
+              <!-- OLIVE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[0].crop === 'olive'"
+                   (click)="selectCropForParcel(0, 'olive')">
+                <i class="fas fa-tree"></i>
+                <span>{{ 'FARM_SETUP.CROPS.OLIVE' | translate }}</span>
+              </div>
+              
+              <!-- ÉPINARD -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[0].crop === 'spinach'"
+                   (click)="selectCropForParcel(0, 'spinach')">
+                <i class="fas fa-leaf"></i>
+                <span>{{ 'FARM_SETUP.CROPS.SPINACH' | translate }}</span>
+              </div>
+              
+              <!-- SALADE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[0].crop === 'lettuce'"
+                   (click)="selectCropForParcel(0, 'lettuce')">
+                <i class="fas fa-leaf"></i>
+                <span>{{ 'FARM_SETUP.CROPS.LETTUCE' | translate }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Culture pour la parcelle 2 -->
+          <div class="culture-for-parcel" *ngIf="isParcelConfigured(1)">
+            <h4>{{ 'FARM_SETUP.CROPS.FOR_PLOT' | translate }} {{farmData.parcels[1].name}} :</h4>
+            <div class="crops-grid">
+              <!-- TOMATE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[1].crop === 'tomato'"
+                   (click)="selectCropForParcel(1, 'tomato')">
+                <i class="fas fa-apple-alt"></i>
+                <span>{{ 'FARM_SETUP.CROPS.TOMATO' | translate }}</span>
+              </div>
+              
+              <!-- POMME DE TERRE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[1].crop === 'potato'"
+                   (click)="selectCropForParcel(1, 'potato')">
+                <i class="fas fa-potato"></i>
+                <span>{{ 'FARM_SETUP.CROPS.POTATO' | translate }}</span>
+              </div>
+              
+              <!-- OLIVE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[1].crop === 'olive'"
+                   (click)="selectCropForParcel(1, 'olive')">
+                <i class="fas fa-tree"></i>
+                <span>{{ 'FARM_SETUP.CROPS.OLIVE' | translate }}</span>
+              </div>
+              
+              <!-- ÉPINARD -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[1].crop === 'spinach'"
+                   (click)="selectCropForParcel(1, 'spinach')">
+                <i class="fas fa-leaf"></i>
+                <span>{{ 'FARM_SETUP.CROPS.SPINACH' | translate }}</span>
+              </div>
+              
+              <!-- SALADE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[1].crop === 'lettuce'"
+                   (click)="selectCropForParcel(1, 'lettuce')">
+                <i class="fas fa-leaf"></i>
+                <span>{{ 'FARM_SETUP.CROPS.LETTUCE' | translate }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Culture pour la parcelle 3 -->
+          <div class="culture-for-parcel" *ngIf="isParcelConfigured(2)">
+            <h4>{{ 'FARM_SETUP.CROPS.FOR_PLOT' | translate }} {{farmData.parcels[2].name}} :</h4>
+            <div class="crops-grid">
+              <!-- TOMATE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[2].crop === 'tomato'"
+                   (click)="selectCropForParcel(2, 'tomato')">
+                <i class="fas fa-apple-alt"></i>
+                <span>{{ 'FARM_SETUP.CROPS.TOMATO' | translate }}</span>
+              </div>
+              
+              <!-- POMME DE TERRE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[2].crop === 'potato'"
+                   (click)="selectCropForParcel(2, 'potato')">
+                <i class="fas fa-potato"></i>
+                <span>{{ 'FARM_SETUP.CROPS.POTATO' | translate }}</span>
+              </div>
+              
+              <!-- OLIVE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[2].crop === 'olive'"
+                   (click)="selectCropForParcel(2, 'olive')">
+                <i class="fas fa-tree"></i>
+                <span>{{ 'FARM_SETUP.CROPS.OLIVE' | translate }}</span>
+              </div>
+              
+              <!-- ÉPINARD -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[2].crop === 'spinach'"
+                   (click)="selectCropForParcel(2, 'spinach')">
+                <i class="fas fa-leaf"></i>
+                <span>{{ 'FARM_SETUP.CROPS.SPINACH' | translate }}</span>
+              </div>
+              
+              <!-- SALADE -->
+              <div class="crop-option" 
+                   [class.selected]="farmData.parcels[2].crop === 'lettuce'"
+                   (click)="selectCropForParcel(2, 'lettuce')">
+                <i class="fas fa-leaf"></i>
+                <span>{{ 'FARM_SETUP.CROPS.LETTUCE' | translate }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 5: Confirmation -->
+      <div class="form-step" [class.active]="currentStep === 5">
+        <div class="confirmation-section">
+          <div class="confirmation-header">
+            <div class="success-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>{{ 'FARM_SETUP.CONFIRMATION.TITLE' | translate }}</h2>
+            <p class="confirmation-subtitle">{{ 'FARM_SETUP.CONFIRMATION.SUBTITLE' | translate }}</p>
+          </div>
+          
+          <div class="summary-cards">
+            <div class="summary-card">
+              <div class="card-header">
+                <i class="fas fa-home"></i>
+                <h3>{{ 'FARM_SETUP.FARM_INFO.TITLE' | translate }}</h3>
+              </div>
+              <div class="card-content">
+                <div class="summary-item">
+                  <span class="item-label">{{ 'FARM_SETUP.FARM_INFO.NAME' | translate }}</span>
+                  <span class="item-value">{{ farmData.name || ('FARM_SETUP.CONFIRMATION.NOT_SPECIFIED' | translate) }}</span>
+                </div>
+                <div class="summary-item">
+                  <span class="item-label">{{ 'FARM_SETUP.FARM_INFO.SIZE' | translate }}</span>
+                  <span class="item-value">{{ farmData.size || ('FARM_SETUP.CONFIRMATION.NOT_SPECIFIED' | translate) }} ha</span>
+                </div>
+                <div class="summary-item">
+                  <span class="item-label">{{ 'FARM_SETUP.LOCATION.REGION' | translate }}</span>
+                  <span class="item-value">{{ getRegionName(farmData.region) || ('FARM_SETUP.CONFIRMATION.NOT_SPECIFIED' | translate) }}</span>
+                </div>
+                <!-- Affichage des coordonnées dans le résumé -->
+                <div class="summary-item" *ngIf="farmData.latitude && farmData.longitude">
+                  <span class="item-label">Coordonnées GPS</span>
+                  <span class="item-value">{{ farmData.latitude | number:'1.4f' }}, {{ farmData.longitude | number:'1.4f' }}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="summary-card">
+              <div class="card-header">
+                <i class="fas fa-th-large"></i>
+                <h3>{{ 'FARM_SETUP.PLOTS.TITLE' | translate }}</h3>
+              </div>
+              <div class="card-content">
+                <div *ngFor="let parcel of farmData.parcels; let i = index">
+                  <div *ngIf="isParcelConfigured(i)" class="parcel-summary">
+                    <strong>{{ parcel.name }}</strong>
+                    <div>{{ 'FARM_SETUP.PLOTS.AREA' | translate }}: {{ parcel.area }} ha</div>
+                    <div>{{ 'FARM_SETUP.PLOTS.SOIL_TYPE' | translate }}: {{ getSoilTypeText(parcel.soilType) | translate }}</div>
+                    <div>{{ 'FARM_SETUP.PLOTS.IRRIGATION_TYPE' | translate }}: {{ getIrrigationTypeText(parcel.irrigationType) | translate }}</div>
+                    <div>{{ 'FARM_SETUP.CROPS.TITLE' | translate }}: {{ getCropName(parcel.crop) | translate }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="terms-agreement">
+            <label class="terms-checkbox">
+              <input type="checkbox" [(ngModel)]="acceptedTerms" name="terms" required>
+              <span class="checkmark"></span>
+              <span class="terms-text">
+                {{ 'FARM_SETUP.CONFIRMATION.AGREE' | translate }}
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="form-navigation">
+        <button type="button" class="nav-btn prev-btn" 
+                [disabled]="currentStep === 1" 
+                (click)="prevStep()"
+                [class.disabled]="currentStep === 1">
+          <i class="fas fa-arrow-left"></i>
+          <span>{{ 'FARM_SETUP.NAV.PREVIOUS' | translate }}</span>
+        </button>
+        
+        <div class="nav-actions">
+          <button type="button" class="nav-btn next-btn" 
+                  *ngIf="currentStep < totalSteps" 
+                  (click)="nextStep()">
+            <span>{{ 'FARM_SETUP.NAV.NEXT' | translate }}</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          
+          <button type="submit" 
+                  class="nav-btn submit-btn" 
+                  *ngIf="currentStep === totalSteps"
+                  [disabled]="!acceptedTerms"
+                  [class.disabled]="!acceptedTerms">
+            <i class="fas fa-check"></i>
+            <span>{{ 'FARM_SETUP.NAV.FINISH' | translate }}</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</ion-content>

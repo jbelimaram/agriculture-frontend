@@ -1,0 +1,328 @@
+<!-- src/app/pages/forum/forum.page.html -->
+<div class="page-wrapper">
+  <!-- HEADER COMPOSANT -->
+  <app-header></app-header>
+
+  <!-- Contenu principal -->
+  <div class="main-content">
+    <div class="forum-container">
+      <h1 class="page-title">{{ 'FORUM.WELCOME.TITLE' | translate }}</h1>
+      <p class="page-subtitle">{{ 'FORUM.WELCOME.SUBTITLE' | translate }}</p>
+      
+      <!-- Barre de recherche et nouveau sujet -->
+      <div class="forum-actions">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input 
+            type="text" 
+            [placeholder]="'FORUM.SEARCH.PLACEHOLDER' | translate"
+            [(ngModel)]="searchTerm"
+            (keyup.enter)="onSearch()"
+          >
+        </div>
+        <button class="new-topic-btn" (click)="openNewTopicModal()">
+          <i class="fas fa-plus"></i> {{ 'FORUM.NEW_TOPIC' | translate }}
+        </button>
+      </div>
+
+      <!-- Témoignages -->
+      <section class="testimonials-section">
+        <h2 class="section-title">
+          <i class="fas fa-quote-left"></i> {{ 'FORUM.TESTIMONIALS.TITLE' | translate }}
+        </h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>{{ 'FORUM.TESTIMONIALS.TESTIMONIAL_1' | translate }}</p>
+              <div class="author">
+                <div class="author-avatar">K</div>
+                <span>{{ 'FORUM.TESTIMONIALS.AUTHOR_1' | translate }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>{{ 'FORUM.TESTIMONIALS.TESTIMONIAL_2' | translate }}</p>
+              <div class="author">
+                <div class="author-avatar">F</div>
+                <span>{{ 'FORUM.TESTIMONIALS.AUTHOR_2' | translate }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catégories -->
+      <section class="categories-section">
+        <div class="category-tabs">
+          <button class="tab-btn" [class.active]="currentCategory === 'all'" 
+                  (click)="changeCategory('all')">{{ 'FORUM.CATEGORIES.ALL' | translate }}</button>
+          <button class="tab-btn" [class.active]="currentCategory === 'irrigation'" 
+                  (click)="changeCategory('irrigation')">{{ 'FORUM.CATEGORIES.IRRIGATION' | translate }}</button>
+          <button class="tab-btn" [class.active]="currentCategory === 'diseases'" 
+                  (click)="changeCategory('diseases')">{{ 'FORUM.CATEGORIES.DISEASES' | translate }}</button>
+        </div>
+      </section>
+
+      <!-- Liste des sujets -->
+      <section class="topics-section">
+        <div class="topics-header">
+          <h3 class="section-title">{{ 'FORUM.TOPICS.RECENT' | translate }}</h3>
+          <div class="sort-options">
+            <span>{{ 'FORUM.SORT.BY' | translate }} :</span>
+            <select [(ngModel)]="currentSort" (change)="onSortChange()">
+              <option value="recent">{{ 'FORUM.SORT.RECENT' | translate }}</option>
+              <option value="popular">{{ 'FORUM.SORT.POPULAR' | translate }}</option>
+              <option value="unsolved">{{ 'FORUM.SORT.UNSOLVED' | translate }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="topics-list">
+          <div *ngIf="paginatedTopics.length === 0" class="no-topics">
+            <i class="fas fa-comment-slash"></i>
+            <p>{{ 'FORUM.TOPICS.NO_TOPICS' | translate }}</p>
+          </div>
+
+          <div *ngFor="let topic of paginatedTopics" class="topic-item" (click)="openTopicDetail(topic)">
+            <div class="topic-status">
+              <div class="status-icon" [class.solved]="topic.solved" [class.unsolved]="!topic.solved">
+                <i class="fas" [class.fa-check]="topic.solved" [class.fa-question]="!topic.solved"></i>
+              </div>
+              <small>{{ topic.replies }} {{ 'FORUM.TOPICS.REPLIES' | translate }}</small>
+            </div>
+            <div class="topic-content">
+              <h4 class="topic-title">{{ getTopicTitle(topic.id) | translate }}</h4>
+              <p class="topic-excerpt">{{ getTopicExcerpt(topic.id) | translate }}</p>
+              <div class="topic-meta">
+                <span><i class="fas fa-user"></i> {{topic.author}}</span>
+                <span><i class="fas fa-calendar-alt"></i> {{topic.date | date:'dd/MM/yyyy'}}</span>
+                <span><i class="fas fa-eye"></i> {{topic.views}}</span>
+                <span class="topic-category">{{ getCategoryName(topic.category) | translate }}</span>
+                <span *ngIf="topic.images && topic.images.length > 0" class="topic-images-count">
+                  <i class="fas fa-image"></i> {{topic.images.length}}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" *ngIf="filteredTopics.length > 0">
+          <button class="page-btn" (click)="previousPage()" [disabled]="currentPageNum === 1">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <span class="current-page">{{currentPageNum}} / {{totalPages}}</span>
+          <button class="page-btn" (click)="nextPage()" 
+                  [disabled]="currentPageNum === totalPages || totalPages === 0">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- FOOTER COMPOSANT -->
+  <app-footer></app-footer>
+
+  <!-- ======================================== -->
+  <!-- MODAL NOUVEAU SUJET (AVEC UPLOAD IMAGES) -->
+  <!-- ======================================== -->
+  <div class="modal" *ngIf="showTopicModal">
+    <div class="modal-content">
+      <button class="close-modal" (click)="closeNewTopicModal()">&times;</button>
+      <h2><i class="fas fa-plus-circle"></i> {{ 'FORUM.MODAL.NEW_TOPIC.TITLE' | translate }}</h2>
+      <form (ngSubmit)="createTopic()" #topicForm="ngForm">
+        <!-- Titre -->
+        <div class="form-group">
+          <label for="topicTitle">{{ 'FORUM.MODAL.NEW_TOPIC.TITLE_LABEL' | translate }}</label>
+          <input type="text" id="topicTitle" [(ngModel)]="newTopic.title" 
+                 name="topicTitle" required [placeholder]="'FORUM.MODAL.NEW_TOPIC.TITLE_PLACEHOLDER' | translate">
+        </div>
+
+        <!-- Catégorie -->
+        <div class="form-group">
+          <label for="topicCategory">{{ 'FORUM.MODAL.NEW_TOPIC.CATEGORY_LABEL' | translate }}</label>
+          <select id="topicCategory" [(ngModel)]="newTopic.category" name="topicCategory" required>
+            <option value="">{{ 'FORUM.MODAL.NEW_TOPIC.CATEGORY_PLACEHOLDER' | translate }}</option>
+            <option value="irrigation">{{ 'FORUM.CATEGORIES.IRRIGATION' | translate }}</option>
+            <option value="diseases">{{ 'FORUM.CATEGORIES.DISEASES' | translate }}</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="topicContent">{{ 'FORUM.MODAL.NEW_TOPIC.CONTENT_LABEL' | translate }}</label>
+          <textarea id="topicContent" [(ngModel)]="newTopic.content" name="topicContent" 
+                    rows="5" required [placeholder]="'FORUM.MODAL.NEW_TOPIC.CONTENT_PLACEHOLDER' | translate"></textarea>
+        </div>
+
+        <!-- SECTION UPLOAD D'IMAGES -->
+        <div class="form-group image-upload-section">
+          <label>{{ 'FORUM.MODAL.NEW_TOPIC.IMAGES_LABEL' | translate }}</label>
+          
+          <!-- Bouton de sélection -->
+          <div class="image-upload-btn-wrapper">
+            <button type="button" class="image-upload-btn" (click)="fileInput.click()">
+              <i class="fas fa-camera"></i> {{ 'FORUM.MODAL.NEW_TOPIC.SELECT_FILES' | translate }}
+            </button>
+            <input #fileInput type="file" multiple accept="image/*" style="display: none" 
+                   (change)="onImageSelect($event)">
+          </div>
+          <small class="image-upload-hint">{{ 'FORUM.MODAL.NEW_TOPIC.IMAGES_HINT' | translate }}</small>
+
+          <!-- Aperçu des images -->
+          <div class="image-previews" *ngIf="imagePreviews.length > 0">
+            <div class="preview-item" *ngFor="let preview of imagePreviews; let i = index">
+              <img [src]="preview" alt="Aperçu">
+              <button type="button" class="remove-image" (click)="removeImage(i)">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bouton Publier -->
+        <button type="submit" class="submit-btn" [disabled]="!topicForm.form.valid">
+          <i class="fas fa-paper-plane"></i> {{ 'FORUM.MODAL.NEW_TOPIC.PUBLISH' | translate }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- MODAL DÉTAIL D'UN SUJET (AVEC BOUTON SUPPRIMER AMÉLIORÉ) -->
+  <!-- ======================================== -->
+  <div class="modal" *ngIf="showTopicDetailModal && selectedTopic">
+    <div class="modal-content topic-detail-modal">
+      <button class="close-modal" (click)="closeTopicDetail()">&times;</button>
+      
+      <div class="topic-detail-header">
+        <h2>{{ getTopicTitle(selectedTopic.id) | translate }}</h2>
+        <div class="topic-detail-meta">
+          <span class="topic-category">{{ getCategoryName(selectedTopic.category) | translate }}</span>
+          <span class="topic-status" [class.solved]="selectedTopic.solved">
+            <i class="fas" [class.fa-check-circle]="selectedTopic.solved" [class.fa-question-circle]="!selectedTopic.solved"></i>
+            {{selectedTopic.solved ? ('FORUM.TOPICS.SOLVED' | translate) : ('FORUM.TOPICS.UNSOLVED' | translate)}}
+          </span>
+        </div>
+      </div>
+
+      <div class="topic-post">
+        <!-- En-tête du post avec auteur et bouton supprimer -->
+        <div class="post-header">
+          <div class="post-author">
+            <div class="author-avatar">{{selectedTopic.author?.charAt(0) || 'U'}}</div>
+            <div class="author-info">
+              <strong>{{selectedTopic.author}}</strong>
+              <small>{{ 'FORUM.TOPICS.POSTED_ON' | translate }} {{selectedTopic.date | date:'dd/MM/yyyy'}}</small>
+            </div>
+          </div>
+          
+          <!-- BOUTON SUPPRIMER - Placement amélioré dans l'en-tête -->
+          <button *ngIf="canDeleteTopic(selectedTopic)" class="delete-topic-btn" (click)="openDeleteConfirmModal(selectedTopic, $event)" title="Supprimer ce sujet">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        </div>
+        
+        <div class="post-content">
+          <p>{{ getTopicFullContent(selectedTopic.id) | translate }}</p>
+        </div>
+
+        <!-- AFFICHAGE DES IMAGES DU SUJET -->
+        <div class="post-images" *ngIf="selectedTopic.images && selectedTopic.images.length > 0">
+          <div class="images-grid">
+            <div *ngFor="let image of selectedTopic.images" class="image-thumb" (click)="openImageModal(image.url, image.caption)">
+              <img [src]="image.url" [alt]="image.caption || 'Image du sujet'">
+            </div>
+          </div>
+        </div>
+
+        <div class="post-stats">
+          <span><i class="fas fa-eye"></i> {{selectedTopic.views}} {{ 'FORUM.TOPICS.VIEWS' | translate }}</span>
+          <span><i class="fas fa-comment"></i> {{selectedTopic.replies}} {{ 'FORUM.TOPICS.REPLIES' | translate }}</span>
+          <span *ngIf="selectedTopic.images && selectedTopic.images.length > 0">
+            <i class="fas fa-image"></i> {{selectedTopic.images.length}} {{ 'FORUM.TOPICS.IMAGES' | translate }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Réponses -->
+      <div class="topic-replies" *ngIf="topicReplies.length > 0">
+        <h3><i class="fas fa-comments"></i> {{ 'FORUM.TOPICS.REPLIES' | translate }}</h3>
+        
+        <div class="replies-list">
+          <div *ngFor="let reply of topicReplies" class="reply-item">
+            <div class="reply-header">
+              <div class="reply-author">
+                <div class="author-avatar small">{{reply.author.charAt(0) || 'U'}}</div>
+                <div class="author-info">
+                  <span>{{reply.author}}</span>
+                  <small>{{reply.date | date:'dd/MM/yyyy'}}</small>
+                </div>
+              </div>
+              <!-- Si vous ajoutez la suppression des commentaires plus tard -->
+            </div>
+            <div class="reply-content">
+              <p>{{ getReplyContent(reply.id) | translate }}</p>
+            </div>
+            <div class="reply-actions">
+              <button class="helpful-btn" (click)="markHelpful(reply.id)">
+                <i class="far fa-thumbs-up"></i> {{ 'FORUM.TOPICS.HELPFUL' | translate }} ({{reply.helpfulCount}})
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire de réponse -->
+      <div class="reply-form">
+        <h4><i class="fas fa-reply"></i> {{ 'FORUM.TOPICS.ADD_REPLY' | translate }}</h4>
+        <textarea [(ngModel)]="newReplyContent" 
+                  [placeholder]="'FORUM.TOPICS.REPLY_PLACEHOLDER' | translate" 
+                  rows="3"></textarea>
+        <div class="reply-form-actions">
+          <button class="cancel-btn" (click)="closeTopicDetail()">{{ 'FORUM.TOPICS.CLOSE' | translate }}</button>
+          <button class="submit-reply-btn" (click)="addReply()" 
+                  [disabled]="!newReplyContent.trim()">
+            <i class="fas fa-paper-plane"></i> {{ 'FORUM.TOPICS.PUBLISH_REPLY' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- MODAL DE CONFIRMATION SUPPRESSION -->
+  <!-- ======================================== -->
+  <div class="modal delete-confirm-modal" *ngIf="showDeleteConfirmModal">
+    <div class="modal-content delete-confirm-content">
+      <div class="delete-confirm-icon">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+      <h3>{{ 'FORUM.DELETE_CONFIRM.TITLE' | translate }}</h3>
+      <p>{{ 'FORUM.DELETE_CONFIRM.MESSAGE' | translate }}</p>
+      <div class="delete-confirm-actions">
+        <button class="cancel-btn" (click)="closeDeleteConfirmModal()">
+          {{ 'FORUM.DELETE_CONFIRM.CANCEL' | translate }}
+        </button>
+        <button class="confirm-delete-btn" (click)="deleteTopic()">
+          <i class="fas fa-trash-alt"></i> {{ 'FORUM.DELETE_CONFIRM.CONFIRM' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- MODAL IMAGE AGRANDIE -->
+  <!-- ======================================== -->
+  <div class="image-modal" *ngIf="selectedImageUrl">
+    <div class="image-modal-content">
+      <span class="close-image-btn" (click)="closeImageModal()">&times;</span>
+      <img [src]="selectedImageUrl" alt="Image agrandie">
+      <div class="image-modal-caption" *ngIf="selectedImageCaption">
+        {{selectedImageCaption}}
+      </div>
+    </div>
+  </div>
+</div>

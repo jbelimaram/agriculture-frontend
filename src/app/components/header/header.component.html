@@ -1,0 +1,56 @@
+<header class="accueil-header">
+  <div class="header-container">
+    <!-- Logo et sélecteur de langue -->
+    <div class="header-left">
+      <span class="logo-text">Agri<span class="accent">Tunisie</span></span>
+      
+      <div class="language-selector">
+        <button class="lang-btn" 
+                [class.active]="currentLang === 'fr'" 
+                (click)="changeLanguage('fr')">
+          FR
+        </button>
+        <span class="lang-separator">|</span>
+        <button class="lang-btn" 
+                [class.active]="currentLang === 'ar'" 
+                (click)="changeLanguage('ar')">
+          AR
+        </button>
+      </div>
+    </div>
+
+    <!-- Liens de navigation dans des boxes -->
+    <nav class="nav-links">
+      <a [routerLink]="['/dashboard']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <i class="fas fa-chart-pie"></i> Tableau de bord
+      </a>
+      
+      <a [routerLink]="['/irrigation']" routerLinkActive="active">
+        <i class="fas fa-water"></i> Irrigation
+      </a>
+      
+      <a [routerLink]="['/diseases']" routerLinkActive="active">
+        <i class="fas fa-leaf"></i> Santé des plantes
+      </a>
+      
+      <a [routerLink]="['/rendement']" routerLinkActive="active">
+        <i class="fas fa-chart-line"></i> Rendement
+      </a>
+      
+      <a [routerLink]="['/history']" routerLinkActive="active">
+        <i class="fas fa-history"></i> Historique
+      </a>
+      
+      <a [routerLink]="['/forum']" routerLinkActive="active">
+        <i class="fas fa-comments"></i> Forum
+      </a>
+    </nav>
+
+    <!-- Bouton de déconnexion -->
+    <div class="nav-actions">
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,262 @@
+<div class="auth-modal-overlay" [class.active]="isOpen" (click)="close()">
+  <div class="auth-modal-content" (click)="$event.stopPropagation()">
+    
+    <!-- ===== LOGO ET NOM (CENTRÉS) ===== -->
+    <div class="modal-logo">
+      <img src="assets/photos/logo.png" alt="AgriTunisie" class="logo-img" (error)="handleImageError($event)">
+      <h2>Agri<span class="tunisie">Tunisie</span></h2>
+    </div>
+
+    <!-- ===== HEADER AVEC TITRE À GAUCHE ET FR|AR À DROITE ===== -->
+    <div class="modal-header">
+      <!-- Titre à gauche -->
+      <h3 *ngIf="activeTab === 'login'" class="modal-title">
+        <ion-icon name="log-in-outline"></ion-icon> {{ 'LOGIN.TITLE' | translate }}
+      </h3>
+      <h3 *ngIf="activeTab === 'register'" class="modal-title">
+        <ion-icon name="person-add-outline"></ion-icon> {{ 'REGISTER.TITLE' | translate }}
+      </h3>
+      
+      <!-- FR|AR à droite -->
+      <div class="language-selector">
+        <button class="lang-btn" 
+                [class.active]="currentLang === 'fr'" 
+                (click)="changeLanguage('fr')">
+          FR
+        </button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" 
+                [class.active]="currentLang === 'ar'" 
+                (click)="changeLanguage('ar')">
+          AR
+        </button>
+      </div>
+    </div>
+
+    <!-- FORMULAIRE DE CONNEXION -->
+    <div *ngIf="activeTab === 'login'" class="modal-body">
+      <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" novalidate>
+        
+        <!-- Erreur générale -->
+        <div class="error-message" *ngIf="formError">
+          <ion-icon name="alert-circle-outline"></ion-icon> {{ formError }}
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="login-email">{{ 'LOGIN.EMAIL' | translate }}</label>
+          <input type="email" id="login-email" formControlName="email" 
+                 placeholder="exemple@domaine.com" 
+                 [class.invalid]="emailInvalid">
+          <div class="error-message" *ngIf="emailInvalid">
+            {{ emailError }}
+          </div>
+        </div>
+
+        <!-- Mot de passe -->
+        <div class="form-group">
+          <label for="login-password">{{ 'LOGIN.PASSWORD' | translate }}</label>
+          <div class="password-container">
+            <input [type]="showPassword ? 'text' : 'password'" id="login-password" 
+                   formControlName="password" 
+                   placeholder="Votre mot de passe"
+                   [class.invalid]="passwordInvalid">
+            <button type="button" class="toggle-password" (click)="togglePassword()">
+              <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
+          </div>
+          <div class="error-message" *ngIf="passwordInvalid">
+            {{ passwordError }}
+          </div>
+        </div>
+
+        <!-- CAPTCHA -->
+        <div class="form-group">
+          <label for="login-captcha">{{ 'LOGIN.CAPTCHA' | translate }}</label>
+          <div class="captcha-row">
+            <div class="captcha-code">{{ captchaCode }}</div>
+            <button type="button" class="refresh-captcha" (click)="refreshCaptcha()">
+              <ion-icon name="refresh-outline"></ion-icon>
+            </button>
+            <input type="text" id="login-captcha" formControlName="captcha" 
+                   placeholder="Saisissez le code"
+                   [class.invalid]="captchaInvalid">
+          </div>
+          <div class="error-message" *ngIf="captchaInvalid">
+            {{ captchaError }}
+          </div>
+        </div>
+
+        <!-- Options -->
+        <div class="form-footer">
+          <label class="remember-me">
+            <input type="checkbox" formControlName="remember">
+            <span>{{ 'LOGIN.REMEMBER_ME' | translate }}</span>
+          </label>
+          <a href="#" class="forgot-link" (click)="openResetModal(); $event.preventDefault()">
+            {{ 'LOGIN.FORGOT_PASSWORD' | translate }}
+          </a>
+        </div>
+
+        <!-- Bouton connexion -->
+        <button type="submit" class="btn-primary" [disabled]="loginForm.invalid || isLoading">
+          <ion-spinner *ngIf="isLoading" name="dots" class="btn-spinner"></ion-spinner>
+          <span *ngIf="!isLoading">{{ 'LOGIN.LOGIN_BUTTON' | translate }}</span>
+          <span *ngIf="isLoading">{{ 'LOGIN.LOGGING_IN' | translate }}</span>
+        </button>
+
+        <!-- BOUTON GOOGLE -->
+        <div class="google-login-container">
+          <button type="button" class="google-btn" (click)="signInWithGoogle()" [disabled]="isLoading">
+            <ion-icon name="logo-google"></ion-icon>
+            <span>{{ 'LOGIN.GOOGLE_LOGIN' | translate }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- FORMULAIRE D'INSCRIPTION -->
+    <div *ngIf="activeTab === 'register'" class="modal-body">
+      <form [formGroup]="registerForm" (ngSubmit)="onRegisterSubmit()" novalidate>
+        
+        <!-- Erreur générale -->
+        <div class="error-message" *ngIf="formError">
+          <ion-icon name="alert-circle-outline"></ion-icon> {{ formError }}
+        </div>
+
+        <!-- Ligne prénom/nom -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">{{ 'REGISTER.FIRST_NAME' | translate }}</label>
+            <input type="text" id="first-name" formControlName="firstName" 
+                   [placeholder]="'REGISTER.FIRST_NAME_PLACEHOLDER' | translate"
+                   [class.invalid]="firstNameInvalid">
+            <div class="error-message" *ngIf="firstNameInvalid">
+              {{ firstNameError }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="last-name">{{ 'REGISTER.LAST_NAME' | translate }}</label>
+            <input type="text" id="last-name" formControlName="lastName" 
+                   [placeholder]="'REGISTER.LAST_NAME_PLACEHOLDER' | translate"
+                   [class.invalid]="lastNameInvalid">
+            <div class="error-message" *ngIf="lastNameInvalid">
+              {{ lastNameError }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="register-email">{{ 'REGISTER.EMAIL' | translate }}</label>
+          <input type="email" id="register-email" formControlName="email" 
+                 [placeholder]="'REGISTER.EMAIL_PLACEHOLDER' | translate"
+                 [class.invalid]="registerEmailInvalid">
+          <div class="error-message" *ngIf="registerEmailInvalid">
+            {{ registerEmailError }}
+          </div>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="form-group">
+          <label for="phone">{{ 'REGISTER.PHONE' | translate }}</label>
+          <input type="tel" id="phone" formControlName="phone" 
+                 [placeholder]="'REGISTER.PHONE_PLACEHOLDER' | translate"
+                 [class.invalid]="phoneInvalid">
+          <div class="error-message" *ngIf="phoneInvalid">
+            {{ phoneError }}
+          </div>
+        </div>
+
+        <!-- Mot de passe -->
+        <div class="form-group">
+          <label for="register-password">{{ 'REGISTER.PASSWORD' | translate }}</label>
+          <div class="password-container">
+            <input [type]="showPassword ? 'text' : 'password'" id="register-password" 
+                   formControlName="password" 
+                   [placeholder]="'REGISTER.PASSWORD_PLACEHOLDER' | translate"
+                   (input)="onPasswordChange()"
+                   [class.invalid]="registerPasswordInvalid">
+            <button type="button" class="toggle-password" (click)="togglePassword()">
+              <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
+          </div>
+          
+          <!-- Critères de sécurité -->
+          <div class="security-criteria">
+            <div class="criteria" [class.valid]="passwordCriteria.length">
+              <ion-icon [name]="passwordCriteria.length ? 'checkmark-circle' : 'ellipse'"></ion-icon> 
+              {{ 'REGISTER.PASSWORD_CRITERIA.LENGTH' | translate }}
+            </div>
+            <div class="criteria" [class.valid]="passwordCriteria.uppercase">
+              <ion-icon [name]="passwordCriteria.uppercase ? 'checkmark-circle' : 'ellipse'"></ion-icon> 
+              {{ 'REGISTER.PASSWORD_CRITERIA.UPPERCASE' | translate }}
+            </div>
+            <div class="criteria" [class.valid]="passwordCriteria.lowercase">
+              <ion-icon [name]="passwordCriteria.lowercase ? 'checkmark-circle' : 'ellipse'"></ion-icon> 
+              {{ 'REGISTER.PASSWORD_CRITERIA.LOWERCASE' | translate }}
+            </div>
+            <div class="criteria" [class.valid]="passwordCriteria.number">
+              <ion-icon [name]="passwordCriteria.number ? 'checkmark-circle' : 'ellipse'"></ion-icon> 
+              {{ 'REGISTER.PASSWORD_CRITERIA.NUMBER' | translate }}
+            </div>
+            <div class="criteria" [class.valid]="passwordCriteria.special">
+              <ion-icon [name]="passwordCriteria.special ? 'checkmark-circle' : 'ellipse'"></ion-icon> 
+              {{ 'REGISTER.PASSWORD_CRITERIA.SPECIAL' | translate }}
+            </div>
+          </div>
+          
+          <div class="error-message" *ngIf="registerPasswordInvalid">
+            {{ registerPasswordError }}
+          </div>
+        </div>
+
+        <!-- Confirmation mot de passe -->
+        <div class="form-group">
+          <label for="confirm-password">{{ 'REGISTER.CONFIRM_PASSWORD' | translate }}</label>
+          <div class="password-container">
+            <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirm-password" 
+                   formControlName="confirmPassword" 
+                   [placeholder]="'REGISTER.CONFIRM_PASSWORD_PLACEHOLDER' | translate"
+                   [class.invalid]="confirmPasswordInvalid">
+            <button type="button" class="toggle-password" (click)="toggleConfirmPassword()">
+              <ion-icon [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
+          </div>
+          <div class="error-message" *ngIf="confirmPasswordInvalid">
+            {{ confirmPasswordError }}
+          </div>
+        </div>
+
+        <!-- Conditions -->
+        <div class="form-group">
+          <div class="terms-container">
+            <input type="checkbox" id="terms" formControlName="terms" [class.invalid]="termsInvalid">
+            <label for="terms">
+              {{ 'REGISTER.TERMS_ACCEPT' | translate }} 
+              <a href="#" class="terms-link" (click)="openTerms($event)">{{ 'REGISTER.TERMS_LINK' | translate }}</a> 
+              {{ 'REGISTER.AND' | translate }} 
+              <a href="#" class="terms-link" (click)="openPrivacy($event)">{{ 'REGISTER.PRIVACY_LINK' | translate }}</a>
+            </label>
+          </div>
+          <div class="error-message" *ngIf="termsInvalid">
+            {{ termsError }}
+          </div>
+        </div>
+
+        <!-- Bouton inscription -->
+        <button type="submit" class="btn-primary" [disabled]="registerForm.invalid || isLoading">
+          <ion-spinner *ngIf="isLoading" name="dots" class="btn-spinner"></ion-spinner>
+          <span *ngIf="!isLoading">{{ 'REGISTER.REGISTER_BUTTON' | translate }}</span>
+          <span *ngIf="isLoading">{{ 'REGISTER.REGISTERING' | translate }}</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Badge sécurité -->
+    <div class="security-badge">
+      <ion-icon name="shield-checkmark-outline"></ion-icon>
+      <span>{{ 'LOGIN.SECURE_CONNECTION' | translate }}</span>
+    </div>
+  </div>
+</div>

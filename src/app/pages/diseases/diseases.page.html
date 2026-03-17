@@ -1,0 +1,225 @@
+<!-- src/app/pages/diseases/diseases.page.html -->
+<div class="page-wrapper">
+  <!-- HEADER COMPOSANT -->
+  <app-header></app-header>
+
+  <!-- Contenu principal -->
+  <div class="diseases-container">
+    <h1>{{ 'DISEASES.TITLE' | translate }}</h1>
+    
+    <!-- Analyse par Image -->
+    <section class="card image-analysis">
+      <h2><i class="fas fa-camera"></i> {{ 'DISEASES.IMAGE_ANALYSIS.TITLE' | translate }}</h2>
+      
+      <!-- Conseils Photo -->
+      <div class="photo-tips">
+        <h4><i class="fas fa-lightbulb"></i> {{ 'DISEASES.IMAGE_ANALYSIS.TIPS.TITLE' | translate }}</h4>
+        <div class="tips-grid">
+          <div class="tip-item">
+            <i class="fas fa-sun"></i>
+            <span>{{ 'DISEASES.IMAGE_ANALYSIS.TIPS.NATURAL_LIGHT' | translate }}</span>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-crop"></i>
+            <span>{{ 'DISEASES.IMAGE_ANALYSIS.TIPS.CLOSE_UP' | translate }}</span>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-search"></i>
+            <span>{{ 'DISEASES.IMAGE_ANALYSIS.TIPS.DETAILS' | translate }}</span>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-hand-holding"></i>
+            <span>{{ 'DISEASES.IMAGE_ANALYSIS.TIPS.STABLE' | translate }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="upload-area" 
+           [class.dragging]="isDragging"
+           (dragenter)="onDragEnter($event)"
+           (dragover)="onDragOver($event)"
+           (dragleave)="onDragLeave($event)"
+           (drop)="onDrop($event)"
+           (click)="triggerFileInput()">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>{{ 'DISEASES.IMAGE_ANALYSIS.UPLOAD_TEXT' | translate }}</p>
+        <input type="file" #fileInput hidden accept="image/*" (change)="onFileSelected($event)">
+        <div class="upload-options">
+          <button class="btn" (click)="triggerFileInput(); $event.stopPropagation()">
+            <i class="fas fa-folder-open"></i> {{ 'DISEASES.IMAGE_ANALYSIS.SELECT' | translate }}
+          </button>
+          <button class="btn" (click)="openCamera(); $event.stopPropagation()">
+            <i class="fas fa-camera"></i> {{ 'DISEASES.IMAGE_ANALYSIS.TAKE_PHOTO' | translate }}
+          </button>
+        </div>
+      </div>
+      
+      <div class="image-preview" *ngIf="selectedImage">
+        <img [src]="selectedImage" [alt]="'DISEASES.IMAGE_ANALYSIS.PREVIEW' | translate">
+        <div class="preview-buttons">
+          <button class="btn analyze-btn" (click)="analyzeImage()" [disabled]="analyzing">
+            {{ analyzing ? ('DISEASES.IMAGE_ANALYSIS.ANALYZING' | translate) : ('DISEASES.IMAGE_ANALYSIS.ANALYZE' | translate) }}
+          </button>
+          <button class="btn cancel-btn" (click)="cancelAnalysis()">{{ 'DISEASES.IMAGE_ANALYSIS.CANCEL' | translate }}</button>
+        </div>
+      </div>
+      
+      <!-- Barre de Progression -->
+      <div class="analysis-progress" *ngIf="analyzing">
+        <div class="progress-info">
+          <p>{{ 'DISEASES.IMAGE_ANALYSIS.PROGRESS.ANALYZING' | translate }}</p>
+          <span>{{ progressValue }}%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="progressValue"></div>
+        </div>
+        <p class="progress-message">{{ progressMessages[currentProgressStep] }}</p>
+      </div>
+      
+      <div class="analysis-result" *ngIf="analysisResult && !analyzing">
+        <h3>{{ 'DISEASES.IMAGE_ANALYSIS.RESULTS.TITLE' | translate }}</h3>
+        <div class="result-details">
+          <div class="disease-info">
+            <h4>{{ 'DISEASES.IMAGE_ANALYSIS.RESULTS.DISEASE' | translate }}:</h4>
+            <p id="diseaseName">{{ analysisResult.disease }} ({{ analysisResult.plant }})</p>
+            <h4>{{ 'DISEASES.IMAGE_ANALYSIS.RESULTS.PROBABILITY' | translate }}:</h4>
+            <p id="diseaseProbability">{{ analysisResult.probability }}%</p>
+          </div>
+          <div class="treatment-info">
+            <h4>{{ 'DISEASES.IMAGE_ANALYSIS.RESULTS.TREATMENT' | translate }}:</h4>
+            <p id="treatmentInfo">{{ analysisResult.treatment }}</p>
+            <button class="btn more-info-btn" (click)="showMoreInfo()">{{ 'DISEASES.IMAGE_ANALYSIS.RESULTS.MORE_INFO' | translate }}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Base de Connaissances -->
+    <section class="card knowledge-base">
+      <h2><i class="fas fa-book"></i> {{ 'DISEASES.KNOWLEDGE_BASE.TITLE' | translate }}</h2>
+      
+      <!-- Barre de Recherche -->
+      <div class="search-container">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" 
+                 [(ngModel)]="searchTerm" 
+                 (input)="onSearch()"
+                 [placeholder]="'DISEASES.KNOWLEDGE_BASE.SEARCH_PLACEHOLDER' | translate"
+                 #searchInput>
+          <button class="clear-search" *ngIf="searchTerm" (click)="clearSearch()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="search-stats" *ngIf="filteredDiseases.length > 0">
+          {{ 'DISEASES.KNOWLEDGE_BASE.RESULTS_COUNT' | translate:{count: filteredDiseases.length} }}
+        </div>
+      </div>
+      
+      <div class="knowledge-filters">
+        <div class="filter-group">
+          <label for="filter-plant">{{ 'DISEASES.KNOWLEDGE_BASE.FILTER_BY_PLANT' | translate }} :</label>
+          <select id="filter-plant" [(ngModel)]="selectedPlant" (change)="onFilterChange()">
+            <option value="">{{ 'DISEASES.KNOWLEDGE_BASE.ALL_PLANTS' | translate }}</option>
+            <option value="Tomate">{{ 'DISEASES.PLANTS.TOMATO' | translate }}</option>
+            <option value="Pomme de terre">{{ 'DISEASES.PLANTS.POTATO' | translate }}</option>
+            <option value="Blé">{{ 'DISEASES.PLANTS.WHEAT' | translate }}</option>
+            <option value="Maïs">{{ 'DISEASES.PLANTS.CORN' | translate }}</option>
+            <option value="Raisin">{{ 'DISEASES.PLANTS.GRAPE' | translate }}</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="diseases-grid">
+        <div class="disease-card" *ngFor="let disease of paginatedDiseases" (click)="showDiseaseDetails(disease)">
+          <div class="disease-image">
+            <img [src]="disease.images[0]" [alt]="disease.name" 
+                 (error)="onImageError($event)">
+          </div>
+          <div class="disease-info">
+            <h4>{{ disease.name }}</h4>
+            <p class="plant-type">{{ disease.plant }}</p>
+            <p class="disease-desc">{{ disease.description.substring(0, 100) }}...</p>
+            <button class="btn view-details-btn" (click)="showDiseaseDetails(disease); $event.stopPropagation()">
+              {{ 'DISEASES.KNOWLEDGE_BASE.VIEW_DETAILS' | translate }}
+            </button>
+          </div>
+        </div>
+        
+        <div class="no-results" *ngIf="paginatedDiseases.length === 0">
+          <i class="fas fa-search"></i>
+          <p>{{ 'DISEASES.KNOWLEDGE_BASE.NO_RESULTS' | translate }}</p>
+          <button class="btn" (click)="clearSearch()" *ngIf="searchTerm || selectedPlant">
+            {{ 'DISEASES.KNOWLEDGE_BASE.RESET_FILTERS' | translate }}
+          </button>
+        </div>
+      </div>
+      
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button id="prev-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+          <i class="fas fa-chevron-left"></i> {{ 'DISEASES.KNOWLEDGE_BASE.PREVIOUS' | translate }}
+        </button>
+        <span id="page-info">{{ 'DISEASES.KNOWLEDGE_BASE.PAGE' | translate }} {{ currentPage }} / {{ totalPages }}</span>
+        <button id="next-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+          {{ 'DISEASES.KNOWLEDGE_BASE.NEXT' | translate }} <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER COMPOSANT -->
+  <app-footer></app-footer>
+
+  <!-- Disease Details Modal -->
+  <div class="disease-modal" *ngIf="diseaseModalOpen">
+    <div class="disease-modal-content">
+      <button class="close-disease-modal" (click)="closeDiseaseModal()">&times;</button>
+      <h3>{{ selectedDisease?.name }} ({{ selectedDisease?.plant }})</h3>
+      <div class="disease-modal-body">
+        <div class="disease-images">
+          <img *ngFor="let img of selectedDisease?.images" 
+               [src]="img" 
+               [alt]="selectedDisease?.name"
+               (error)="onImageError($event)">
+        </div>
+        <div class="disease-info">
+          <h4>{{ 'DISEASES.DETAILS.DESCRIPTION' | translate }}</h4>
+          <p>{{ selectedDisease?.description }}</p>
+          <h4>{{ 'DISEASES.DETAILS.SYMPTOMS' | translate }}</h4>
+          <ul>
+            <li *ngFor="let symptom of selectedDisease?.symptoms">{{ symptom }}</li>
+          </ul>
+          <h4>{{ 'DISEASES.DETAILS.TREATMENT' | translate }}</h4>
+          <p>{{ selectedDisease?.treatment }}</p>
+          <h4>{{ 'DISEASES.DETAILS.PREVENTION' | translate }}</h4>
+          <p>{{ selectedDisease?.prevention }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Modal -->
+  <div class="camera-modal" *ngIf="cameraModalOpen">
+    <div class="camera-modal-content">
+      <button class="close-camera" (click)="closeCamera()">&times;</button>
+      <div class="camera-container">
+        <video #cameraFeed autoplay playsinline></video>
+        <div class="camera-controls">
+          <button class="btn" (click)="switchCamera()">
+            <i class="fas fa-sync-alt"></i> {{ 'DISEASES.CAMERA.SWITCH' | translate }}
+          </button>
+          <button class="capture-btn" (click)="capturePhoto()">
+            <i class="fas fa-camera"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHATBOT MODAL -->
+  <app-chatbot-modal 
+    [isOpen]="chatbotOpen"
+    [page]="'diseases'"
+    (closeModal)="onChatbotClose()">
+  </app-chatbot-modal>
+</div>

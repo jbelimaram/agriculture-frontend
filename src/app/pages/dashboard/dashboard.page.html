@@ -1,0 +1,323 @@
+<!-- WRAPPER PRINCIPAL -->
+<div class="dashboard-wrapper">
+  
+  <!-- SIDEBAR GAUCHE -->
+  <aside class="sidebar">
+    <!-- Logo et Titre avec sélecteur de langue sur la même ligne -->
+    <div class="sidebar-header">
+      <div class="logo-title">
+        <img src="assets/photos/logo.png" alt="AgriTunisie" class="sidebar-logo">
+        <h2>Agri<span class="tunisie">Tunisie</span></h2>
+      </div>
+      <div class="language-selector-sidebar">
+        <button class="lang-btn" [class.active]="currentLang === 'fr'" (click)="changeLanguage('fr')">FR</button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" [class.active]="currentLang === 'ar'" (click)="changeLanguage('ar')">AR</button>
+      </div>
+    </div>
+
+    <!-- Informations utilisateur (AMÉLIORÉ avec localisation) -->
+    <div class="farm-info-card">
+      <h3><i class="fas fa-user"></i> {{ 'DASHBOARD.USER.INFO' | translate }}</h3>
+      <div class="farm-details">
+        <div class="farm-item">
+          <span class="label">{{ 'DASHBOARD.USER.NAME' | translate }} :</span>
+          <span class="value">{{ displayName }}</span>
+        </div>
+        
+        <!-- Email de l'utilisateur -->
+        <div class="farm-item" *ngIf="userEmail">
+          <span class="label"><i class="fas fa-envelope"></i> Email :</span>
+          <span class="value">{{ userEmail }}</span>
+        </div>
+        
+        <!-- Localisation de la ferme (Région) -->
+        <div class="farm-item" *ngIf="farmLocation?.regionName">
+          <span class="label"><i class="fas fa-map-marker-alt"></i> Région :</span>
+          <span class="value">{{ farmLocation?.regionName }}</span>
+        </div>
+        
+        <!-- Coordonnées GPS -->
+        <div class="farm-item" *ngIf="farmLocation?.latitude && farmLocation?.longitude">
+          <span class="label"><i class="fas fa-globe"></i> GPS :</span>
+          <span class="value">{{ farmLocation?.latitude | number:'1.2f' }}, {{ farmLocation?.longitude | number:'1.2f' }}</span>
+        </div>
+        
+        <!-- Adresse complète -->
+        <div class="farm-item" *ngIf="farmLocation?.address">
+          <span class="label"><i class="fas fa-map-pin"></i> Adresse :</span>
+          <span class="value">{{ farmLocation?.address | slice:0:30 }}...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informations de la ferme (NOUVELLE SECTION) -->
+    <div class="farm-info-card" *ngIf="farmLocation">
+      <h3><i class="fas fa-tractor"></i> Ma Ferme</h3>
+      <div class="farm-details">
+        <div class="farm-item">
+          <span class="label">Nom :</span>
+          <span class="value">{{ farmLocation?.name || 'Non définie' }}</span>
+        </div>
+        <div class="farm-item">
+          <span class="label">Superficie :</span>
+          <span class="value">{{ farmLocation?.size || '0' }} ha</span>
+        </div>
+        <div class="farm-item">
+          <span class="label">Parcelles :</span>
+          <span class="value">{{ farmLocation?.parcels?.length || 0 }}</span>
+        </div>
+        <div class="farm-item" *ngIf="farmLocation?.setupDate">
+          <span class="label">Configurée le :</span>
+          <span class="value">{{ farmLocation?.setupDate | date:'dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informations de la parcelle active -->
+    <div class="parcelle-info-card">
+      <h3><i class="fas fa-map-marked-alt"></i> {{ 'DASHBOARD.PARCEL.INFO' | translate }}</h3>
+      <div class="parcelle-details">
+        <div class="parcelle-item">
+          <span class="label">{{ 'DASHBOARD.PARCEL.NAME' | translate }} :</span>
+          <span class="value">{{ selectedParcelle?.name || 'Non définie' }}</span>
+        </div>
+        <div class="parcelle-item">
+          <span class="label">{{ 'DASHBOARD.PARCEL.CROP' | translate }} :</span>
+          <span class="value">{{ selectedParcelle?.cropName || 'Non définie' }}</span>
+        </div>
+        <div class="parcelle-item">
+          <span class="label">{{ 'DASHBOARD.PARCEL.AREA' | translate }} :</span>
+          <span class="value">{{ selectedParcelle?.area || '0' }} ha</span>
+        </div>
+        <div class="parcelle-item" *ngIf="selectedParcelle?.soilType">
+          <span class="label">Type de sol :</span>
+          <span class="value">{{ selectedParcelle?.soilType }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <a [routerLink]="['/dashboard']" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-home"></i> {{ 'DASHBOARD.NAV.DASHBOARD' | translate }}
+      </a>
+      <a [routerLink]="['/irrigation']" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-tint"></i> {{ 'DASHBOARD.NAV.IRRIGATION' | translate }}
+      </a>
+      <a [routerLink]="['/diseases']" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-bug"></i> {{ 'DASHBOARD.NAV.PLANT_HEALTH' | translate }}
+      </a>
+      <a [routerLink]="['/rendement']" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-chart-bar"></i> {{ 'DASHBOARD.NAV.YIELD_PREDICTION' | translate }}
+      </a>
+      <a [routerLink]="['/history']" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-history"></i> {{ 'DASHBOARD.NAV.HISTORY' | translate }}
+      </a>
+      <a [routerLink]="['/forum']" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-comments"></i> {{ 'DASHBOARD.NAV.FORUM' | translate }}
+      </a>
+
+      <!-- ===== BOUTON ADMIN TOUJOURS VISIBLE POUR LES TESTS ===== -->
+      <a [routerLink]="['/admin']" routerLinkActive="active" class="nav-item admin-link">
+        <i class="fas fa-crown"></i> Administration
+      </a>
+    </nav>
+
+    <!-- Déconnexion -->
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> {{ 'DASHBOARD.LOGOUT' | translate }}
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="main-content">
+    <!-- Header avec météo compacte -->
+    <header class="content-header">
+      <div class="welcome-section">
+        <h1>{{ 'DASHBOARD.WELCOME' | translate:{name: displayName} }} 👋</h1>
+        <div class="date-parcelle">
+          <p class="current-date">{{ currentDate | date: (currentLang === 'fr' ? 'EEEE d MMMM y' : 'EEEE d MMMM y') }}</p>
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <!-- Météo compacte -->
+        <div class="weather-compact" *ngIf="weatherData">
+          <div class="weather-main">
+            <img src="https://openweathermap.org/img/wn/{{ weatherData.icon }}.png" alt="Weather">
+            <div class="weather-info">
+              <span class="weather-temp">{{ weatherData.temp }}°C</span>
+              <span class="weather-city">{{ weatherData.city }}</span>
+            </div>
+          </div>
+          <div class="weather-details">
+            <span class="weather-detail" *ngIf="weatherData.wind">
+              <i class="fas fa-wind"></i> {{ weatherData.wind }} km/h
+            </span>
+            <span class="weather-detail" *ngIf="weatherData.humidity">
+              <i class="fas fa-tint"></i> {{ weatherData.humidity }}%
+            </span>
+          </div>
+        </div>
+        
+        <button class="notif-btn" (click)="toggleNotifications()">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge" *ngIf="unreadNotifications > 0">{{ unreadNotifications }}</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SECTION NOTIFICATIONS -->
+    <section class="notifications-section">
+      <div class="section-header">
+        <h2><i class="fas fa-bell"></i> {{ 'DASHBOARD.NOTIFICATIONS.TITLE' | translate }}</h2>
+      </div>
+      
+      <div class="notifications-empty">
+        <i class="fas fa-check-circle"></i>
+        <p>{{ 'DASHBOARD.NOTIFICATIONS.NO_NOTIFICATIONS' | translate }}</p>
+      </div>
+      
+      <div class="notifications-list" *ngIf="notifications && notifications.length > 0">
+        <div class="notification-item" *ngFor="let notif of notifications">
+          <i class="fas" [ngClass]="notif.icon"></i>
+          <div class="notification-content">
+            <p>{{ notif.message }}</p>
+            <span class="notification-time">{{ notif.time }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Métriques en temps réel -->
+    <section class="metrics-section">
+      <h2><i class="fas fa-chart-line"></i> {{ 'DASHBOARD.METRICS.TITLE' | translate }}</h2>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-header">
+            <i class="fas fa-tint"></i>
+            <h3>{{ 'DASHBOARD.METRICS.SOIL_MOISTURE' | translate }}</h3>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <i class="fas fa-temperature-high"></i>
+            <h3>{{ 'DASHBOARD.METRICS.TEMPERATURE' | translate }}</h3>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <i class="fas fa-wind"></i>
+            <h3>{{ 'DASHBOARD.METRICS.AIR_HUMIDITY' | translate }}</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION ALERTES -->
+    <section class="alerts-section">
+      <div class="section-header">
+        <h2><i class="fas fa-exclamation-triangle"></i> {{ 'DASHBOARD.ALERTS.TITLE' | translate }}</h2>
+      </div>
+      
+      <div class="alerts-empty">
+        <i class="fas fa-check-circle"></i>
+        <p>{{ 'DASHBOARD.ALERTS.NO_ALERTS' | translate }}</p>
+      </div>
+    </section>
+
+    <!-- Irrigation intelligente -->
+    <section class="irrigation-section">
+      <div class="section-header">
+        <h2><i class="fas fa-brain"></i> {{ 'DASHBOARD.IRRIGATION.TITLE' | translate }}</h2>
+        <button class="action-btn" (click)="goToIrrigation()">
+          <i class="fas fa-info-circle"></i> {{ 'DASHBOARD.IRRIGATION.DETAILS' | translate }}
+        </button>
+      </div>
+      
+      <div class="irrigation-info">
+        <div class="irrigation-state">
+          <div class="state-indicator">
+            <i class="fas fa-toggle-off"></i>
+            <h4>{{ 'DASHBOARD.IRRIGATION.STATUS' | translate }}</h4>
+          </div>
+          
+          <div class="irrigation-details">
+            <div class="detail-item">
+              <span class="detail-label">{{ 'DASHBOARD.IRRIGATION.DECISION' | translate }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">{{ 'DASHBOARD.IRRIGATION.CONFIDENCE' | translate }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">{{ 'DASHBOARD.IRRIGATION.LAST' | translate }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ai-explanation">
+          <h4><i class="fas fa-info-circle"></i> {{ 'DASHBOARD.IRRIGATION.EXPLANATION' | translate }}</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- Santé des plantes -->
+    <section class="health-section">
+      <div class="section-header">
+        <h2><i class="fas fa-bug"></i> {{ 'DASHBOARD.HEALTH.TITLE' | translate }}</h2>
+        <button class="action-btn" (click)="goToDiseases()">
+          <i class="fas fa-camera"></i> {{ 'DASHBOARD.HEALTH.ANALYZE' | translate }}
+        </button>
+      </div>
+      
+      <div class="disease-stats">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-search"></i></div>
+          <div class="stat-content">
+            <h4>{{ 'DASHBOARD.HEALTH.ANALYSES' | translate }}</h4>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="stat-content">
+            <h4>{{ 'DASHBOARD.HEALTH.DISEASES' | translate }}</h4>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon success"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-content">
+            <h4>{{ 'DASHBOARD.HEALTH.HEALTHY' | translate }}</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prédiction de rendement -->
+    <section class="yield-section">
+      <div class="section-header">
+        <h2><i class="fas fa-chart-bar"></i> {{ 'DASHBOARD.YIELD.TITLE' | translate }}</h2>
+        <button class="action-btn" (click)="goToRendement()">
+          <i class="fas fa-calculator"></i> {{ 'DASHBOARD.YIELD.CALCULATE' | translate }}
+        </button>
+      </div>
+      
+      <div class="yield-content">
+        <div class="yield-estimation">
+          <div class="yield-estimation-header">
+            <h4><i class="fas fa-chart-line"></i> {{ 'DASHBOARD.YIELD.ESTIMATION' | translate }}</h4>
+          </div>
+          <div class="no-prediction">
+            <i class="fas fa-chart-bar"></i>
+            <p>{{ 'DASHBOARD.YIELD.NO_DATA' | translate }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chatbot - UN SEUL COMPOSANT (le bouton est à l'intérieur) -->
+  <app-chatbot-modal [isOpen]="chatbotOpen" (close)="onChatbotClose()"></app-chatbot-modal>
+</div>

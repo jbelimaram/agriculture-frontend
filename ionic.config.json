@@ -1,0 +1,7 @@
+{
+  "name": "AgriTunisie",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

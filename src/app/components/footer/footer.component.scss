@@ -1,0 +1,71 @@
+/* src/app/components/footer/footer.component.scss */
+.app-footer {
+  background: #1E293B;      /* Bleu foncé exact */
+  width: 100%;
+  height: 70px;             /* Même hauteur que le header */
+  display: flex;
+  align-items: center;
+  margin-top: 2rem;
+  border-top: none;         /* Pas de bordure */
+}
+
+.footer-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.copyright {
+  color: #FFFFFF;           /* Blanc pur */
+  font-size: 0.9rem;
+  margin: 0;
+  font-weight: 400;
+  opacity: 0.9;              /* Légèrement adouci */
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  
+  a {
+    color: #FFFFFF;         /* Blanc pur */
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    opacity: 0.9;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      color: #2E7D32;       /* Vert au survol */
+      opacity: 1;
+    }
+  }
+}
+
+/* Version mobile */
+@media (max-width: 768px) {
+  .app-footer {
+    height: auto;
+    min-height: 70px;
+    padding: 1rem 0;
+  }
+  
+  .footer-container {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+    padding: 1rem;
+  }
+  
+  .footer-links {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

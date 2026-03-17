@@ -1,0 +1,210 @@
+<ion-header>
+  <ion-toolbar>
+    <!-- Logo + FR|AR + Liens dans la même ligne -->
+    <div class="header-content">
+      <!-- AgriTunisie + FR|AR à gauche -->
+      <div class="header-left">
+        <span class="logo-text" routerLink="/accueil" style="cursor: pointer">Agri<span class="accent">Tunisie</span></span>
+        
+        <!-- BOUTONS FR|AR À CÔTÉ DE AgriTunisie -->
+        <div class="language-selector">
+          <button class="lang-btn" 
+                  [class.active]="currentLang === 'fr'" 
+                  (click)="changeLanguage('fr')">
+            FR
+          </button>
+          <span class="lang-separator">|</span>
+          <button class="lang-btn" 
+                  [class.active]="currentLang === 'ar'" 
+                  (click)="changeLanguage('ar')">
+            AR
+          </button>
+        </div>
+      </div>
+
+      <!-- LIENS DE NAVIGATION AU MILIEU -->
+      <div class="nav-links">
+        <ion-button fill="clear" routerLink="/accueil">
+          <ion-icon name="home" slot="start"></ion-icon>
+          {{ 'COMMON.HOME' | translate }}
+        </ion-button>
+        <ion-button fill="clear" [class.active]="selectedTab === 'irrigation'" (click)="selectedTab = 'irrigation'">
+          <ion-icon name="water" slot="start"></ion-icon>
+          {{ 'DEMO.TABS.IRRIGATION' | translate }}
+        </ion-button>
+        <ion-button fill="clear" [class.active]="selectedTab === 'sante'" (click)="selectedTab = 'sante'">
+          <ion-icon name="bug" slot="start"></ion-icon>
+          {{ 'DEMO.TABS.HEALTH' | translate }}
+        </ion-button>
+        <ion-button fill="clear" [class.active]="selectedTab === 'rendement'" (click)="selectedTab = 'rendement'">
+          <ion-icon name="trending-up" slot="start"></ion-icon>
+          {{ 'DEMO.TABS.YIELD' | translate }}
+        </ion-button>
+      </div>
+
+      <!-- Bouton S'inscrire à droite -->
+      <ion-button routerLink="/register" class="register-btn">
+        <ion-icon name="person-add" slot="start"></ion-icon>
+        {{ 'COMMON.REGISTER' | translate }}
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="demo-content">
+  
+  <!-- SECTION IRRIGATION -->
+  <div *ngIf="selectedTab === 'irrigation'" class="feature-section">
+    <div class="section-header">
+      <ion-icon name="water" class="section-icon"></ion-icon>
+      <h2 class="section-title">{{ 'DEMO.IRRIGATION.TITLE' | translate }}</h2>
+    </div>
+
+    <div class="feature-card">
+      <div class="card-header">
+        <ion-icon name="map" class="card-icon"></ion-icon>
+        <h3 class="card-title">{{ 'DEMO.IRRIGATION.SELECT_PLOT' | translate }}</h3>
+      </div>
+      <div class="card-content">
+        <select [(ngModel)]="selectedParcelleId" (change)="onParcelleChange()" class="custom-select">
+          <option *ngFor="let p of parcelles" [value]="p.id">
+            {{ p.name }} - {{ p.cropName }} ({{ p.area }} ha)
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <div class="card-header">
+        <ion-icon name="brain" class="card-icon"></ion-icon>
+        <h3 class="card-title">{{ 'DEMO.IRRIGATION.AI_DECISION' | translate }}</h3>
+      </div>
+      <div class="card-content">
+        <div class="decision-card" [style.background]="irrigationDecision.active ? 'var(--green-primary)' : '#9E9E9E'">
+          <h4>{{ irrigationDecision.active 
+            ? ('DEMO.IRRIGATION.ACTIVE' | translate)
+            : ('DEMO.IRRIGATION.INACTIVE' | translate) }}</h4>
+          <p>{{ irrigationDecision.explanation }}</p>
+          <span class="confidence-badge">{{ 'DEMO.IRRIGATION.CONFIDENCE' | translate }}: {{ irrigationDecision.confidence }}%</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <ion-icon name="water" class="metric-icon"></ion-icon>
+            <span class="metric-value">{{ currentMetrics.soilMoisture }}%</span>
+            <span class="metric-label">{{ 'DEMO.IRRIGATION.SOIL_MOISTURE' | translate }}</span>
+          </div>
+          <div class="metric-card">
+            <ion-icon name="thermometer" class="metric-icon"></ion-icon>
+            <span class="metric-value">{{ currentMetrics.temperature }}°C</span>
+            <span class="metric-label">{{ 'DEMO.IRRIGATION.TEMPERATURE' | translate }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION SANTÉ -->
+  <div *ngIf="selectedTab === 'sante'" class="feature-section">
+    <div class="section-header">
+      <ion-icon name="bug" class="section-icon"></ion-icon>
+      <h2 class="section-title">{{ 'DEMO.HEALTH.TITLE' | translate }}</h2>
+    </div>
+
+    <div class="feature-card">
+      <div class="card-header">
+        <ion-icon name="camera" class="card-icon"></ion-icon>
+        <h3 class="card-title">{{ 'DEMO.HEALTH.IMAGE_ANALYSIS' | translate }}</h3>
+      </div>
+      <div class="card-content">
+        <button class="action-btn" (click)="analyzeDisease()" [disabled]="analyzing">
+          <ion-icon [name]="analyzing ? 'sync' : 'scan'"></ion-icon>
+          <span>{{ analyzing 
+            ? ('DEMO.HEALTH.ANALYZING' | translate)
+            : ('DEMO.HEALTH.SIMULATE' | translate) }}</span>
+        </button>
+
+        <div *ngIf="analysisResult" class="analysis-result">
+          <h4>{{ analysisResult.disease }}</h4>
+          <p class="plant-name">{{ analysisResult.plant }}</p>
+          <div class="probability-bar">
+            <div class="probability-fill" [style.width.%]="analysisResult.probability"></div>
+          </div>
+          <p class="probability-text">{{ 'DEMO.HEALTH.PROBABILITY' | translate }}: {{ analysisResult.probability }}%</p>
+          <p class="treatment-text"><strong>{{ 'DEMO.HEALTH.TREATMENT' | translate }}:</strong> {{ analysisResult.treatment }}</p>
+          <button class="reset-btn" (click)="resetAnalysis()">
+            <ion-icon name="close"></ion-icon>
+            {{ 'DEMO.HEALTH.CLOSE' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <div class="card-header">
+        <ion-icon name="book" class="card-icon"></ion-icon>
+        <h3 class="card-title">{{ 'DEMO.HEALTH.COMMON_DISEASES' | translate }}</h3>
+      </div>
+      <div class="card-content">
+        <div class="diseases-list">
+          <div *ngFor="let d of diseases" class="disease-item" (click)="showDiseaseDetails(d)">
+            <div class="disease-info">
+              <h4>{{ d.name }}</h4>
+              <p>{{ d.plant }}</p>
+            </div>
+            <span class="severity-badge" [style.background]="getSeverityColor(d.severity)">
+              {{ d.severity }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION RENDEMENT -->
+  <div *ngIf="selectedTab === 'rendement'" class="feature-section">
+    <div class="section-header">
+      <ion-icon name="trending-up" class="section-icon"></ion-icon>
+      <h2 class="section-title">{{ 'DEMO.YIELD.TITLE' | translate }}</h2>
+    </div>
+
+    <div class="feature-card">
+      <div class="card-header">
+        <ion-icon name="options" class="card-icon"></ion-icon>
+        <h3 class="card-title">{{ 'DEMO.YIELD.PARAMETERS' | translate }}</h3>
+      </div>
+      <div class="card-content">
+        <select [(ngModel)]="yieldParams.crop" class="custom-select">
+          <option value="Blé">{{ 'DEMO.YIELD.CROPS.WHEAT' | translate }}</option>
+          <option value="Maïs">{{ 'DEMO.YIELD.CROPS.CORN' | translate }}</option>
+          <option value="Tomate">{{ 'DEMO.YIELD.CROPS.TOMATO' | translate }}</option>
+          <option value="Olivier">{{ 'DEMO.YIELD.CROPS.OLIVE' | translate }}</option>
+        </select>
+
+        <div class="range-container">
+          <label>{{ 'DEMO.YIELD.SOIL_PH' | translate }}: {{ yieldParams.ph }}</label>
+          <input type="range" min="4" max="9" step="0.1" [(ngModel)]="yieldParams.ph" class="custom-range">
+        </div>
+        
+        <select [(ngModel)]="yieldParams.irrigationType" class="custom-select">
+          <option value="pluie">{{ 'DEMO.YIELD.IRRIGATION.RAIN' | translate }}</option>
+          <option value="aspersion">{{ 'DEMO.YIELD.IRRIGATION.SPRINKLER' | translate }}</option>
+          <option value="goutte">{{ 'DEMO.YIELD.IRRIGATION.DRIP' | translate }}</option>
+        </select>
+
+        <button class="action-btn" (click)="predictYield()" [disabled]="isPredicting">
+          <ion-icon [name]="isPredicting ? 'sync' : 'calculator'"></ion-icon>
+          <span>{{ isPredicting 
+            ? ('DEMO.YIELD.CALCULATING' | translate)
+            : ('DEMO.YIELD.PREDICT' | translate) }}</span>
+        </button>
+
+        <div *ngIf="yieldResult" class="result-card">
+          <div class="result-value">{{ yieldResult.yieldValue | number }} <small>{{ yieldResult.yieldUnit }}</small></div>
+          <div class="result-potential">{{ 'DEMO.YIELD.POTENTIAL' | translate }}: {{ yieldResult.potential }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

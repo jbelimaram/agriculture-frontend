@@ -1,0 +1,573 @@
+<!-- src/app/pages/rendement/rendement.page.html -->
+<div class="page-wrapper">
+  <!-- HEADER COMPOSANT -->
+  <app-header></app-header>
+
+  <!-- Contenu principal de la prédiction de rendement -->
+  <div class="main-content">
+    <div class="prediction-container">
+      <h1 class="page-title">{{ 'RENDEMENT.TITLE' | translate }}</h1>
+      
+      <div class="prediction-content">
+        <!-- Section Sélection de culture -->
+        <section class="crop-selection">
+          <h2 class="section-title">{{ 'RENDEMENT.CROP_SELECTION.TITLE' | translate }}</h2>
+          
+          <div class="crop-options">
+            <!-- OLIVE -->
+            <div 
+              class="crop-card" 
+              [class.selected]="selectedCrop === 'olive'"
+              (click)="selectCrop('olive')"
+            >
+              <div class="crop-image-wrapper">
+                <img src="assets/photos/olive.jpg" alt="Olivier" (error)="handleImageError($event)">
+                <div class="crop-overlay">
+                  <span class="crop-name">{{ 'RENDEMENT.CROPS.OLIVE' | translate }}</span>
+                </div>
+              </div>
+              <div class="crop-info">
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 150-180 jours</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.OLIVE_WATER' | translate }}</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.OLIVE_TEMP' | translate }}</p>
+              </div>
+            </div>
+            
+            <!-- TOMATE -->
+            <div 
+              class="crop-card" 
+              [class.selected]="selectedCrop === 'tomate'"
+              (click)="selectCrop('tomate')"
+            >
+              <div class="crop-image-wrapper">
+                <img src="assets/photos/tomate.jpg" alt="Tomate" (error)="handleImageError($event)">
+                <div class="crop-overlay">
+                  <span class="crop-name">{{ 'RENDEMENT.CROPS.TOMATO' | translate }}</span>
+                </div>
+              </div>
+              <div class="crop-info">
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 90-120 jours</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.TOMATO_WATER' | translate }}</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.TOMATO_TEMP' | translate }}</p>
+              </div>
+            </div>
+            
+            <!-- POMME DE TERRE -->
+            <div 
+              class="crop-card" 
+              [class.selected]="selectedCrop === 'pomme_de_terre'"
+              (click)="selectCrop('pomme_de_terre')"
+            >
+              <div class="crop-image-wrapper">
+                <img src="assets/photos/potato.jpg" alt="Pomme de terre" (error)="handleImageError($event)">
+                <div class="crop-overlay">
+                  <span class="crop-name">{{ 'RENDEMENT.CROPS.POTATO' | translate }}</span>
+                </div>
+              </div>
+              <div class="crop-info">
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 90-120 jours</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.POTATO_WATER' | translate }}</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.POTATO_TEMP' | translate }}</p>
+              </div>
+            </div>
+            
+            <!-- ÉPINARD (NOUVEAU) -->
+            <div 
+              class="crop-card" 
+              [class.selected]="selectedCrop === 'epinard'"
+              (click)="selectCrop('epinard')"
+            >
+              <div class="crop-image-wrapper">
+                <img src="assets/photos/spinach.jpg" alt="Épinard" (error)="handleImageError($event)">
+                <div class="crop-overlay">
+                  <span class="crop-name">{{ 'RENDEMENT.CROPS.SPINACH' | translate }}</span>
+                </div>
+              </div>
+              <div class="crop-info">
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 60-80 jours</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.SPINACH_WATER' | translate }}</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.SPINACH_TEMP' | translate }}</p>
+              </div>
+            </div>
+            
+            <!-- SALADE (NOUVEAU) -->
+            <div 
+              class="crop-card" 
+              [class.selected]="selectedCrop === 'salade'"
+              (click)="selectCrop('salade')"
+            >
+              <div class="crop-image-wrapper">
+                <img src="assets/photos/salade.jpg" alt="Salade" (error)="handleImageError($event)">
+                <div class="crop-overlay">
+                  <span class="crop-name">{{ 'RENDEMENT.CROPS.LETTUCE' | translate }}</span>
+                </div>
+              </div>
+              <div class="crop-info">
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 70-90 jours</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.LETTUCE_WATER' | translate }}</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.LETTUCE_TEMP' | translate }}</p>
+              </div>
+            </div>
+            
+            <!-- POIVRON -->
+            <div 
+              class="crop-card" 
+              [class.selected]="selectedCrop === 'poivron'"
+              (click)="selectCrop('poivron')"
+            >
+              <div class="crop-image-wrapper">
+                <img src="assets/photos/poivron.jpg" alt="Poivron" (error)="handleImageError($event)">
+                <div class="crop-overlay">
+                  <span class="crop-name">{{ 'RENDEMENT.CROPS.BELL_PEPPER' | translate }}</span>
+                </div>
+              </div>
+              <div class="crop-info">
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 100-130 jours</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.BELL_PEPPER_WATER' | translate }}</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.BELL_PEPPER_TEMP' | translate }}</p>
+              </div>
+            </div>
+            
+            <!-- ORANGE -->
+            <div 
+              class="crop-card" 
+              [class.selected]="selectedCrop === 'orange'"
+              (click)="selectCrop('orange')"
+            >
+              <div class="crop-image-wrapper">
+                <img src="assets/photos/orange.jpg" alt="Orange" (error)="handleImageError($event)">
+                <div class="crop-overlay">
+                  <span class="crop-name">{{ 'RENDEMENT.CROPS.ORANGE' | translate }}</span>
+                </div>
+              </div>
+              <div class="crop-info">
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 180-210 jours</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.ORANGE_WATER' | translate }}</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.ORANGE_TEMP' | translate }}</p>
+              </div>
+            </div>
+            
+            <!-- GRENADE -->
+            <div 
+              class="crop-card" 
+              [class.selected]="selectedCrop === 'grenade'"
+              (click)="selectCrop('grenade')"
+            >
+              <div class="crop-image-wrapper">
+                <img src="assets/photos/pomegrenade.jpg" alt="Grenade" (error)="handleImageError($event)">
+                <div class="crop-overlay">
+                  <span class="crop-name">{{ 'RENDEMENT.CROPS.POMEGRANATE' | translate }}</span>
+                </div>
+              </div>
+              <div class="crop-info">
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 150-180 jours</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.POMEGRANATE_WATER' | translate }}</p>
+                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.POMEGRANATE_TEMP' | translate }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="cropError">{{ cropError }}</div>
+        </section>
+
+        <!-- Grille de paramètres -->
+        <div class="grid-2-columns">
+          <!-- Colonne gauche -->
+          <section class="parameters-section">
+            <div class="parameter-inputs">
+              <div class="parameter-group">
+                <h3><ion-icon name="mountain-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.SOIL_PROPERTIES' | translate }}</h3>
+                <div class="input-group">
+                  <label for="area">{{ 'RENDEMENT.PARAMETERS.AREA' | translate }}</label>
+                  <ion-input 
+                    type="number" 
+                    min="0.1" 
+                    step="0.1" 
+                    [(ngModel)]="area"
+                    (ionInput)="validateArea()"
+                  ></ion-input>
+                  <div class="input-error" *ngIf="areaError">{{ areaError }}</div>
+                </div>
+                <div class="input-group">
+                  <label for="soil-type">{{ 'RENDEMENT.PARAMETERS.SOIL_TYPE' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.SOIL_TYPE', 'RENDEMENT.INFO.SOIL_TYPE')">ⓘ</span>
+                  </label>
+                  <ion-select 
+                    [(ngModel)]="soilType" 
+                    interface="popover"
+                  >
+                    <ion-select-option value="argileux">{{ 'RENDEMENT.SOIL_TYPES.CLAY' | translate }}</ion-select-option>
+                    <ion-select-option value="limoneux">{{ 'RENDEMENT.SOIL_TYPES.SILTY' | translate }}</ion-select-option>
+                    <ion-select-option value="sableux">{{ 'RENDEMENT.SOIL_TYPES.SANDY' | translate }}</ion-select-option>
+                    <ion-select-option value="loameux">{{ 'RENDEMENT.SOIL_TYPES.LOAMY' | translate }}</ion-select-option>
+                  </ion-select>
+                </div>
+                <div class="input-group">
+                  <label for="ph">{{ 'RENDEMENT.PARAMETERS.SOIL_PH' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.SOIL_PH', 'RENDEMENT.INFO.SOIL_PH')">ⓘ</span>
+                  </label>
+                  <div class="slider-container">
+                    <ion-range 
+                      [(ngModel)]="ph" 
+                      min="4" 
+                      max="9" 
+                      step="0.1"
+                    >
+                      <ion-label slot="start">4</ion-label>
+                      <ion-label slot="end">9</ion-label>
+                    </ion-range>
+                    <span class="slider-value">{{ ph }}</span>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="organic-matter">{{ 'RENDEMENT.PARAMETERS.ORGANIC_MATTER' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.ORGANIC_MATTER', 'RENDEMENT.INFO.ORGANIC_MATTER')">ⓘ</span>
+                  </label>
+                  <div class="slider-container">
+                    <ion-range 
+                      [(ngModel)]="organicMatter" 
+                      min="0" 
+                      max="10" 
+                      step="0.1"
+                    >
+                      <ion-label slot="start">0</ion-label>
+                      <ion-label slot="end">10</ion-label>
+                    </ion-range>
+                    <span class="slider-value">{{ organicMatter }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="parameter-group">
+                <h3><ion-icon name="flask-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.SOIL_NUTRIENTS' | translate }}</h3>
+                <div class="input-group">
+                  <label for="nitrogen">{{ 'RENDEMENT.PARAMETERS.NITROGEN' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.NITROGEN', 'RENDEMENT.INFO.NITROGEN')">ⓘ</span>
+                  </label>
+                  <div class="slider-container">
+                    <ion-range 
+                      [(ngModel)]="nitrogen" 
+                      min="0" 
+                      max="200" 
+                      step="1"
+                    >
+                      <ion-label slot="start">0</ion-label>
+                      <ion-label slot="end">200</ion-label>
+                    </ion-range>
+                    <span class="slider-value">{{ nitrogen }}</span>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="phosphorus">{{ 'RENDEMENT.PARAMETERS.PHOSPHORUS' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.PHOSPHORUS', 'RENDEMENT.INFO.PHOSPHORUS')">ⓘ</span>
+                  </label>
+                  <div class="slider-container">
+                    <ion-range 
+                      [(ngModel)]="phosphorus" 
+                      min="0" 
+                      max="200" 
+                      step="1"
+                    >
+                      <ion-label slot="start">0</ion-label>
+                      <ion-label slot="end">200</ion-label>
+                    </ion-range>
+                    <span class="slider-value">{{ phosphorus }}</span>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="potassium">{{ 'RENDEMENT.PARAMETERS.POTASSIUM' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.POTASSIUM', 'RENDEMENT.INFO.POTASSIUM')">ⓘ</span>
+                  </label>
+                  <div class="slider-container">
+                    <ion-range 
+                      [(ngModel)]="potassium" 
+                      min="0" 
+                      max="200" 
+                      step="1"
+                    >
+                      <ion-label slot="start">0</ion-label>
+                      <ion-label slot="end">200</ion-label>
+                    </ion-range>
+                    <span class="slider-value">{{ potassium }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Colonne droite -->
+          <section class="parameters-section">
+            <div class="parameter-inputs">
+              <div class="parameter-group">
+                <h3><ion-icon name="partly-sunny-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.CLIMATE_CONDITIONS' | translate }}</h3>
+                <div class="input-group">
+                  <label for="rainfall">{{ 'RENDEMENT.PARAMETERS.RAINFALL' | translate }} <span class="annual-badge">(annuelle)</span>
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.RAINFALL', 'RENDEMENT.INFO.RAINFALL')">ⓘ</span>
+                  </label>
+                  <div class="slider-container">
+                    <ion-range 
+                      [(ngModel)]="rainfall" 
+                      min="0" 
+                      max="2000" 
+                      step="10"
+                    >
+                      <ion-label slot="start">0</ion-label>
+                      <ion-label slot="end">2000</ion-label>
+                    </ion-range>
+                    <span class="slider-value">{{ rainfall }}</span>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="temperature">{{ 'RENDEMENT.PARAMETERS.TEMPERATURE' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.TEMPERATURE', 'RENDEMENT.INFO.TEMPERATURE')">ⓘ</span>
+                  </label>
+                  <div class="slider-container">
+                    <ion-range 
+                      [(ngModel)]="temperature" 
+                      min="10" 
+                      max="40" 
+                      step="0.1"
+                    >
+                      <ion-label slot="start">10</ion-label>
+                      <ion-label slot="end">40</ion-label>
+                    </ion-range>
+                    <span class="slider-value">{{ temperature }}</span>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="humidity">{{ 'RENDEMENT.PARAMETERS.HUMIDITY' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.HUMIDITY', 'RENDEMENT.INFO.HUMIDITY')">ⓘ</span>
+                  </label>
+                  <div class="slider-container">
+                    <ion-range 
+                      [(ngModel)]="humidity" 
+                      min="30" 
+                      max="100" 
+                      step="1"
+                    >
+                      <ion-label slot="start">30</ion-label>
+                      <ion-label slot="end">100</ion-label>
+                    </ion-range>
+                    <span class="slider-value">{{ humidity }}</span>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="sunlight">{{ 'RENDEMENT.PARAMETERS.SUNLIGHT' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.SUNLIGHT', 'RENDEMENT.INFO.SUNLIGHT')">ⓘ</span>
+                  </label>
+                  <div class="slider-container">
+                    <ion-range 
+                      [(ngModel)]="sunlight" 
+                      min="4" 
+                      max="14" 
+                      step="0.5"
+                    >
+                      <ion-label slot="start">4</ion-label>
+                      <ion-label slot="end">14</ion-label>
+                    </ion-range>
+                    <span class="slider-value">{{ sunlight }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="parameter-group">
+                <h3><ion-icon name="tractor-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.CULTURAL_PRACTICES' | translate }}</h3>
+                <div class="input-group">
+                  <label for="planting-density">{{ 'RENDEMENT.PARAMETERS.PLANTING_DENSITY' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.PLANTING_DENSITY', 'RENDEMENT.INFO.PLANTING_DENSITY')">ⓘ</span>
+                  </label>
+                  <ion-input 
+                    type="number" 
+                    min="1000" 
+                    max="500000" 
+                    step="1000" 
+                    [(ngModel)]="plantingDensity"
+                    (ionInput)="validateDensity()"
+                  ></ion-input>
+                  <div class="input-error" *ngIf="densityError">{{ densityError }}</div>
+                </div>
+                <div class="input-group">
+                  <label for="irrigation-type">{{ 'RENDEMENT.PARAMETERS.IRRIGATION_TYPE' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.IRRIGATION_TYPE', 'RENDEMENT.INFO.IRRIGATION_TYPE')">ⓘ</span>
+                  </label>
+                  <ion-select 
+                    [(ngModel)]="irrigationType" 
+                    interface="popover"
+                  >
+                    <ion-select-option value="pluie">{{ 'RENDEMENT.IRRIGATION_TYPES.RAIN' | translate }}</ion-select-option>
+                    <ion-select-option value="gravitaire">{{ 'RENDEMENT.IRRIGATION_TYPES.GRAVITY' | translate }}</ion-select-option>
+                    <ion-select-option value="aspersion">{{ 'RENDEMENT.IRRIGATION_TYPES.SPRINKLER' | translate }}</ion-select-option>
+                    <ion-select-option value="goutte">{{ 'RENDEMENT.IRRIGATION_TYPES.DRIP' | translate }}</ion-select-option>
+                    <ion-select-option value="pivot">{{ 'RENDEMENT.IRRIGATION_TYPES.PIVOT' | translate }}</ion-select-option>
+                  </ion-select>
+                </div>
+                <div class="input-group">
+                  <label for="pesticide-use">{{ 'RENDEMENT.PARAMETERS.PESTICIDE_USE' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.PESTICIDE_USE', 'RENDEMENT.INFO.PESTICIDE_USE')">ⓘ</span>
+                  </label>
+                  <ion-select 
+                    [(ngModel)]="pesticideUse" 
+                    interface="popover"
+                  >
+                    <ion-select-option value="none">{{ 'RENDEMENT.PESTICIDE_USAGE.NONE' | translate }}</ion-select-option>
+                    <ion-select-option value="low">{{ 'RENDEMENT.PESTICIDE_USAGE.LOW' | translate }}</ion-select-option>
+                    <ion-select-option value="moderate">{{ 'RENDEMENT.PESTICIDE_USAGE.MODERATE' | translate }}</ion-select-option>
+                    <ion-select-option value="high">{{ 'RENDEMENT.PESTICIDE_USAGE.HIGH' | translate }}</ion-select-option>
+                  </ion-select>
+                </div>
+                <div class="input-group">
+                  <label for="rotation">{{ 'RENDEMENT.PARAMETERS.CROP_ROTATION' | translate }}
+                    <span class="info-icon" (click)="showInfo('RENDEMENT.PARAMETERS.CROP_ROTATION', 'RENDEMENT.INFO.CROP_ROTATION')">ⓘ</span>
+                  </label>
+                  <ion-select 
+                    [(ngModel)]="rotation" 
+                    interface="popover"
+                  >
+                    <ion-select-option value="none">{{ 'RENDEMENT.ROTATIONS.NONE' | translate }}</ion-select-option>
+                    <ion-select-option value="cereale-legume">{{ 'RENDEMENT.ROTATIONS.CEREAL_LEGUME' | translate }}</ion-select-option>
+                    <ion-select-option value="triennale">{{ 'RENDEMENT.ROTATIONS.THREE_YEAR' | translate }}</ion-select-option>
+                    <ion-select-option value="complexe">{{ 'RENDEMENT.ROTATIONS.COMPLEX' | translate }}</ion-select-option>
+                  </ion-select>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Bouton de prédiction -->
+            <ion-button 
+              color="primary" 
+              expand="block" 
+              size="large"
+              (click)="predictYield()"
+              [disabled]="isLoading"
+            >
+              <ion-icon slot="start" name="calculator-outline"></ion-icon>
+              {{ 'RENDEMENT.PREDICT_BUTTON' | translate }}
+            </ion-button>
+            
+            <!-- Loader -->
+            <div class="loading-spinner" *ngIf="isLoading">
+              <ion-spinner name="crescent"></ion-spinner>
+              {{ 'RENDEMENT.CALCULATING' | translate }}
+            </div>
+          </section>
+        </div>
+
+        <!-- Section Résultats - Version améliorée avec UN SEUL résultat et explication -->
+        <section class="results-section" *ngIf="showResults">
+          <h2 class="section-title">{{ 'RENDEMENT.RESULTS.TITLE' | translate }}</h2>
+          
+          <!-- Carte de résultat unique avec explication -->
+          <div class="result-card-enhanced">
+            <!-- En-tête avec badge de confiance -->
+            <div class="result-header">
+              <div class="title-with-icon">
+                <ion-icon name="analytics-outline"></ion-icon>
+                <h3>{{ 'RENDEMENT.RESULTS.ESTIMATED_YIELD' | translate }}</h3>
+              </div>
+              <div class="confidence-badge" *ngIf="confidenceLevel">
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
+                <span>Fiabilité: {{ confidenceLevel }}%</span>
+              </div>
+            </div>
+            
+            <!-- Valeur principale du rendement -->
+            <div class="result-value-container">
+              <span class="result-value">{{ currentPrediction?.yield | number:'1.0-0' }}</span>
+              <span class="result-unit">{{ 'RENDEMENT.RESULTS.KG_PER_HA' | translate }}</span>
+            </div>
+            
+            <!-- Barre de progression visuelle -->
+            <div class="progress-container">
+              <div class="progress-label">
+                <span>Rendement / Objectif</span>
+                <span>{{ yieldPercentage }}%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="yieldPercentage"></div>
+              </div>
+            </div>
+            
+            <!-- Explication détaillée des facteurs -->
+            <div class="explanation-box" *ngIf="explanationFactors">
+              <h4>
+                <ion-icon name="information-circle-outline"></ion-icon>
+                Analyse des facteurs
+              </h4>
+              
+              <ul class="factors-list">
+                <li *ngFor="let factor of explanationFactors.positive" class="factor-positive">
+                  <ion-icon name="checkmark-circle"></ion-icon>
+                  <span class="factor-text">{{ factor.text }}</span>
+                  <span class="factor-impact">+{{ factor.impact }}%</span>
+                </li>
+                
+                <li *ngFor="let factor of explanationFactors.negative" class="factor-negative">
+                  <ion-icon name="alert-circle"></ion-icon>
+                  <span class="factor-text">{{ factor.text }}</span>
+                  <span class="factor-impact">{{ factor.impact }}%</span>
+                </li>
+              </ul>
+              
+              <div class="summary-box">
+                <ion-icon name="bulb-outline"></ion-icon>
+                <p class="summary-text">{{ explanationFactors.summary }}</p>
+              </div>
+            </div>
+            
+            <!-- Métriques supplémentaires -->
+            <div class="additional-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Surface</span>
+                <span class="metric-value">{{ area }} ha</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Culture</span>
+                <span class="metric-value">{{ getCropName(selectedCrop) }}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Type de sol</span>
+                <span class="metric-value">{{ getSoilTypeName(soilType) }}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Irrigation</span>
+                <span class="metric-value">{{ getIrrigationTypeName(irrigationType) }}</span>
+              </div>
+            </div>
+            
+            <!-- Boutons d'action -->
+            <div class="result-actions">
+              <ion-button 
+                color="primary" 
+                fill="outline"
+                size="small"
+                (click)="savePrediction()"
+              >
+                <ion-icon slot="start" name="bookmark-outline"></ion-icon>
+                {{ 'RENDEMENT.RESULTS.SAVE_PREDICTION' | translate }}
+              </ion-button>
+              
+              <ion-button 
+                color="secondary" 
+                fill="outline"
+                size="small"
+                (click)="exportCsv()"
+              >
+                <ion-icon slot="start" name="download-outline"></ion-icon>
+                {{ 'RENDEMENT.RESULTS.EXPORT_CSV' | translate }}
+              </ion-button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER COMPOSANT -->
+  <app-footer></app-footer>
+
+  <!-- CHATBOT MODAL -->
+  <app-chatbot-modal 
+    [isOpen]="chatbotOpen"
+    [page]="'rendement'"
+    (closeModal)="onChatbotClose()">
+  </app-chatbot-modal>
+</div>
