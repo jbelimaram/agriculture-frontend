@@ -87,7 +87,7 @@
           </div>
           <div class="treatment-info">
             <h4>{{ 'DISEASES.IMAGE_ANALYSIS.RESULTS.TREATMENT' | translate }}:</h4>
-            <p id="treatmentInfo">{{ analysisResult.treatment }}</p>
+            <p id="treatmentInfo" class="treatment-text">{{ analysisResult.treatment }}</p>
             <button class="btn more-info-btn" (click)="showMoreInfo()">{{ 'DISEASES.IMAGE_ANALYSIS.RESULTS.MORE_INFO' | translate }}</button>
           </div>
         </div>
@@ -125,7 +125,6 @@
             <option value="Pomme de terre">{{ 'DISEASES.PLANTS.POTATO' | translate }}</option>
             <option value="Blé">{{ 'DISEASES.PLANTS.WHEAT' | translate }}</option>
             <option value="Maïs">{{ 'DISEASES.PLANTS.CORN' | translate }}</option>
-            <option value="Raisin">{{ 'DISEASES.PLANTS.GRAPE' | translate }}</option>
           </select>
         </div>
       </div>

@@ -1,25 +1,30 @@
 import { Injectable } from '@angular/core';
-import { Router, CanActivate } from '@angular/router';
-import { AuthStateService } from '../services/auth-state.service';
+import { CanActivate, Router } from '@angular/router';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthGuard implements CanActivate {
-  
   constructor(
     private router: Router,
-    private authState: AuthStateService
+    private authService: AuthService
   ) {}
 
   canActivate(): boolean {
-    const hasUser = !!this.authState.getCurrentUserEmail();
+    console.log('🔍 AuthGuard - vérification');
+    const isAuth = this.authService.isAuthenticated();
+    const hasTemp = !!sessionStorage.getItem('temp_registration');
     
-    if (!hasUser) {
-      this.router.navigate(['/login']);
-      return false;
+    console.log('  isAuth:', isAuth, 'hasTemp:', hasTemp);
+    
+    if (isAuth || hasTemp) {
+      console.log('  ✅ Autorisation accordée');
+      return true;
     }
     
-    return true;
+    console.log('  ❌ Redirection vers login');
+    this.router.navigate(['/login']);
+    return false;
   }
 }

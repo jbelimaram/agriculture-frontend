@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable } from 'rxjs';
 
 export interface ChatbotResponse {
   success: boolean;
@@ -9,9 +9,6 @@ export interface ChatbotResponse {
   source: string;
   timestamp: string;
   question?: string;
-  confiance?: number;
-  categorie?: string;
-  sources?: string[];
 }
 
 export interface ChatbotRequest {
@@ -28,40 +25,20 @@ export interface ChatbotRequest {
   providedIn: 'root'
 })
 export class ChatbotService {
-  private apiUrl = 'http://localhost:8002/chat';
+  private apiUrl = 'http://localhost:8001/api/chatbot/ask';  // Ton backend Python
 
   constructor(private http: HttpClient) {}
 
   askQuestion(question: string, context?: any): Observable<ChatbotResponse> {
-    // Déterminer le module en fonction de la page
-    let module = 'general';
-    if (context?.page) {
-      const page = context.page.toLowerCase();
-      if (page.includes('irrigation')) module = 'irrigation';
-      else if (page.includes('maladie') || page.includes('disease')) module = 'maladies';
-      else if (page.includes('rendement') || page.includes('dashboard')) module = 'rendement';
-    }
+    const request: ChatbotRequest = {
+      question: question,
+      context: context
+    };
 
-    // Utiliser GET avec paramètre dans l'URL
-    const apiUrl = `${this.apiUrl}/${module}?question=${encodeURIComponent(question)}`;
-
-    return this.http.get<any>(apiUrl).pipe(
-      map(response => {
-        return {
-          success: true,
-          response: response.reponse || response.response || 'Désolé, je n\'ai pas compris',
-          expert: 'Assistant IA Agriculture',
-          source: response.categorie || 'base de connaissances',
-          timestamp: new Date().toISOString(),
-          question: question,
-          confiance: response.trouve ? 0.9 : 0.5,
-          categorie: response.categorie,
-          sources: response.sources || []
-        };
-      })
-    );
+    return this.http.post<ChatbotResponse>(this.apiUrl, request);
   }
 
+  // Questions rapides pré-définies par page
   getQuickQuestions(page: string): string[] {
     const questions: { [key: string]: string[] } = {
       'diseases': [
@@ -90,6 +67,7 @@ export class ChatbotService {
         'Comment aider la communauté ?'
       ]
     };
+
     return questions[page] || ['Comment puis-je vous aider ?'];
   }
 }

@@ -4,15 +4,11 @@ import { BrowserModule } from '@angular/platform-browser';
 import { RouteReuseStrategy } from '@angular/router';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
-
+import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
-import { AngularFireModule } from '@angular/fire/compat';
-import { AngularFireAuthModule } from '@angular/fire/compat/auth';
-import { environment } from '../environments/environment';
-
-// ===== IMPORTATION DU CHATBOT MODULE (MAINTENANT AU BON ENDROIT) =====
+// ===== IMPORTATION DU CHATBOT MODULE =====
 import { ChatbotModalModule } from './components/chatbot-modal/chatbot-modal.module';
 
 import { AppComponent } from './app.component';
@@ -29,8 +25,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     HttpClientModule,
     IonicModule.forRoot(),
     AppRoutingModule,
-    
-    // ===== TRANSLATE MODULE =====
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -38,20 +32,13 @@ export function HttpLoaderFactory(http: HttpClient) {
         deps: [HttpClient]
       }
     }),
-    
-    // ===== FIREBASE =====
-    AngularFireModule.initializeApp(environment.firebase),
-    AngularFireAuthModule,
-    
-    // ===== CHATBOT MODULE (MAINTENANT ICI) =====
-    // Ce module sera disponible dans TOUTES les pages
+    // ===== CHATBOT MODULE =====
     ChatbotModalModule
   ],
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }
   ],
   bootstrap: [AppComponent],
-  // ===== AJOUTER CUSTOM_ELEMENTS_SCHEMA POUR IONIC =====
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule {}

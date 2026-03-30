@@ -1,11 +1,8 @@
 <!-- src/app/pages/accueil/accueil.page.html -->
 <ion-header>
   <ion-toolbar>
-    <!-- AgriTunisie + FR|AR à gauche -->
     <div class="header-left">
       <span class="logo-text">Agri<span class="accent">Tunisie</span></span>
-      
-      <!-- BOUTONS FR|AR APRÈS AgriTunisie -->
       <div class="language-selector">
         <ion-button fill="clear" size="small" class="lang-btn" 
                     [class.active]="getCurrentLang() === 'fr'" 
@@ -20,23 +17,16 @@
         </ion-button>
       </div>
     </div>
-    
-    <!-- Boutons à droite -->
     <ion-buttons slot="end">
-      <!-- Lien vers la démo -->
       <ion-button routerLink="/demo" fill="clear">
         <ion-icon name="play-circle" slot="start"></ion-icon>
         {{ 'COMMON.DEMO' | translate }}
       </ion-button>
-      
-      <!-- SE CONNECTER - OUVRE MODALE LOGIN -->
-      <ion-button (click)="openLoginModal()" color="primary" class="login-btn">
+      <ion-button routerLink="/login" color="primary" class="login-btn">
         <ion-icon name="log-in" slot="start"></ion-icon>
         {{ 'COMMON.LOGIN' | translate }}
       </ion-button>
-      
-      <!-- S'INSCRIRE - OUVRE MODALE REGISTER -->
-      <ion-button (click)="openRegisterModal()" color="primary" class="register-btn">
+      <ion-button routerLink="/register" color="primary" class="register-btn">
         <ion-icon name="person-add" slot="start"></ion-icon>
         {{ 'COMMON.REGISTER' | translate }}
       </ion-button>
@@ -45,27 +35,21 @@
 </ion-header>
 
 <ion-content>
-  
-  <!-- HERO SECTION 3D -->
   <div class="hero-section">
     <div class="hero-content">
       <h1 [innerHTML]="'HERO.TITLE' | translate"></h1>
-      
       <p>{{ 'HERO.SUBTITLE' | translate }}</p>
-      
       <div class="hero-buttons">
         <ion-button routerLink="/demo" size="large" class="demo-btn">
           <ion-icon name="rocket" slot="start"></ion-icon>
           {{ 'COMMON.TRY_DEMO' | translate }}
         </ion-button>
-        <ion-button (click)="openRegisterModal()" size="large" fill="outline" class="register-btn">
+        <ion-button routerLink="/register" size="large" fill="outline" class="register-btn">
           <ion-icon name="person-add" slot="start"></ion-icon>
           {{ 'COMMON.REGISTER' | translate }}
         </ion-button>
       </div>
     </div>
-    
-    <!-- ÉLÉMENTS 3D FLOTTANTS (5 CAPTEURS) -->
     <div class="floating-elements">
       <div class="float-card card-1">
         <ion-icon name="water"></ion-icon>
@@ -88,31 +72,13 @@
           <span>98%</span>
         </div>
       </div>
-      <!-- NOUVEAU : Capteur d'ensoleillement -->
-      <div class="float-card card-4">
-        <ion-icon name="sunny"></ion-icon>
-        <div>
-          <strong>{{ 'HERO.SUNLIGHT' | translate }}</strong>
-          <span>8.5 h</span>
-        </div>
-      </div>
-      <!-- NOUVEAU : Capteur de gaz et fumée -->
-      <div class="float-card card-5">
-        <ion-icon name="flame"></ion-icon>
-        <div>
-          <strong>{{ 'HERO.GAS_SMOKE' | translate }}</strong>
-          <span>0 ppm</span>
-        </div>
-      </div>
     </div>
   </div>
 
-  <!-- POURQUOI NOUS CHOISIR -->
   <div class="section-title">
     <h2>{{ 'FEATURES.TITLE' | translate }}</h2>
     <p>{{ 'FEATURES.SUBTITLE' | translate }}</p>
   </div>
-
   <div class="why-grid">
     <div class="why-card">
       <div class="card-icon" style="background: #2E7D32">
@@ -121,7 +87,6 @@
       <h3>{{ 'FEATURES.PRECISION.TITLE' | translate }}</h3>
       <p>{{ 'FEATURES.PRECISION.DESC' | translate }}</p>
     </div>
-
     <div class="why-card">
       <div class="card-icon" style="background: #2E7D32">
         <ion-icon name="water"></ion-icon>
@@ -129,7 +94,6 @@
       <h3>{{ 'FEATURES.WATER.TITLE' | translate }}</h3>
       <p>{{ 'FEATURES.WATER.DESC' | translate }}</p>
     </div>
-
     <div class="why-card">
       <div class="card-icon" style="background: #2E7D32">
         <ion-icon name="trending-up"></ion-icon>
@@ -137,7 +101,6 @@
       <h3>{{ 'FEATURES.YIELD.TITLE' | translate }}</h3>
       <p>{{ 'FEATURES.YIELD.DESC' | translate }}</p>
     </div>
-
     <div class="why-card">
       <div class="card-icon" style="background: #2E7D32">
         <ion-icon name="bug"></ion-icon>
@@ -147,12 +110,10 @@
     </div>
   </div>
 
-  <!-- AVANTAGES -->
   <div class="section-title">
     <h2>{{ 'ADVANTAGES.TITLE' | translate }}</h2>
     <p>{{ 'ADVANTAGES.SUBTITLE' | translate }}</p>
   </div>
-
   <div class="advantages-grid">
     <div class="advantage-item">
       <ion-icon name="checkmark-circle" style="color: #2E7D32"></ion-icon>
@@ -161,7 +122,6 @@
         <p>{{ 'ADVANTAGES.TURNKEY.DESC' | translate }}</p>
       </div>
     </div>
-
     <div class="advantage-item">
       <ion-icon name="checkmark-circle" style="color: #2E7D32"></ion-icon>
       <div>
@@ -169,7 +129,6 @@
         <p>{{ 'ADVANTAGES.SUPPORT.DESC' | translate }}</p>
       </div>
     </div>
-
     <div class="advantage-item">
       <ion-icon name="checkmark-circle" style="color: #2E7D32"></ion-icon>
       <div>
@@ -177,7 +136,6 @@
         <p>{{ 'ADVANTAGES.TRAINING.DESC' | translate }}</p>
       </div>
     </div>
-
     <div class="advantage-item">
       <ion-icon name="checkmark-circle" style="color: #2E7D32"></ion-icon>
       <div>
@@ -187,7 +145,6 @@
     </div>
   </div>
 
-  <!-- APPEL À L'ACTION -->
   <div class="cta-section">
     <h2>{{ 'CTA.TITLE' | translate }}</h2>
     <p>{{ 'CTA.SUBTITLE' | translate }}</p>
@@ -196,21 +153,12 @@
         <ion-icon name="play-circle" slot="start"></ion-icon>
         {{ 'CTA.TRY_DEMO' | translate }}
       </ion-button>
-      <ion-button (click)="openRegisterModal()" class="cta-register">
+      <ion-button routerLink="/register" class="cta-register">
         <ion-icon name="person-add" slot="start"></ion-icon>
         {{ 'CTA.REGISTER' | translate }}
       </ion-button>
     </div>
   </div>
 
-  <!-- FOOTER COMPOSANT -->
   <app-footer></app-footer>
-  
 </ion-content>
-
-<!-- MODALE D'AUTHENTIFICATION -->
-<app-auth-modal 
-  [isOpen]="authModalOpen"
-  [initialTab]="authModalTab"
-  (closeModal)="closeAuthModal()">
-</app-auth-modal>

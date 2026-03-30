@@ -192,54 +192,18 @@
     font-size: 13px;
     line-height: 1.4;
     color: var(--text-dark);
-    position: relative;
 
     p {
       margin: 0 0 4px 0;
       word-wrap: break-word;
-      user-select: text;
-      -webkit-user-select: text;
-      -moz-user-select: text;
-    }
-  }
-
-  /* ===== NOUVEAU : FOOTER DE MESSAGE AVEC BOUTON COPIER ===== */
-  .message-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 4px;
-  }
-
-  .message-time {
-    font-size: 9px;
-    color: var(--text-muted);
-  }
-
-  /* ===== NOUVEAU : BOUTON COPIER ===== */
-  .copy-btn {
-    opacity: 0;
-    background: transparent;
-    border: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: opacity 0.2s ease, color 0.2s ease;
-    padding: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    &:hover {
-      color: var(--green-primary);
     }
 
-    ion-icon {
-      font-size: 14px;
+    .message-time {
+      display: block;
+      font-size: 9px;
+      color: var(--text-muted);
+      text-align: right;
     }
-  }
-
-  .bot-message .message-content:hover .copy-btn {
-    opacity: 1;
   }
 }
 

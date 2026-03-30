@@ -13,18 +13,40 @@ export class DashboardGuard implements CanActivate {
   ) {}
 
   canActivate(): boolean {
+    console.log('🛡️ DashboardGuard - vérification');
+    
     const userEmail = this.authState.getCurrentUserEmail();
+    const userRole = this.authState.getCurrentUserRole();
     
     if (!userEmail) {
+      console.log('  ❌ Pas d\'email utilisateur, redirection vers login');
       this.router.navigate(['/login']);
       return false;
     }
     
-    if (!this.authState.hasFarmConfiguration()) {
+    // Vérifier que l'utilisateur est bien un agriculteur
+    if (userRole !== 'agriculteur') {
+      console.log('  ❌ Accès refusé - réservé aux agriculteurs');
+      
+      // Si c'est un admin, rediriger vers la page admin
+      if (userRole === 'admin') {
+        this.router.navigate(['/admin']);
+      } else {
+        this.router.navigate(['/accueil']);
+      }
+      return false;
+    }
+    
+    const hasFarm = this.authState.hasFarmConfiguration();
+    console.log('  hasFarm:', hasFarm);
+    
+    if (!hasFarm) {
+      console.log('  ⚠️ Ferme non configurée, redirection vers farm-setup');
       this.router.navigate(['/farm-setup']);
       return false;
     }
     
+    console.log('  ✅ Accès autorisé au dashboard');
     return true;
   }
 }

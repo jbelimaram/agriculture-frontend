@@ -1,294 +1,173 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
-
-// ============ IMPORTS FIREBASE CORRIGÉS ============
-import { AngularFireAuth } from '@angular/fire/compat/auth';
-import firebase from 'firebase/compat/app';
-import 'firebase/compat/auth';
+import { Observable, firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  
+  private apiUrl = 'http://127.0.0.1:8000';
+
   constructor(
-    private router: Router,
-    private alertController: AlertController,
-    private afAuth: AngularFireAuth
-  ) {
-    console.log('🔥 AuthService initialisé');
+    private http: HttpClient,
+    private router: Router
+  ) {}
+
+  /**
+   * Vérifie si un utilisateur existe déjà
+   */
+  checkUserExists(email: string): Observable<boolean> {
+    return this.http.get<boolean>(`${this.apiUrl}/check-user-exists`, { params: { email } });
   }
 
-  // ============ CONNEXION GOOGLE AVEC REDIRECTION INTELLIGENTE ============
-  async signInWithGoogle(): Promise<boolean> {
-    console.log('🔐 Connexion Google démarrée');
-    
+  /**
+   * Vérifie si un email est disponible (pour l'inscription)
+   */
+  checkEmail(email: string): Observable<{available: boolean}> {
+    return this.http.get<{available: boolean}>(`${this.apiUrl}/check-email`, { params: { email } });
+  }
+
+  /**
+   * Gère le token JWT reçu de Google ou autre OAuth
+   */
+  handleToken(token: string): any {
     try {
-      // Créer le provider Google
-      const provider = new firebase.auth.GoogleAuthProvider();
+      // Décoder le token JWT
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      console.log('✅ Token décodé:', payload);
       
-      console.log('✅ Provider créé avec succès');
-      
-      // Ouvrir la popup Google
-      const result = await this.afAuth.signInWithPopup(provider);
-      
-      console.log('✅ Succès!', result.user?.email);
-      console.log('🆔 UID:', result.user?.uid);
-      
-      // Préparer les données utilisateur
-      const displayName = result.user?.displayName || '';
-      const nameParts = displayName.split(' ');
-      const firstName = nameParts[0] || '';
-      const lastName = nameParts.slice(1).join(' ') || '';
-      
+      // Construire l'objet utilisateur (format unifié)
       const user = {
-        uid: result.user?.uid,
-        email: result.user?.email || '',
-        displayName: displayName,
-        firstName: firstName,
-        lastName: lastName,
-        photoURL: result.user?.photoURL,
-        farmConfigured: false
+        email: payload.email || payload.sub,
+        username: payload.username || payload.email?.split('@')[0] || 'Utilisateur',
+        hasFarm: payload.hasFarm === true,
+        role: payload.role || 'agriculteur'  // Rôle depuis le token
       };
       
-      // Sauvegarder dans localStorage
-      localStorage.setItem('current_user', JSON.stringify(user));
-      if (result.user?.email) {
-        localStorage.setItem('current_user_email', result.user.email);
-      }
+      // Stocker dans sessionStorage
+      sessionStorage.setItem('current_user', JSON.stringify(user));
+      sessionStorage.setItem('current_user_email', user.email);
+      sessionStorage.setItem('farm_configured', user.hasFarm ? 'true' : 'false');
+      sessionStorage.setItem('user_role', user.role);
       
-      // ============ VÉRIFICATION INTELLIGENTE ============
-      // Vérifier si l'utilisateur a DÉJÀ une ferme configurée
-      const email = result.user?.email;
-      const farmConfig = email ? localStorage.getItem('farm_' + email) : null;
-      
-      // Message de bienvenue (optionnel)
-      const alert = await this.alertController.create({
-        header: 'Bienvenue',
-        message: `Bonjour ${firstName || ''} !`,
-        buttons: ['OK']
-      });
-      await alert.present();
-      
-      // ============ REDIRECTION INTELLIGENTE ============
-      if (farmConfig) {
-        // 🔵 ANCIEN CLIENT : Ferme déjà configurée → Dashboard
-        console.log('🏠 Ancien client - Redirection vers Dashboard');
-        setTimeout(() => {
-          this.router.navigate(['/dashboard']);
-        }, 1500);
-      } else {
-        // 🟢 NOUVEAU CLIENT : Pas de ferme → Farm Setup
-        console.log('🌱 Nouveau client - Redirection vers Farm Setup');
-        setTimeout(() => {
-          this.router.navigate(['/farm-setup']);
-        }, 1500);
-      }
-      
-      return true;
-      
-    } catch (error: any) {
-      console.error('❌ Erreur Google:', error);
-      console.error('Code:', error.code);
-      console.error('Message:', error.message);
-      
-      let message = 'Impossible de se connecter avec Google.';
-      
-      if (error.code === 'auth/popup-closed-by-user') {
-        message = 'Connexion annulée. Vous avez fermé la fenêtre.';
-      } else if (error.code === 'auth/popup-blocked') {
-        message = 'La fenêtre Google a été bloquée. Autorisez les popups.';
-      }
-      
-      const alert = await this.alertController.create({
-        header: 'Erreur',
-        message: message,
-        buttons: ['OK']
-      });
-      await alert.present();
-      
-      return false;
+      console.log('✅ Utilisateur stocké dans sessionStorage:', user);
+      return user;
+    } catch (error) {
+      console.error('❌ Erreur décodage token:', error);
+      throw new Error('Invalid token');
     }
   }
 
-  // ============ MOT DE PASSE OUBLIÉ ============
-  async sendPasswordResetEmail(email: string): Promise<boolean> {
+  /**
+   * Login avec email/password
+   */
+  async login(email: string, password: string): Promise<any> {
     try {
-      await this.afAuth.sendPasswordResetEmail(email);
-      
-      const alert = await this.alertController.create({
-        header: 'Succès',
-        message: 'Email envoyé! Vérifiez votre boîte de réception.',
-        buttons: ['OK']
-      });
-      await alert.present();
-      
-      return true;
-    } catch (error: any) {
-      console.error('Erreur:', error);
-      
-      let message = 'Impossible d\'envoyer l\'email.';
-      if (error.code === 'auth/user-not-found') {
-        message = 'Aucun compte avec cet email.';
-      }
-      
-      const alert = await this.alertController.create({
-        header: 'Erreur',
-        message: message,
-        buttons: ['OK']
-      });
-      await alert.present();
-      
-      return false;
-    }
-  }
-
-  // ============ INSCRIPTION (Email/Mot de passe) ============
-  async register(userData: any): Promise<boolean> {
-    console.log('📝 Inscription pour:', userData.email);
-    
-    try {
-      const result = await this.afAuth.createUserWithEmailAndPassword(
-        userData.email, 
-        userData.password
+      const response: any = await firstValueFrom(
+        this.http.post(`${this.apiUrl}/login`, { email, password })
       );
       
-      console.log('✅ Compte créé:', result.user?.uid);
-      
-      await result.user?.updateProfile({
-        displayName: userData.firstName + ' ' + userData.lastName
-      });
-      
-      const newUser = {
-        uid: result.user?.uid,
-        firstName: userData.firstName,
-        lastName: userData.lastName,
-        email: userData.email,
-        phone: userData.phone,
-        registrationDate: new Date().toISOString(),
-        farmConfigured: false
-      };
-      
-      localStorage.setItem('user_' + userData.email, JSON.stringify(newUser));
-      localStorage.setItem('current_user', JSON.stringify(newUser));
-      localStorage.setItem('current_user_email', userData.email);
-      
-      console.log('🔄 Nouvel utilisateur → Farm Setup');
-      
-      setTimeout(() => {
-        this.router.navigate(['/farm-setup']);
-      }, 100);
-      
-      return true;
-      
-    } catch (error: any) {
-      console.error('❌ Erreur:', error);
-      
-      let message = 'Impossible de créer le compte.';
-      if (error.code === 'auth/email-already-in-use') {
-        message = 'Cet email est déjà utilisé.';
-      } else if (error.code === 'auth/weak-password') {
-        message = 'Le mot de passe est trop faible (minimum 6 caractères).';
+      if (!response.email || !response.username) {
+        throw new Error('Réponse invalide du serveur');
       }
-      
-      const alert = await this.alertController.create({
-        header: 'Erreur',
-        message: message,
-        buttons: ['OK']
-      });
-      await alert.present();
-      
-      return false;
+
+      const user = {
+        email: response.email,
+        username: response.username,
+        hasFarm: response.hasFarm === true,
+        role: response.role || 'agriculteur'  // Rôle depuis la réponse
+      };
+
+      // Stockage en sessionStorage
+      sessionStorage.setItem('current_user', JSON.stringify(user));
+      sessionStorage.setItem('current_user_email', email);
+      sessionStorage.setItem('farm_configured', user.hasFarm ? 'true' : 'false');
+      sessionStorage.setItem('user_role', user.role);
+
+      return user;
+    } catch (error) {
+      console.error('Erreur login:', error);
+      throw error;
     }
   }
 
-  // ============ CONNEXION (Email/Mot de passe) ============
-  async login(email: string, password: string): Promise<boolean> {
-    console.log('🔐 Connexion pour:', email);
-    
-    try {
-      const result = await this.afAuth.signInWithEmailAndPassword(email, password);
-      
-      console.log('✅ Connexion réussie:', result.user?.uid);
-      
-      let user = {
-        uid: result.user?.uid,
-        email: result.user?.email,
-        displayName: result.user?.displayName,
-        farmConfigured: false
-      };
-      
-      const localUserStr = localStorage.getItem('user_' + email);
-      if (localUserStr) {
-        user = { ...user, ...JSON.parse(localUserStr) };
-      }
-      
-      localStorage.setItem('current_user', JSON.stringify(user));
-      localStorage.setItem('current_user_email', email);
-      
-      // ============ VÉRIFICATION INTELLIGENTE ============
-      const farmConfig = localStorage.getItem('farm_' + email);
-      
-      if (farmConfig) {
-        console.log('🏠 Ancien client - Redirection vers Dashboard');
-        setTimeout(() => {
-          this.router.navigate(['/dashboard']);
-        }, 100);
-      } else {
-        console.log('🌱 Nouveau client - Redirection vers Farm Setup');
-        setTimeout(() => {
-          this.router.navigate(['/farm-setup']);
-        }, 100);
-      }
-      
-      return true;
-      
-    } catch (error: any) {
-      console.error('❌ Erreur:', error);
-      
-      let message = 'Email ou mot de passe incorrect.';
-      if (error.code === 'auth/user-not-found') {
-        message = 'Aucun compte avec cet email.';
-      } else if (error.code === 'auth/wrong-password') {
-        message = 'Mot de passe incorrect.';
-      } else if (error.code === 'auth/too-many-requests') {
-        message = 'Trop de tentatives. Réessayez plus tard.';
-      }
-      
-      const alert = await this.alertController.create({
-        header: 'Erreur',
-        message: message,
-        buttons: ['OK']
-      });
-      await alert.present();
-      
-      return false;
-    }
-  }
-
-  // ============ DÉCONNEXION ============
-  async logout(): Promise<void> {
-    console.log('🚪 Déconnexion');
-    await this.afAuth.signOut();
-    localStorage.removeItem('current_user');
-    localStorage.removeItem('current_user_email');
-    this.router.navigate(['/login']);
-  }
-
-  // ============ VALIDATION EMAIL ============
-  validateEmail(email: string): boolean {
-    const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    return re.test(email);
-  }
-
-  // ============ UTILITAIRES ============
+  /**
+   * Vérifie si l'utilisateur est authentifié
+   */
   isAuthenticated(): boolean {
-    return !!localStorage.getItem('current_user');
+    return !!sessionStorage.getItem('current_user');
   }
 
+  /**
+   * Récupère l'utilisateur courant
+   */
   getCurrentUser(): any {
-    const userStr = localStorage.getItem('current_user');
-    return userStr ? JSON.parse(userStr) : null;
+    const userStr = sessionStorage.getItem('current_user');
+    if (userStr) {
+      try {
+        const user = JSON.parse(userStr);
+        // Si le rôle manque (ancienne session), on le récupère du stockage séparé
+        if (!user.role) {
+          user.role = sessionStorage.getItem('user_role') || 'agriculteur';
+        }
+        return user;
+      } catch (e) {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Récupère le rôle de l'utilisateur
+   */
+  getUserRole(): string | null {
+    return sessionStorage.getItem('user_role');
+  }
+
+  /**
+   * Vérifie si l'utilisateur est un administrateur
+   */
+  isAdmin(): boolean {
+    const role = this.getUserRole();
+    return role === 'admin';
+  }
+
+  /**
+   * Vérifie si l'utilisateur est un agriculteur
+   */
+  isFarmer(): boolean {
+    const role = this.getUserRole();
+    return role === 'agriculteur';
+  }
+
+  /**
+   * Vérifie si l'utilisateur a une ferme configurée
+   */
+  hasFarm(): boolean {
+    const farmConfigured = sessionStorage.getItem('farm_configured');
+    if (farmConfigured) {
+      return farmConfigured === 'true';
+    }
+    
+    const user = this.getCurrentUser();
+    return user?.hasFarm === true;
+  }
+
+  /**
+   * Déconnexion
+   */
+  logout(): void {
+    sessionStorage.clear();
+    this.router.navigate(['/accueil']);
+  }
+
+  /**
+   * Validation d'email
+   */
+  validateEmail(email: string): boolean {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
   }
 }

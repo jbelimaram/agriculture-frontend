@@ -1,4 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+// src/app/pages/accueil/accueil.page.ts
+import { Component } from '@angular/core';
 import { TranslationService } from '../../services/translation.service';
 
 @Component({
@@ -8,16 +9,10 @@ import { TranslationService } from '../../services/translation.service';
   standalone: false
 })
 export class AccueilPage {
-  
   currentLang: string = 'fr';
-  
-  // ===== PROPRIÉTÉS POUR LA MODALE =====
-  authModalOpen: boolean = false;
-  authModalTab: 'login' | 'register' = 'login';
 
   constructor(
-    private translationService: TranslationService,
-    private cdr: ChangeDetectorRef
+    private translationService: TranslationService
   ) {
     this.currentLang = this.translationService.getCurrentLang();
     console.log('✅ Page Accueil chargée, langue:', this.currentLang);
@@ -26,28 +21,9 @@ export class AccueilPage {
   changeLanguage(lang: string) {
     this.translationService.switchLanguage(lang);
     this.currentLang = lang;
-    this.cdr.detectChanges();
   }
 
   getCurrentLang(): string {
     return this.currentLang;
-  }
-
-  // ===== MÉTHODES POUR LA MODALE =====
-  openLoginModal() {
-    console.log('📱 Ouverture de la modale de connexion');
-    this.authModalTab = 'login';
-    this.authModalOpen = true;
-  }
-
-  openRegisterModal() {
-    console.log('📱 Ouverture de la modale d\'inscription');
-    this.authModalTab = 'register';
-    this.authModalOpen = true;
-  }
-
-  closeAuthModal() {
-    console.log('📱 Fermeture de la modale');
-    this.authModalOpen = false;
   }
 }

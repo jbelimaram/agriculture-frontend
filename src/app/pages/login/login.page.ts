@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
 import { TranslationService } from '../../services/translation.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -14,14 +13,9 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class LoginPage implements OnInit {
   loginForm: FormGroup;
-  resetForm: FormGroup;
   
   showPassword = false;
   captchaCode = '';
-  showResetModal = false;
-  isResetting = false;
-  resetSuccess = false;
-  successMessage = '';
   
   isLoading = false;
   formError = '';
@@ -36,19 +30,13 @@ export class LoginPage implements OnInit {
     private fb: FormBuilder,
     private router: Router,
     private authService: AuthService,
-    private alertController: AlertController,
     private translationService: TranslationService,
     private translate: TranslateService
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      captcha: ['', Validators.required],
-      remember: [false]
-    });
-    
-    this.resetForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]]
+      captcha: ['', Validators.required]
     });
     
     this.currentLang = this.translationService.getCurrentLang();
@@ -57,14 +45,12 @@ export class LoginPage implements OnInit {
   ngOnInit() {
     this.generateCaptcha();
     this.isLoading = false;
-    console.log('🔄 État initial: isLoading =', this.isLoading);
   }
 
   ionViewWillEnter() {
     this.isLoading = false;
     this.formError = '';
     this.generateCaptcha();
-    console.log('🔄 Page active: isLoading réinitialisé à', this.isLoading);
   }
 
   // ============ GESTION DE LA LANGUE ============
@@ -123,17 +109,6 @@ export class LoginPage implements OnInit {
     return '';
   }
 
-  getEmailError(): string {
-    const control = this.resetForm.get('email');
-    if (!control?.value?.trim()) {
-      return this.translate.instant('LOGIN.ERRORS.EMAIL_REQUIRED');
-    }
-    if (control.errors?.['email']) {
-      return this.translate.instant('LOGIN.ERRORS.EMAIL_INVALID');
-    }
-    return '';
-  }
-
   // ============ CAPTCHA ============
   generateCaptcha() {
     const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -164,7 +139,7 @@ export class LoginPage implements OnInit {
       return;
     }
 
-    const { email, password, captcha, remember } = this.loginForm.value;
+    const { email, password, captcha } = this.loginForm.value;
     
     const userCaptcha = captcha.toUpperCase();
     const serverCaptcha = this.serverCaptcha.toUpperCase();
@@ -177,108 +152,71 @@ export class LoginPage implements OnInit {
       return;
     }
 
-    if (!this.authService.validateEmail(email)) {
-      this.formError = this.translate.instant('LOGIN.ERRORS.EMAIL_INVALID');
-      return;
-    }
-
     this.isLoading = true;
     this.formError = '';
 
     try {
       console.log('🔄 Connexion en cours...');
-      const success = await this.authService.login(email, password);
+      const user = await this.authService.login(email, password);
       
-      if (!success) {
-        this.formError = this.translate.instant('LOGIN.ERRORS.INVALID_CREDENTIALS');
-        this.generateCaptcha();
-        this.loginForm.patchValue({ captcha: '' });
-        this.loginAttempts++;
-        this.isLoading = false;
+      console.log('✅ Connexion réussie:', user);
+
+      // Réinitialiser le formulaire après connexion réussie
+      this.resetForm();
+
+      // Redirection selon le rôle
+      if (user.role === 'admin') {
+        await this.router.navigate(['/admin']);
+      } else if (user.hasFarm) {
+        await this.router.navigate(['/dashboard']);
+      } else {
+        await this.router.navigate(['/farm-setup']);
       }
-      
-    } catch (error) {
+    } catch (error: any) {
       console.error('Erreur:', error);
-      this.formError = this.translate.instant('LOGIN.ERRORS.CONNECTION_ERROR');
+      this.formError = error.error?.detail || this.translate.instant('LOGIN.ERRORS.CONNECTION_ERROR');
       this.isLoading = false;
     }
   }
 
+  // ============ RÉINITIALISATION DU FORMULAIRE ============
+  private resetForm() {
+    // Réinitialiser les valeurs du formulaire
+    this.loginForm.reset({
+      email: '',
+      password: '',
+      captcha: ''
+    });
+    
+    // Marquer tous les champs comme non touchés
+    Object.keys(this.loginForm.controls).forEach(key => {
+      this.loginForm.get(key)?.markAsUntouched();
+      this.loginForm.get(key)?.markAsPristine();
+    });
+    
+    // Réinitialiser l'état du formulaire
+    this.loginForm.markAsUntouched();
+    this.loginForm.markAsPristine();
+    
+    // Générer un nouveau captcha
+    this.generateCaptcha();
+    
+    // Réinitialiser le compteur de tentatives
+    this.loginAttempts = 0;
+    
+    // Effacer les messages d'erreur
+    this.formError = '';
+  }
+
   // ============ CONNEXION GOOGLE ============
-  async signInWithGoogle() {
-    console.log('🔐 Connexion Google button clicked');
-    
-    if (this.isLoading) return;
-    
-    this.isLoading = true;
-    
-    try {
-      const success = await this.authService.signInWithGoogle();
-      if (!success) {
-        this.isLoading = false;
-      }
-    } catch (error) {
-      console.error('Erreur Google:', error);
-      this.isLoading = false;
-    }
+  signInWithGoogle() {
+    window.location.href = 'http://127.0.0.1:8000/login/google';
   }
 
   // ============ NAVIGATION VERS INSCRIPTION ============
   goToRegister() {
     console.log('📝 Navigation vers register');
     this.router.navigate(['/register']);
-  }
-
-  // ============ RÉINITIALISATION ============
-  openResetModal(event: Event) {
-    event.preventDefault();
-    this.showResetModal = true;
-    this.resetForm.reset();
-    this.resetSuccess = false;
-    this.successMessage = '';
-  }
-
-  closeResetModal() {
-    this.showResetModal = false;
-    this.resetForm.reset();
-    this.resetSuccess = false;
-    this.isResetting = false;
-  }
-
-  async onResetSubmit() {
-    if (this.resetForm.invalid) {
-      this.markFormGroupTouched(this.resetForm);
-      return;
-    }
-
-    const email = this.resetForm.get('email')?.value || '';
-
-    if (!this.authService.validateEmail(email)) {
-      const alert = await this.alertController.create({
-        header: this.translate.instant('COMMON.ERROR'),
-        message: this.translate.instant('LOGIN.ERRORS.EMAIL_INVALID'),
-        buttons: [this.translate.instant('COMMON.OK')]
-      });
-      await alert.present();
-      return;
-    }
-
-    this.isResetting = true;
-    
-    const result = await this.authService.sendPasswordResetEmail(email);
-    
-    if (result) {
-      this.resetSuccess = true;
-      this.successMessage = this.translate.instant('LOGIN.RESET_SUCCESS', { email: email });
-      
-      setTimeout(() => {
-        if (this.showResetModal) {
-          this.closeResetModal();
-        }
-      }, 3000);
-    } else {
-      this.isResetting = false;
-    }
   }
 
   // ============ UTILITAIRES ============

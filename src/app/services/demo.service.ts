@@ -1,6 +1,3 @@
-// ============================================
-// FICHIER: src/app/services/demo.service.ts
-// ============================================
 
 import { Injectable } from '@angular/core';
 import { Observable, interval, map } from 'rxjs';

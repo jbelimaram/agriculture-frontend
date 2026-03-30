@@ -84,7 +84,7 @@ ion-toolbar {
   background: linear-gradient(135deg, var(--bg-light) 0%, #FFFFFF 100%);
   padding: 4rem 2rem;
   position: relative;
-  min-height: 600px;
+  min-height: 500px;
   overflow: hidden;
 
   .hero-content {
@@ -132,12 +132,12 @@ ion-toolbar {
   }
 }
 
-/* ÉLÉMENTS FLOTTANTS 3D - MIS À JOUR POUR 5 CARTES */
+/* ÉLÉMENTS FLOTTANTS 3D */
 .floating-elements {
   position: relative;
-  max-width: 400px;
+  max-width: 300px;
   margin: 3rem auto 0;
-  height: 300px;
+  height: 200px;
 
   .float-card {
     position: absolute;
@@ -184,46 +184,23 @@ ion-toolbar {
 
   .card-1 {
     top: 0;
-    left: -30px;
+    left: -50px;
     animation-delay: 0s;
     transform: rotate(-5deg) translateZ(20px);
   }
 
   .card-2 {
-    top: 40px;
-    right: -30px;
+    top: 50px;
+    right: -50px;
     animation-delay: 1s;
     transform: rotate(5deg) translateZ(30px);
   }
 
   .card-3 {
-    bottom: 40px;
-    left: 30px;
+    bottom: 0;
+    left: 20px;
     animation-delay: 2s;
     transform: rotate(2deg) translateZ(40px);
-  }
-
-  /* NOUVEAU : Capteur d'ensoleillement */
-  .card-4 {
-    top: 100px;
-    left: 50%;
-    transform: translateX(-50%) translateZ(25px);
-    animation-delay: 1.5s;
-    z-index: 3;
-  }
-
-  /* NOUVEAU : Capteur de gaz et fumée */
-  .card-5 {
-    bottom: 0;
-    right: 50px;
-    animation-delay: 2.5s;
-    transform: rotate(-3deg) translateZ(15px);
-    background: linear-gradient(135deg, white, #fff5f5);
-    border-color: rgba(239, 68, 68, 0.2);
-    
-    ion-icon {
-      color: var(--accent-danger, #ef4444);
-    }
   }
 }
 
@@ -377,7 +354,7 @@ ion-toolbar {
   }
 }
 
-/* ===== FOOTER SIMPLE ===== */
+/* ===== FOOTER SIMPLE - EXACTEMENT COMME DANS L'IMAGE ===== */
 .simple-footer {
   text-align: center;
   padding: 2rem 1rem;
@@ -412,15 +389,6 @@ ion-toolbar {
 @media (max-width: 1024px) {
   .why-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .floating-elements {
-    max-width: 350px;
-    
-    .card-4, .card-5 {
-      position: relative;
-      margin: 0.5rem auto;
-    }
   }
 }
 
@@ -469,10 +437,5 @@ ion-toolbar {
   
   .header-left {
     flex-direction: row-reverse;
-  }
-  
-  .card-5 {
-    right: auto;
-    left: 50px;
   }
 }

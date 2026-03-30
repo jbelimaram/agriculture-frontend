@@ -300,11 +300,6 @@ body::before {
   .save-prediction button {
     margin-right: 0;
   }
-  
-  .annual-badge {
-    margin-left: 0;
-    margin-right: 6px;
-  }
 }
 
 /* CONTENU PRINCIPAL */
@@ -536,20 +531,6 @@ body::before {
   }
 }
 
-/* ===== NOUVEAU BADGE POUR PRÉCIPITATION ANNUELLE ===== */
-.annual-badge {
-  display: inline-block;
-  background: var(--green-soft);
-  color: var(--green-primary);
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 12px;
-  margin-left: 6px;
-  vertical-align: middle;
-  text-transform: lowercase;
-}
-
 .input-error {
   color: var(--accent-danger);
   font-size: 0.8rem;
@@ -675,20 +656,20 @@ ion-button[color="primary"] {
     }
     
     .confidence-badge {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--green-soft);
-      color: var(--green-primary);
-      padding: 6px 12px;
-      border-radius: 30px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      
-      ion-icon {
-        font-size: 1rem;
-      }
-    }
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.confidence-detail {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
   }
   
   .result-value-container {
@@ -841,35 +822,44 @@ ion-button[color="primary"] {
   }
   
   .additional-metrics {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin: 20px 0;
-    padding: 15px;
-    background: var(--bg-light);
-    border-radius: 12px;
+  display: grid;
+  // Change to 5 columns to match your 5 data points
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 15px;
+  margin: 20px 0;
+  padding: 15px;
+  background: var(--bg-light);
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.05); // Subtle border for definition
+
+  // Responsive: Switch to 2 or 3 columns on smaller screens
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .metric-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 5px;
     
-    .metric-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      
-      .metric-label {
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        margin-bottom: 4px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-      
-      .metric-value {
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: var(--text-primary);
-      }
+    .metric-label {
+      font-size: 0.7rem; // Slightly smaller for better fit
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap; // Prevents labels from breaking weirdly
+    }
+    
+    .metric-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
     }
   }
+}
   
   .result-actions {
     display: flex;

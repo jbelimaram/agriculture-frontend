@@ -1,5 +1,38 @@
 {
+  "RESET_PASSWORD": {
+    "TITLE": "إعادة تعيين كلمة المرور",
+    "INSTRUCTION": "أدخل كلمة المرور الجديدة الخاصة بك.",
+    "NEW_PASSWORD": "كلمة المرور الجديدة",
+    "CONFIRM_PASSWORD": "تأكيد كلمة المرور",
+    "SUBMIT": "إعادة تعيين",
+    "INVALID_TOKEN": "رابط إعادة التعيين غير صالح أو انتهت صلاحيته.",
+    "SUCCESS": "تم تحديث كلمة المرور بنجاح.",
+    "ERROR": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "SENDING": "جاري الإرسال...",
+    "UPDATING": "جاري التحديث...",
+    "EMAIL_SENT": "إذا كان هذا البريد الإلكتروني موجودًا، فقد تم إرسال رابط إعادة التعيين إلى {{email}}.",
+    "ERRORS": {
+      "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+      "PASSWORD_MINLENGTH": "6 أحرف على الأقل",
+      "CONFIRM_PASSWORD_REQUIRED": "تأكيد كلمة المرور مطلوب",
+      "PASSWORD_MISMATCH": "كلمتا المرور غير متطابقتين"
+    }
+  },
+
+  "FORGOT_PASSWORD": {
+    "TITLE": "نسيت كلمة المرور",
+    "INSTRUCTION": "أدخل بريدك الإلكتروني لاستلام رابط إعادة التعيين.",
+    "SEND": "إرسال الرابط",
+    "SENT_TITLE": "تم إرسال البريد الإلكتروني!",
+    "SENT_MESSAGE": "إذا كان البريد الإلكتروني {{email}} موجودًا في قاعدة بياناتنا، فقد تم إرسال رابط إعادة التعيين.",
+    "ERROR": "حدث خطأ. يرجى المحاولة مرة أخرى."
+  },
+
   "COMMON": {
+    "YES": "نعم",
+    "NO": "لا",
+    "REDIRECTING": "جاري إعادة التوجيه...",
+    "OR": "أو",
     "DEMO": "تجريبي",
     "LOGIN": "تسجيل الدخول",
     "REGISTER": "اشتراك",
@@ -16,21 +49,25 @@
     "WARNING": "تحذير",
     "ERROR": "خطأ",
     "LOGOUT": "تسجيل الخروج",
-    "DETAILS": "تفاصيل"
+    "DETAILS": "تفاصيل",
+    "CANCEL": "إلغاء",
+    "BACK_TO_HOME": "العودة إلى الرئيسية",
+    "BACK_TO_LOGIN": "العودة إلى تسجيل الدخول"
   },
+
   "HEADER": {
     "LOGO": "Agri{{accent}}",
     "LOGO_ACCENT": "تونس"
   },
+
   "HERO": {
     "TITLE": "الزراعة <span class=\"accent-text\">الذكية</span>",
     "SUBTITLE": "حسن الري وزد إنتاجيتك باستخدام الذكاء الاصطناعي",
     "SOIL_MOISTURE": "رطوبة التربة",
     "TEMPERATURE": "درجة الحرارة",
-    "PLANT_HEALTH": "صحة النباتات",
-    "SUNLIGHT": "الإشعاع الشمسي",
-    "GAS_SMOKE": "الغاز والدخان"
+    "PLANT_HEALTH": "صحة النباتات"
   },
+
   "FEATURES": {
     "TITLE": "لماذا تختارنا؟",
     "SUBTITLE": "حل متكامل لمزرعتك",
@@ -51,6 +88,7 @@
       "DESC": "اكتشف الأمراض قبل انتشارها"
     }
   },
+
   "ADVANTAGES": {
     "TITLE": "مميزاتنا",
     "SUBTITLE": "ما يميزنا عن الآخرين",
@@ -71,12 +109,14 @@
       "DESC": "ميزات جديدة بدون تكلفة"
     }
   },
+
   "CTA": {
     "TITLE": "مستعد للبدء؟",
     "SUBTITLE": "انضم مجانًا إلى مجتمع AgriTunisie",
     "TRY_DEMO": "جرب النسخة التجريبية",
     "REGISTER": "اشتراك"
   },
+
   "FOOTER": {
     "COPYRIGHT": "© 2026 AgriTunisie",
     "CONTACT_EMAIL": "contact@agritunisie.tn",
@@ -87,6 +127,7 @@
     "CONTACT": "اتصال",
     "RIGHTS": "جميع الحقوق محفوظة"
   },
+
   "DEMO": {
     "TABS": {
       "IRRIGATION": "الري",
@@ -121,19 +162,16 @@
       "CALCULATING": "جاري الحساب...",
       "POTENTIAL": "الإمكانية",
       "CROPS": {
-        "WHEAT": "قمح",
-        "CORN": "ذرة",
+        "SPINACH": "سبانخ",
+        "LETTUCE": "خس",
         "TOMATO": "طماطم",
         "OLIVE": "زيتون",
-        "SPINACH": "سبانخ",
-        "LETTUCE": "سلطة"
+        "POTATO": "بطاطس"
       },
       "IRRIGATION": {
         "RAIN": "مطر فقط",
         "SPRINKLER": "رش",
-        "DRIP": "تنقيط",
-        "GRAVITY": "سطحي",
-        "PIVOT": "محوري"
+        "DRIP": "تنقيط"
       }
     },
     "DISEASE": {
@@ -142,17 +180,15 @@
       "TREATMENT": "العلاج"
     }
   },
+
   "DASHBOARD": {
     "WELCOME": "مرحباً، {{name}} 👋",
     "LOGOUT": "تسجيل الخروج",
     "FARM_INFO": {
-      "TITLE": "مزرعتي",
-      "NAME": "الاسم",
-      "SIZE": "المساحة",
-      "REGION": "المنطقة",
-      "FARMER": "الفلاح",
-      "NOT_CONFIGURED": "غير مكون",
-      "NOT_SPECIFIED": "غير محدد"
+      "INFO": "معلومات الضيعة",
+      "NAME": "اسم الضيعة",
+      "REGION": "الجهة",
+      "SIZE": "المساحة"
     },
     "USER": {
       "INFO": "معلومات المستخدم",
@@ -162,16 +198,16 @@
     "ACTIVE_PLOT": {
       "TITLE": "القطعة النشطة",
       "NAME": "الاسم",
-      "CROP": "المحصول",
+      "CROP": "المزروعات",
       "AREA": "المساحة",
       "MONITORING": "مراقبة نشطة",
-      "ACTIVATED": "قطعة الأرض النشطة"
+      "ACTIVATED": "القطعة مفعلة"
     },
     "NAV": {
       "DASHBOARD": "لوحة القيادة",
       "IRRIGATION": "الري",
       "PLANT_HEALTH": "صحة النباتات",
-      "YIELD_PREDICTION": "توقع الإنتاج",
+      "YIELD_PREDICTION": "توقعات الإنتاج",
       "HISTORY": "السجل",
       "FORUM": "المنتدى"
     },
@@ -180,70 +216,68 @@
       "NO_NOTIFICATIONS": "لا توجد إشعارات"
     },
     "ALERTS": {
-      "TITLE": "تنبيهات",
+      "TITLE": "التنبيهات",
       "VIEW": "عرض",
       "NO_ALERTS": "لا توجد تنبيهات"
     },
     "METRICS": {
-      "TITLE": "مقاييس في الوقت الفعلي",
+      "TITLE": "المقاييس الحية",
       "SOIL_MOISTURE": "رطوبة التربة",
       "TEMPERATURE": "درجة الحرارة",
       "AIR_HUMIDITY": "رطوبة الهواء",
       "DRY": "جاف",
       "IDEAL": "مثالي",
       "TOO_WET": "رطب جداً",
-      "THRESHOLD": "حد",
+      "THRESHOLD": "الحد الأدنى",
       "OPTIMAL": "أمثل"
     },
     "IRRIGATION": {
       "TITLE": "الري الذكي",
       "DETAILS": "تفاصيل الذكاء الاصطناعي",
       "AI_DECISION": "قرار الذكاء الاصطناعي",
-      "AI_CONFIDENCE": "ثقة الذكاء الاصطناعي",
+      "AI_CONFIDENCE": "نسبة الثقة",
       "LAST_DECISION": "آخر قرار",
       "AI_EXPLANATION": "شرح الذكاء الاصطناعي",
       "STATUS": "حالة الري",
       "ACTIVE": "نشط",
-      "INACTIVE": "متوقف",
-      "DECISION": "قرار الذكاء الاصطناعي",
+      "INACTIVE": "غير نشط",
+      "DECISION": "القرار",
       "CONFIDENCE": "الثقة",
-      "LAST": "آخر قرار",
-      "EXPLANATION": "شرح الذكاء الاصطناعي"
+      "LAST": "آخر تحديث",
+      "EXPLANATION": "التفسير"
     },
     "HEALTH": {
       "TITLE": "صحة النباتات",
       "ANALYZE": "تحليل نبات",
-      "ANALYSES_DONE": "التحليلات المنفذة",
+      "ANALYSES_DONE": "التحليلات المنجزة",
       "THIS_MONTH": "هذا الشهر",
       "DISEASES_DETECTED": "الأمراض المكتشفة",
-      "LAST_24H": "آخر ٢٤ ساعة",
-      "HEALTHY_PLANTS": "نباتات سليمة",
+      "LAST_24H": "آخر 24 ساعة",
+      "HEALTHY_PLANTS": "النباتات السليمة",
       "OUT_OF": "من أصل {{total}} محللة",
       "LAST_ANALYSIS": "آخر تحليل",
       "NEW_ANALYSIS": "تحليل جديد",
-      "ANALYZE": "تحليل",
-      "ANALYSES": "التحاليل",
+      "ANALYSES": "التحليلات",
       "DISEASES": "الأمراض",
       "HEALTHY": "سليمة"
     },
     "YIELD": {
-      "TITLE": "توقع الإنتاج",
-      "CALCULATE": "احسب الإنتاج",
+      "TITLE": "توقعات الإنتاج",
+      "CALCULATE": "حساب الإنتاج",
       "CURRENT_ESTIMATION": "التقدير الحالي",
-      "NO_PREDICTION": "لا يوجد توقع متاح",
-      "CREATE_FIRST": "أنشئ توقعك الأول",
+      "NO_PREDICTION": "لا توجد توقعات متاحة",
+      "CREATE_FIRST": "قم بإنشاء توقعك الأول",
       "HISTORY": "السجل",
       "BENEFITS": "المزايا",
       "PLOT_DETAILS": "تفاصيل القطعة",
       "LAST_HARVEST": "آخر حصاد",
       "NO_DATA": "لا توجد بيانات متاحة",
-      "ESTIMATION": "تقدير",
-      "CALCULATE": "احسب"
+      "ESTIMATION": "التقدير"
     },
     "CHATBOT": {
-      "TITLE": "مساعد AgriSmart",
+      "TITLE": "المساعد الذكي",
       "PLACEHOLDER": "اطرح سؤالك...",
-      "GREETING": "مرحباً! أنا مساعد AgriSmart. كيف يمكنني مساعدتك مع لوحة القيادة اليوم؟"
+      "GREETING": "مرحباً! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟"
     },
     "FOOTER": {
       "RIGHTS": "جميع الحقوق محفوظة"
@@ -251,12 +285,25 @@
     "PARCEL": {
       "ACTIVE": "القطعة النشطة",
       "INFO": "معلومات القطعة",
-      "NAME": "اسم القطعة",
-      "CROP": "المحصول",
+      "NAME": "الاسم",
+      "CROP": "المزروعات",
       "AREA": "المساحة",
       "SOIL_TYPE": "نوع التربة"
-    }
+    },
+    "SOIL_TYPES": {
+      "clay": "طينية",
+      "sandy": "رملية",
+      "loamy": "طميية",
+      "silty": "غرينية",
+      "peaty": "خثية",
+      "chalky": "كلسية",
+      "rocky": "صخرية"
+    },
+    "LOADING": "جاري تحميل البيانات...",
+    "NO_FARM": "لم يتم تكوين ضيعة بعد",
+    "SETUP_FARM": "تكوين الضيعة"
   },
+
   "DISEASES": {
     "TITLE": "صحة النباتات",
     "LOGOUT": "تسجيل الخروج",
@@ -312,10 +359,7 @@
       "POTATO": "بطاطس",
       "WHEAT": "قمح",
       "CORN": "ذرة",
-      "GRAPE": "عنب",
-      "SPINACH": "سبانخ",
-      "LETTUCE": "سلطة",
-      "OLIVE": "زيتون"
+      "GRAPE": "عنب"
     },
     "DETAILS": {
       "DESCRIPTION": "الوصف",
@@ -338,6 +382,7 @@
       "CONTACT": "اتصال"
     }
   },
+
   "FARM_SETUP": {
     "STEPS": {
       "FARM_INFO": "معلومات المزرعة",
@@ -362,9 +407,17 @@
       "SATELLITE": "قمر صناعي",
       "LOCATING": "جاري التحديد...",
       "YOUR_POSITION": "موقعك",
-      "DEFAULT_POSITION": "الموقع الافتراضي"
+      "DEFAULT_POSITION": "الموقع الافتراضي",
+      "SEARCH_CITY": "ابحث عن مدينة...",
+      "SEARCH": "تحديد",
+      "SEARCHING": "جاري البحث...",
+      "FOUND": "تم العثور على المدينة",
+      "NOT_FOUND": "المدينة غير موجودة",
+      "SEARCH_ERROR": "خطأ في البحث"
     },
     "PLOTS": {
+      "PLOT": "القطعة {{number}}",
+      "REMOVE": "حذف هذه القطعة",
       "TITLE": "تكوين القطع",
       "SOIL_INFO": "نوع التربة موصى به للري الدقيق",
       "MAIN_PLOT": "القطعة الرئيسية",
@@ -376,9 +429,9 @@
       "AREA_PLACEHOLDER": "مثال: 2.0",
       "SOIL_TYPE": "نوع التربة",
       "SELECT_SOIL": "اختر نوع التربة...",
-      "ADD_PLOT": "إضافة قطعة ثالثة",
       "IRRIGATION_TYPE": "نوع الري",
-      "SELECT_IRRIGATION": "اختر نوع الري..."
+      "SELECT_IRRIGATION": "اختر نوع الري...",
+      "ADD_PLOT": "إضافة قطعة ثالثة"
     },
     "SOIL_TYPES": {
       "CLAY": "طيني",
@@ -387,20 +440,19 @@
       "PEATY": "خثي"
     },
     "IRRIGATION_TYPES": {
-      "DRIP": "تنقيط",
-      "SPRINKLER": "رش",
-      "SURFACE": "سطحي"
+      "DRIP": "ري بالتنقيط",
+      "SPRINKLER": "ري بالرش",
+      "SURFACE": "ري سطحي"
     },
     "CROPS": {
       "TITLE": "المحاصيل الرئيسية",
       "INSTRUCTIONS": "اختر المحاصيل الرئيسية لقطعك",
       "FOR_PLOT": "لـ",
-      "OLIVE": "زيتون",
-      "POTATO": "بطاطس",
       "TOMATO": "طماطم",
+      "POTATO": "بطاطس",
+      "OLIVE": "زيتون",
       "SPINACH": "سبانخ",
-      "LETTUCE": "سلطة",
-      "SOIL_REQUIRED": "اختر نوع التربة أولاً لتحديد المحصول"
+      "LETTUCE": "خس"
     },
     "CONFIRMATION": {
       "TITLE": "اكتمل التكوين!",
@@ -427,17 +479,17 @@
       "PARCEL1_AREA_REQUIRED": "مساحة القطعة الأولى مطلوبة",
       "PARCEL1_AREA_POSITIVE": "يجب أن تكون مساحة القطعة الأولى أكبر من 0",
       "PARCEL1_SOIL_REQUIRED": "نوع تربة القطعة الأولى مطلوب",
-      "PARCEL1_IRRIGATION_REQUIRED": "نوع ري القطعة الأولى مطلوب",
+      "PARCEL1_IRRIGATION_REQUIRED": "نوع الري للقطعة الأولى مطلوب",
       "PARCEL2_NAME_MISSING": "القطعة 2 بها بيانات ولكن بدون اسم",
       "PARCEL2_AREA_MISSING": "القطعة 2 لها اسم ولكن بدون مساحة",
       "PARCEL2_AREA_POSITIVE": "يجب أن تكون مساحة القطعة 2 أكبر من 0",
       "PARCEL2_SOIL_REQUIRED": "نوع تربة القطعة 2 مطلوب",
-      "PARCEL2_IRRIGATION_REQUIRED": "نوع ري القطعة 2 مطلوب",
+      "PARCEL2_IRRIGATION_REQUIRED": "نوع الري للقطعة 2 مطلوب",
       "PARCEL3_NAME_MISSING": "القطعة 3 بها بيانات ولكن بدون اسم",
       "PARCEL3_AREA_MISSING": "القطعة 3 لها اسم ولكن بدون مساحة",
       "PARCEL3_AREA_POSITIVE": "يجب أن تكون مساحة القطعة 3 أكبر من 0",
       "PARCEL3_SOIL_REQUIRED": "نوع تربة القطعة 3 مطلوب",
-      "PARCEL3_IRRIGATION_REQUIRED": "نوع ري القطعة 3 مطلوب",
+      "PARCEL3_IRRIGATION_REQUIRED": "نوع الري للقطعة 3 مطلوب",
       "CROP_REQUIRED": "الرجاء اختيار محصول",
       "LOCATION_FAILED": "تعذر الحصول على موقعك",
       "CONFIGURATION_FAILED": "خطأ في التكوين",
@@ -448,6 +500,7 @@
       "CONFIGURED": "تم تكوين المزرعة بنجاح!"
     }
   },
+
   "FORUM": {
     "LOGOUT": "تسجيل الخروج",
     "NAV": {
@@ -515,18 +568,11 @@
         "PUBLISH": "نشر"
       }
     },
-    "DELETE_CONFIRM": {
-      "TITLE": "حذف الموضوع",
-      "MESSAGE": "هل أنت متأكد من حذف هذا الموضوع؟ هذا الإجراء لا يمكن التراجع عنه.",
-      "CONFIRM": "حذف",
-      "CANCEL": "إلغاء"
-    },
     "NOTIFICATIONS": {
       "TITLE_REQUIRED": "الرجاء إدخال عنوان",
       "CATEGORY_REQUIRED": "الرجاء اختيار تصنيف",
       "CONTENT_REQUIRED": "الرجاء إدخال وصف",
       "TOPIC_CREATED": "تم نشر موضوعك بنجاح!",
-      "TOPIC_DELETED": "تم حذف الموضوع بنجاح",
       "REPLY_REQUIRED": "الرجاء إدخال رد",
       "REPLY_ADDED": "تم نشر ردك!",
       "FEEDBACK_THANKS": "شكراً لملاحظاتك!",
@@ -578,6 +624,7 @@
       "IOT_EXPERIENCE": "أستخدم نظاماً متصلاً منذ سنتين. راضٍ جداً! أستطيع التحكم بكل شيء من هاتفي. استثمار يعوض في موسمين."
     }
   },
+
   "HISTORY": {
     "TITLE": "سجل العمليات",
     "LOGOUT": "تسجيل الخروج",
@@ -679,6 +726,7 @@
       "ALERT": "{{message}}"
     }
   },
+
   "IRRIGATION": {
     "LOGOUT": "تسجيل الخروج",
     "NAV": {
@@ -742,121 +790,166 @@
       "DEFAULT_RESPONSE": "أنا مساعد الري الخاص بك."
     }
   },
+
   "RENDEMENT": {
     "TITLE": "توقع الإنتاج المتقدم",
     "CROP_SELECTION": {
       "TITLE": "اختر محصولك"
     },
     "CROPS": {
-      "OLIVE": "زيتون",
-      "TOMATO": "طماطم",
-      "POTATO": "بطاطس",
-      "SPINACH": "سبانخ",
-      "LETTUCE": "سلطة",
-      "BELL_PEPPER": "فلفل رومي",
-      "ORANGE": "برتقال",
-      "POMEGRANATE": "رمان"
+      "COTTON": "قطن",
+      "RICE": "أرز",
+      "BARLEY": "شعير",
+      "SOYBEAN": "فول الصويا",
+      "WHEAT": "قمح",
+      "MAIZE": "ذرة"
     },
     "CROP_INFO": {
       "GROWTH_PERIOD": "فترة النمو",
       "WATER_NEED": "الاحتياج المائي",
       "TEMP_RANGE": "درجة الحرارة المثلى",
-      "OLIVE_WATER": "متوسط",
-      "OLIVE_TEMP": "15-30°م",
-      "TOMATO_WATER": "مرتفع",
-      "TOMATO_TEMP": "18-28°م",
-      "POTATO_WATER": "متوسط",
-      "POTATO_TEMP": "15-25°م",
-      "SPINACH_WATER": "مرتفع",
-      "SPINACH_TEMP": "15-20°م",
-      "LETTUCE_WATER": "مرتفع",
-      "LETTUCE_TEMP": "15-20°م",
-      "BELL_PEPPER_WATER": "متوسط",
-      "BELL_PEPPER_TEMP": "20-28°م",
-      "ORANGE_WATER": "مرتفع",
-      "ORANGE_TEMP": "20-30°م",
-      "POMEGRANATE_WATER": "منخفض",
-      "POMEGRANATE_TEMP": "20-35°م"
+      "COTTON_WATER": "متوسط",
+      "COTTON_TEMP": "20-30°م",
+      "RICE_WATER": "مرتفع",
+      "RICE_TEMP": "20-35°م",
+      "BARLEY_WATER": "منخفض إلى متوسط",
+      "BARLEY_TEMP": "15-25°م",
+      "SOYBEAN_WATER": "متوسط",
+      "SOYBEAN_TEMP": "20-30°م",
+      "WHEAT_WATER": "متوسط",
+      "WHEAT_TEMP": "15-25°م",
+      "MAIZE_WATER": "مرتفع",
+      "MAIZE_TEMP": "18-27°م"
     },
     "PARAMETERS": {
-      "SOIL_PROPERTIES": "خصائص التربة",
-      "AREA": "المساحة (هكتار)",
+      "LOCATION": "الموقع",
+      "REGION": "المنطقة",
+      "SOIL": "التربة",
       "SOIL_TYPE": "نوع التربة",
-      "SOIL_PH": "حموضة التربة",
-      "ORGANIC_MATTER": "المادة العضوية (٪)",
-      "SOIL_NUTRIENTS": "المغذيات في التربة",
-      "NITROGEN": "النيتروجين (ن) - كغ/هكتار",
-      "PHOSPHORUS": "الفوسفور (ف) - كغ/هكتار",
-      "POTASSIUM": "البوتاسيوم (ك) - كغ/هكتار",
-      "CLIMATE_CONDITIONS": "الظروف المناخية",
-      "RAINFALL": "هطول الأمطار (سنوي)",
+      "CLIMATE": "المناخ",
+      "RAINFALL": "هطول الأمطار (مم)",
       "TEMPERATURE": "متوسط درجة الحرارة (°م)",
-      "HUMIDITY": "الرطوبة النسبية (٪)",
-      "SUNLIGHT": "ساعات سطوع الشمس (س/يوم)",
-      "CULTURAL_PRACTICES": "الممارسات الزراعية",
-      "PLANTING_DENSITY": "كثافة الزراعة (نبات/هكتار)",
+      "FERTILIZER": "الأسمدة",
+      "FERTILIZER_USED": "استخدام الأسمدة",
+      "IRRIGATION": "الري",
       "IRRIGATION_TYPE": "نوع الري",
-      "PESTICIDE_USE": "استخدام المبيدات",
-      "CROP_ROTATION": "الدورة الزراعية"
+      "WEATHER": "الطقس",
+      "WEATHER_CONDITION": "حالة الطقس",
+      "HARVEST": "الحصاد",
+      "DAYS_TO_HARVEST": "أيام حتى الحصاد",
+      "AREA": "المساحة (هكتار)"
+    },
+    "REGIONS": {
+      "NORTH": "الشمال",
+      "SOUTH": "الجنوب",
+      "EAST": "الشرق",
+      "WEST": "الغرب"
     },
     "SOIL_TYPES": {
       "CLAY": "طيني",
-      "SILTY": "غريني",
       "SANDY": "رملي",
-      "LOAMY": "طمي"
+      "LOAMY": "طميي",
+      "SILT": "غريني"
     },
     "IRRIGATION_TYPES": {
-      "RAIN": "مطر فقط",
-      "GRAVITY": "سطحي (بالغمر)",
-      "SPRINKLER": "رش",
-      "DRIP": "تنقيط",
-      "PIVOT": "محوري مركزي"
+      "DRIP": "التنقيط",
+      "SPRINKLER": "الرش",
+      "SURFACE": "السطحى",
+      "SUBSURFACE": "تحت السطح"
     },
-    "PESTICIDE_USAGE": {
-      "NONE": "بدون",
-      "LOW": "منخفض",
-      "MODERATE": "معتدل",
-      "HIGH": "مرتفع"
+    "WEATHER": {
+      "SUNNY": "مشمس",
+      "RAINY": "ممطر",
+      "CLOUDY": "غائم"
     },
-    "ROTATIONS": {
-      "NONE": "بدون",
-      "CEREAL_LEGUME": "حبوب-بقوليات",
-      "THREE_YEAR": "دورة ثلاثية",
-      "COMPLEX": "دورة معقدة"
+    "HARVEST": {
+      "HINT_MIN": "الحد الأدنى",
+      "HINT_MAX": "الحد الأقصى",
+      "DAYS": "يوم"
     },
     "PREDICT_BUTTON": "توقع الإنتاج",
     "CALCULATING": "جاري الحساب...",
-    "INFO": {
-      "SOIL_TYPE": "نوع التربة يؤثر على احتباس الماء والمغذيات. التربة الطميية هي الأكثر إنتاجية عادة.",
-      "SOIL_PH": "درجة الحموضة المثلى لمعظم المحاصيل بين ٦.٠ و ٧.٠. الحموضة العالية أو القاعدية تحد من توفر المغذيات.",
-      "ORGANIC_MATTER": "المادة العضوية تحسن بنية التربة واحتباس الماء وتوفر المغذيات. المثالي بين ٣-٥٪.",
-      "NITROGEN": "النيتروجين ضروري للنمو الخضري وتكوين البروتينات. نقصه يقلل النمو، زيادته قد تحرق النباتات.",
-      "PHOSPHORUS": "الفوسفور حاسم لنمو الجذور والإزهار والنضج. مهم خاصة في بداية الدورة.",
-      "POTASSIUM": "البوتاسيوم يحسن مقاومة الأمراض وجودة الثمار. مهم لتنظيم الماء في النبات.",
-      "RAINFALL": "كمية الأمطار السنوية المطلوبة تختلف حسب المحصول. كثرة الماء قد تسبب أمراضاً، قلته تتطلب الري.",
-      "TEMPERATURE": "لكل محصول نطاق درجة حرارة مثلى. درجات الحرارة القصوى قد تبطئ النمو أو تضر النباتات.",
-      "HUMIDITY": "الرطوبة تؤثر على النتح والأمراض الفطرية. التوازن ضروري للنمو الأمثل.",
-      "SUNLIGHT": "ساعات سطوع الشمس اليومية تؤثر على التمثيل الضوئي. معظم المحاصيل تحتاج ٦ ساعات شمس يومياً على الأقل.",
-      "PLANTING_DENSITY": "الكثافة المثلى تختلف حسب المحصول والصنف. كثافة عالية قد تقلل الإنتاج بسبب المنافسة.",
-      "IRRIGATION_TYPE": "التنقيط هو الأكثر كفاءة (٩٠-٩٥٪)، يليه الرش (٧٥-٨٥٪) ثم السطحي (٦٠-٧٠٪).",
-      "PESTICIDE_USE": "الاستخدام المعتدل هو الأمثل عادة. الاستخدام المفرط قد يضر بالبيئة والأعداء الطبيعية للآفات.",
-      "CROP_ROTATION": "الدورة الزراعية تحسن صحة التربة، تقلل الأمراض والآفات، وقد تزيد الإنتاج بنسبة ١٠-٢٥٪."
-    },
     "RESULTS": {
       "TITLE": "نتائج التوقع",
-      "ESTIMATED_YIELD": "الإنتاج المتوقع",
-      "KG_PER_HA": "كغ/هكتار",
-      "YIELD_KG_HA": "الإنتاج (كغ/هكتار)",
+      "ESTIMATED_YIELD": "الإنتاج المقدر",
+      "KG_PER_HA": "كجم/هكتار",
       "EXPORT_CSV": "تصدير كملف CSV",
-      "SAVE_PLACEHOLDER": "سم هذا التوقع (مثال: الحقل الشمالي ٢٠٢٥)",
-      "SAVE_PREDICTION": "حفظ هذا التوقع"
+      "SAVE_PREDICTION": "حفظ التوقع",
+      "CONFIDENCE": "الموثوقية",
+      "YIELD_VS_TARGET": "الإنتاج / الهدف",
+      "FACTORS_ANALYSIS": "تحليل العوامل",
+      "TOTAL_YIELD": "إجمالي الإنتاج"
+    },
+    "EXPLANATION": {
+      "REGION_NORTH": "منطقة الشمال مواتية",
+      "REGION_SOUTH": "منطقة الجنوب أقل ملاءمة",
+      "REGION_EAST": "منطقة الشرق مواتية",
+      "REGION_WEST": "منطقة الغرب أقل ملاءمة",
+      "SOIL_LOAMY": "تربة طميية مثالية",
+      "SOIL_CLAY": "تربة طينية (احتفاظ جيد)",
+      "SOIL_SANDY": "تربة رملية (احتفاظ ضعيف)",
+      "SOIL_SILT": "تربة غرينية متوازنة",
+      "RAINFALL_OPTIMAL": "هطول أمطار مثالي",
+      "RAINFALL_LOW": "هطول أمطار غير كافٍ",
+      "RAINFALL_HIGH": "زيادة في هطول الأمطار",
+      "TEMPERATURE_OPTIMAL": "درجة حرارة مثالية",
+      "TEMPERATURE_STRESS": "درجة حرارة مرهقة",
+      "FERTILIZER_USED": "استخدام الأسمدة",
+      "FERTILIZER_NOT_USED": "بدون أسمدة",
+      "IRRIGATION_DRIP": "ري بالتنقيط فعال",
+      "IRRIGATION_SPRINKLER": "ري بالرش",
+      "IRRIGATION_SURFACE": "ري سطحي غير فعال",
+      "IRRIGATION_SUBSURFACE": "ري تحت سطحي اقتصادي",
+      "WEATHER_SUNNY": "ظروف مشمسة",
+      "WEATHER_RAINY": "ظروف ممطرة",
+      "WEATHER_CLOUDY": "ظروف غائمة معتدلة",
+      "HARVEST_LONG": "دورة طويلة مواتية",
+      "HARVEST_SHORT": "دورة قصيرة جداً",
+      "SUMMARY_EXCELLENT": "✅ إمكانية ممتازة! الظروف مواتية جداً.",
+      "SUMMARY_GOOD": "👍 إمكانية جيدة. حسن النقاط الضعيفة للتحسين.",
+      "SUMMARY_AVERAGE": "⚖️ إمكانية متوسطة. يمكن إجراء تعديلات.",
+      "SUMMARY_LIMITED": "⚠️ إمكانية محدودة. راجع الممارسات (الري، الأسمدة، اختيار المنطقة)."
+    },
+    "SAVE_PREDICTION": {
+      "TITLE": "اسم التوقع",
+      "MESSAGE": "الرجاء إعطاء اسم لهذا التوقع",
+      "PLACEHOLDER": "مثال: الحقل الشمالي 2025",
+      "SAVE": "حفظ",
+      "SUCCESS": "تم حفظ التوقع بنجاح!",
+      "ERROR": "خطأ أثناء الحفظ"
+    },
+    "EXPORT": {
+      "REPORT_TITLE": "تقرير توقع الإنتاج الزراعي",
+      "GENERATED_ON": "تم إنشاؤه في {{date}} الساعة {{time}}",
+      "NO_DATA": "لا توجد بيانات للتصدير",
+      "GENERAL_INFO": "معلومات عامة",
+      "CLIMATE_CONDITIONS": "الظروف المناخية",
+      "CULTURAL_PRACTICES": "الممارسات الزراعية",
+      "PREDICTION_RESULTS": "نتائج التوقع",
+      "ADDITIONAL_INFO": "معلومات إضافية",
+      "FACTORS_ANALYSIS": "تحليل العوامل",
+      "PARAMETER": "المعامل",
+      "VALUE": "القيمة",
+      "UNIT": "الوحدة",
+      "TYPE": "النوع",
+      "FACTOR": "العامل",
+      "IMPACT": "التأثير",
+      "POSITIVE": "إيجابي",
+      "NEGATIVE": "سلبي",
+      "SUMMARY": "الملخص",
+      "END_REPORT": "-- نهاية التقرير --",
+      "PREDICTION_ID": "معرف التوقع",
+      "PREDICTION_DATE": "تاريخ التوقع",
+      "PREDICTION_TIME": "وقت التوقع",
+      "SUCCESS": "تم تصدير التقرير بنجاح ({{fileName}})"
     },
     "CHATBOT": {
       "TITLE": "مساعد توقع الإنتاج بالذكاء الاصطناعي",
-      "GREETING": "مرحباً! أنا مساعد الذكاء الاصطناعي لتوقع الإنتاج. يمكنني مساعدتك في فهم المعايير، تفسير النتائج، وتحسين محاصيلك.",
+      "GREETING": "مرحباً! أنا مساعدك بالذكاء الاصطناعي لتوقع الإنتاج. يمكنني مساعدتك في فهم المعايير، وتفسير النتائج، وتحسين محاصيلك.",
       "PLACEHOLDER": "اطرح سؤالك..."
     }
   },
+
   "WEATHER": {
     "DAYS": {
       "SUN": "الأحد",
@@ -868,6 +961,7 @@
       "SAT": "السبت"
     }
   },
+
   "LOGIN": {
     "WELCOME_TITLE": "مرحباً بكم في AgriTunisie",
     "WELCOME_SUBTITLE": "منصة الزراعة الذكية لإدارة مثالية لمزرعتك",
@@ -892,12 +986,12 @@
     "BACK_TO_HOME": "العودة إلى الصفحة الرئيسية",
     "RESET_TITLE": "إعادة تعيين كلمة المرور",
     "RESET_INSTRUCTION": "أدخل بريدك الإلكتروني لاستلام رابط إعادة التعيين.",
-    "RESET_INFO": "الرابط صالح لمدة ساعة واحدة",
     "SEND_LINK": "إرسال الرابط",
     "SENDING": "جاري الإرسال...",
     "CANCEL": "إلغاء",
     "CLOSE": "إغلاق",
-    "RESET_SUCCESS": "تم إرسال الرابط إلى {{email}}",
+    "RESET_SUCCESS": "إذا كان البريد الإلكتروني {{email}} موجودًا في قاعدة بياناتنا، فقد تم إرسال رابط إعادة التعيين.",
+    "RESET_ERROR": "حدث خطأ. يرجى المحاولة مرة أخرى لاحقًا.",
     "WARNING_REMAINING_ATTEMPTS": "تبقى لديك {{count}} محاولة.",
     "ERRORS": {
       "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
@@ -911,7 +1005,13 @@
       "CONNECTION_ERROR": "خطأ في الاتصال"
     }
   },
+
   "REGISTER": {
+    "ACCEPT_TERMS": "أوافق على",
+    "TERMS": "شروط الاستخدام",
+    "PRIVACY": "سياسة الخصوصية",
+    "SUBMIT": "تسجيل",
+    "ALREADY_ACCOUNT": "لديك حساب بالفعل؟ تسجيل الدخول",
     "WELCOME_TITLE": "انضم إلى AgriTunisie",
     "WELCOME_SUBTITLE": "قم بتحسين إدارة مزرعتك باستخدام أدواتنا الذكية",
     "TITLE": "إنشاء حساب",
@@ -941,9 +1041,9 @@
     "PRIVACY_LINK": "سياسة الخصوصية",
     "AND": "و",
     "TERMS_TITLE": "شروط الاستخدام",
-    "TERMS_CONTENT": "<div style='text-align: right; padding: 10px;'><h3>الشروط العامة للاستخدام</h3><p><strong>AgriTunisie - منصة الزراعة الذكية</strong></p><p><strong>1. قبول الشروط</strong></p><p>بإنشاء حساب، فإنك توافق على شروطنا.</p><p><strong>2. وصف الخدمة</strong></p><p>توفر AgriTunisie أدوات مساعدة في اتخاذ القرارات الزراعية.</p><p><strong>3. حساب المستخدم</strong></p><p>أنت مسؤول عن سرية حسابك.</p><p><strong>4. البيانات الزراعية</strong></p><p>تُستخدم بياناتك فقط لتحسين الخدمات.</p><p><strong>5. المسؤولية</strong></p><p>AgriTunisie غير مسؤولة عن القرارات الزراعية بناءً على التوقعات.</p><p><strong>مشروع طلابي - الإصدار 1.0</strong></p></div>",
+    "TERMS_CONTENT": "الشروط العامة للاستخدام\n\n1. القبول\nبإنشاء حساب، أنت توافق على شروطنا.\n\n2. الخدمة\nAgriTunisie تقدم أدوات مساعدة في اتخاذ القرارات الزراعية.\n\n3. الحساب\nأنت مسؤول عن سرية حسابك.\n\n4. البيانات\nتُستخدم بياناتك فقط لتحسين الخدمات.\n\n5. المسؤولية\nAgriTunisie غير مسؤولة عن القرارات الزراعية.\n\nمشروع طلابي - الإصدار 1.0",
     "PRIVACY_TITLE": "سياسة الخصوصية",
-    "PRIVACY_CONTENT": "<div style='text-align: right; padding: 10px;'><h3>سياسة الخصوصية</h3><p><strong>AgriTunisie تحترم خصوصيتك</strong></p><p><strong>1. البيانات التي يتم جمعها</strong></p><p>الاسم، البريد الإلكتروني، رقم الهاتف، بيانات المزرعة (القطع، المحاصيل).</p><p><strong>2. استخدام البيانات</strong></p><p>لتقديم وتحسين خدماتنا الزراعية.</p><p><strong>3. حماية البيانات</strong></p><p>تشفير ووصول مقيد لبياناتك.</p><p><strong>4. حقوقك</strong></p><p>الوصول إلى بياناتك وتعديلها وحذفها.</p><p><strong>الاتصال: privacy@agritunisie.tn</strong></p></div>",
+    "PRIVACY_CONTENT": "سياسة الخصوصية\n\nAgriTunisie تحترم خصوصيتك.\n\n1. البيانات التي يتم جمعها\nالاسم، البريد الإلكتروني، رقم الهاتف، بيانات المزرعة (القطع، المحاصيل).\n\n2. استخدام البيانات\nلتقديم وتحسين خدماتنا الزراعية.\n\n3. حماية البيانات\nتشفير ووصول مقيد لبياناتك.\n\n4. حقوقك\nالوصول إلى بياناتك وتعديلها وحذفها.\n\nالاتصال: privacy@agritunisie.tn",
     "ALREADY_MEMBER": "لديك حساب بالفعل؟",
     "LOGIN_LINK": "تسجيل الدخول",
     "REGISTER_BUTTON": "اشتراك",
@@ -951,6 +1051,11 @@
     "SECURE_DATA": "بيانات آمنة",
     "SUCCESS_MESSAGE": "تم إنشاء الحساب بنجاح!",
     "ERRORS": {
+      "SERVER_ERROR": "خطأ في الاتصال بالخادم. الرجاء المحاولة مرة أخرى.",
+      "CHECKING_EMAIL": "جاري التحقق من البريد الإلكتروني...",
+      "EMAIL_ALREADY_USED_DESC": "هذا البريد الإلكتروني مستخدم بالفعل. الرجاء اختيار بريد آخر أو تسجيل الدخول.",
+      "EMAIL_ALREADY_USED": "هذا البريد الإلكتروني مستخدم بالفعل.",
+      "GENERIC": "حدث خطأ. الرجاء المحاولة مرة أخرى.",
       "FIRST_NAME_REQUIRED": "الاسم الأول مطلوب",
       "FIRST_NAME_MINLENGTH": "حرفان على الأقل",
       "LAST_NAME_REQUIRED": "الاسم الأخير مطلوب",
@@ -966,5 +1071,13 @@
       "REGISTRATION_FAILED": "تعذر إنشاء الحساب.",
       "CONNECTION_ERROR": "حدث خطأ أثناء التسجيل."
     }
+  },
+
+  "CROPS": {
+    "SPINACH": "سبانخ",
+    "LETTUCE": "خس",
+    "TOMATO": "طماطم",
+    "OLIVE": "زيتون",
+    "POTATO": "بطاطس"
   }
 }

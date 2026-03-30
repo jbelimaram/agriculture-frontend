@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors, AsyncValidatorFn } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AlertController, LoadingController } from '@ionic/angular';
+import { AlertController } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
 import { TranslationService } from '../../services/translation.service';
 import { TranslateService } from '@ngx-translate/core';
-
-// ============ IMPORTS FIREBASE ============
-import { AngularFireAuth } from '@angular/fire/compat/auth';
+import { Observable, of } from 'rxjs';
+import { map, catchError, debounceTime, switchMap, first } from 'rxjs/operators';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-register',
@@ -22,7 +22,6 @@ export class RegisterPage implements OnInit {
   showConfirmPassword = false;
   isLoading = false;
   
-  // Langue courante
   currentLang: string = 'fr';
   
   passwordCriteria = {
@@ -38,18 +37,19 @@ export class RegisterPage implements OnInit {
     private router: Router,
     private authService: AuthService,
     private alertController: AlertController,
-    private loadingController: LoadingController,
     private translationService: TranslationService,
-    private translate: TranslateService,
-    // ============ AJOUT FIREBASE ============
-    private afAuth: AngularFireAuth
+    private translate: TranslateService
   ) {
     this.registerForm = this.fb.group({
       firstName: ['', [Validators.required, Validators.minLength(2)]],
       lastName: ['', [Validators.required, Validators.minLength(2)]],
-      email: ['', [Validators.required, Validators.email]],
-      phone: ['', [Validators.required]],
-      password: ['', [Validators.required, Validators.minLength(6)]], // Changé à 6 pour Firebase
+      email: ['', {
+        validators: [Validators.required, Validators.email],
+        asyncValidators: [this.emailAvailabilityValidator()],
+        updateOn: 'blur'
+      }],
+      phone: ['', [Validators.required, Validators.pattern('^[0-9]{8}$')]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', [Validators.required]],
       terms: [false, [Validators.requiredTrue]]
     }, { validators: this.passwordMatchValidator });
@@ -63,7 +63,11 @@ export class RegisterPage implements OnInit {
     });
   }
 
-  // ============ GESTION DE LA LANGUE ============
+  // ✅ AJOUT : Réinitialiser le formulaire quand on revient sur la page
+  ionViewWillEnter() {
+    this.resetForm();
+  }
+
   changeLanguage(lang: string): void {
     this.translationService.switchLanguage(lang);
     this.currentLang = lang;
@@ -83,6 +87,34 @@ export class RegisterPage implements OnInit {
     return null;
   }
 
+  emailAvailabilityValidator(): AsyncValidatorFn {
+    return (control: AbstractControl): Observable<ValidationErrors | null> => {
+      if (!control.value || control.errors) {
+        return of(null);
+      }
+      
+      // Ajouter un indicateur de vérification en cours
+      control.setErrors({ checking: true });
+      
+      return control.valueChanges.pipe(
+        debounceTime(500),
+        switchMap(email => 
+          this.authService.checkEmail(email).pipe(
+            map(response => {
+              if (!response.available) {
+                return { emailTaken: true };
+              }
+              return null;
+            }),
+            catchError(() => of(null))
+          )
+        ),
+        first()
+      );
+    };
+  }
+
+  // Getters...
   get firstNameInvalid(): boolean {
     const control = this.registerForm.get('firstName');
     return !!(control?.invalid && (control?.dirty || control?.touched));
@@ -116,6 +148,8 @@ export class RegisterPage implements OnInit {
     const control = this.registerForm.get('email');
     if (control?.errors?.['required']) return this.translate.instant('REGISTER.ERRORS.EMAIL_REQUIRED');
     if (control?.errors?.['email']) return this.translate.instant('REGISTER.ERRORS.EMAIL_INVALID');
+    if (control?.errors?.['emailTaken']) return this.translate.instant('REGISTER.ERRORS.EMAIL_ALREADY_USED');
+    if (control?.errors?.['checking']) return this.translate.instant('REGISTER.ERRORS.CHECKING_EMAIL');
     return '';
   }
 
@@ -127,6 +161,7 @@ export class RegisterPage implements OnInit {
   get phoneError(): string {
     const control = this.registerForm.get('phone');
     if (control?.errors?.['required']) return this.translate.instant('REGISTER.ERRORS.PHONE_REQUIRED');
+    if (control?.errors?.['pattern']) return this.translate.instant('REGISTER.ERRORS.PHONE_INVALID');
     return '';
   }
 
@@ -190,10 +225,9 @@ export class RegisterPage implements OnInit {
     this.checkPasswordCriteria(password);
   }
 
-  // ============ INSCRIPTION AVEC FIREBASE (SANS NOTIFICATION) ============
   async onSubmit(): Promise<void> {
-    console.log('📝 DÉBUT INSCRIPTION');
-    
+    console.log('📝 Vérification email avant inscription');
+
     if (this.registerForm.invalid) {
       console.log('❌ Formulaire invalide');
       this.markFormGroupTouched(this.registerForm);
@@ -201,81 +235,103 @@ export class RegisterPage implements OnInit {
     }
 
     const formValues = this.registerForm.value;
-    
     this.isLoading = true;
 
     try {
-      // ============ 1. CRÉATION DU COMPTE FIREBASE ============
-      console.log('🔥 Création du compte Firebase pour:', formValues.email);
+      // Vérification de l'email
+      const emailCheck = await firstValueFrom(this.authService.checkEmail(formValues.email));
       
-      const result = await this.afAuth.createUserWithEmailAndPassword(
-        formValues.email,
-        formValues.password
-      );
+      // Cas 1: Réponse undefined
+      if (emailCheck === undefined || emailCheck === null) {
+        console.error('❌ Réponse de vérification email invalide (undefined)');
+        await this.showAlert(
+          this.translate.instant('COMMON.ERROR'),
+          this.translate.instant('REGISTER.ERRORS.SERVER_ERROR')
+        );
+        this.isLoading = false;
+        return;
+      }
       
-      console.log('✅ Compte Firebase créé avec succès!');
-      console.log('✅ UID:', result.user?.uid);
-      console.log('✅ Email:', result.user?.email);
-
-      // ============ 2. AJOUT DU NOM ============
-      if (result.user) {
-        await result.user.updateProfile({
-          displayName: formValues.firstName + ' ' + formValues.lastName
-        });
-        console.log('✅ Profil mis à jour avec le nom');
+      // Cas 2: Email déjà utilisé
+      if (!emailCheck.available) {
+        await this.showAlert(
+          this.translate.instant('REGISTER.ERRORS.EMAIL_ALREADY_USED'),
+          this.translate.instant('REGISTER.ERRORS.EMAIL_ALREADY_USED_DESC')
+        );
+        this.isLoading = false;
+        return;
       }
 
-      // ============ 3. SAUVEGARDE LOCALE ============
-      const newUser = {
-        uid: result.user?.uid,
+      // Cas 3: Email disponible - on continue
+      const registrationData = {
         firstName: formValues.firstName,
         lastName: formValues.lastName,
         email: formValues.email,
         phone: formValues.phone,
-        registrationDate: new Date().toISOString(),
-        farmConfigured: false
+        password: formValues.password
       };
-      
-      localStorage.setItem('user_' + formValues.email, JSON.stringify(newUser));
-      localStorage.setItem('current_user', JSON.stringify(newUser));
-      localStorage.setItem('current_user_email', formValues.email);
-      
-      console.log('✅ Données sauvegardées dans localStorage');
 
-      // ============ 4. REDIRECTION DIRECTE (SANS NOTIFICATION) ============
-      console.log('🔄 Redirection vers farm-setup');
-      
-      // Redirection immédiate sans toast
+      sessionStorage.setItem('temp_registration', JSON.stringify(registrationData));
+      sessionStorage.setItem('registration_email', registrationData.email);
+
+      // ✅ AJOUT : Réinitialiser le formulaire APRÈS sauvegarde réussie
+      this.resetForm();
+
+      console.log('✅ Données temporaires sauvegardées, redirection vers farm-setup');
       this.router.navigate(['/farm-setup']);
-
-    } catch (error: any) {
-      console.error('❌ ERREUR Firebase:', error);
-      console.error('❌ Code:', error.code);
-      console.error('❌ Message:', error.message);
-
-      // ============ 5. GESTION DES ERREURS ============
-      let message = 'Erreur lors de l\'inscription.';
       
-      if (error.code === 'auth/email-already-in-use') {
-        message = '❌ Cet email est déjà utilisé. Veuillez en choisir un autre.';
-      } else if (error.code === 'auth/weak-password') {
-        message = '❌ Mot de passe trop faible. Minimum 6 caractères.';
-      } else if (error.code === 'auth/invalid-email') {
-        message = '❌ Email invalide.';
-      } else if (error.code === 'auth/network-request-failed') {
-        message = '❌ Problème de connexion internet.';
+    } catch (error) {
+      console.error('❌ Erreur lors de la vérification:', error);
+      
+      let errorMessage = this.translate.instant('REGISTER.ERRORS.GENERIC');
+      if (error instanceof Error) {
+        errorMessage = error.message;
       }
-
-      const alert = await this.alertController.create({
-        header: 'Erreur',
-        message: message,
-        buttons: ['OK']
-      });
-      await alert.present();
-
+      
+      await this.showAlert(
+        this.translate.instant('COMMON.ERROR'),
+        errorMessage
+      );
     } finally {
       this.isLoading = false;
     }
+  }
+
+  // ============ RÉINITIALISATION DU FORMULAIRE ============
+  private resetForm(): void {
+    // Réinitialiser les valeurs du formulaire
+    this.registerForm.reset({
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      password: '',
+      confirmPassword: '',
+      terms: false
+    });
+    
+    // Marquer tous les champs comme non touchés
+    Object.keys(this.registerForm.controls).forEach(key => {
+      this.registerForm.get(key)?.markAsUntouched();
+      this.registerForm.get(key)?.markAsPristine();
+    });
+    
+    // Réinitialiser l'état du formulaire
+    this.registerForm.markAsUntouched();
+    this.registerForm.markAsPristine();
+    
+    // Réinitialiser les critères de mot de passe
+    this.passwordCriteria = {
+      length: false,
+      uppercase: false,
+      lowercase: false,
+      number: false,
+      special: false
+    };
+    
+    // Réinitialiser les états d'affichage
+    this.showPassword = false;
+    this.showConfirmPassword = false;
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {

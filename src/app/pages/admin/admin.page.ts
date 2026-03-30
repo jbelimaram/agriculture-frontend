@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslationService } from '../../services/translation.service';
+import { AuthService } from '../../services/auth.service'; // ← Ajout de l'import AuthService
 
 interface User {
   id: number;
@@ -92,6 +93,7 @@ export class AdminPage implements OnInit {
   constructor(
     private router: Router,
     private translationService: TranslationService,
+    private authService: AuthService, // ← Injection du AuthService
     private cdr: ChangeDetectorRef
   ) {
     this.currentLang = this.translationService.getCurrentLang();
@@ -109,17 +111,28 @@ export class AdminPage implements OnInit {
     this.cdr.detectChanges();
   }
 
-  // ===== DÉCONNEXION =====
+  // ===== DÉCONNEXION CORRIGÉE =====
   logout() {
-    localStorage.removeItem('current_user');
-    localStorage.removeItem('current_user_email');
-    localStorage.removeItem('isAuthenticated');
-    this.router.navigate(['/login']);
+    console.log('🔐 Déconnexion admin');
+    // Utiliser la méthode logout du service d'authentification
+    this.authService.logout(); // Redirige déjà vers /accueil
+  }
+
+  // ===== VÉRIFICATION ADMIN =====
+  ionViewWillEnter() {
+    // Vérifier que l'utilisateur est bien admin avant d'afficher la page
+    const user = this.authService.getCurrentUser();
+    if (!user || user.role !== 'admin') {
+      console.log('❌ Accès non autorisé - redirection');
+      this.router.navigate(['/accueil']);
+    }
   }
 
   // ===== NAVIGATION =====
   setActiveTab(tab: string) {
     this.activeTab = tab;
+    // Optionnel: mettre à jour l'URL
+    // this.router.navigate([], { queryParams: { tab } });
   }
 
   // ===== CHARGEMENT DES DONNÉES =====
@@ -421,12 +434,14 @@ export class AdminPage implements OnInit {
   viewTopic(topic: Topic) {
     console.log('Voir sujet:', topic);
     // Ouvrir le sujet dans le forum
+    this.router.navigate(['/forum', topic.id]);
   }
 
   // ===== NOTIFICATIONS =====
   showNotification(message: string) {
-    // Implémentez votre système de notification
+    // Idéalement, utilisez un toast controller
     console.log('Notification:', message);
-    alert(message); // Temporaire, à remplacer par un toast
+    // Pour l'instant, on utilise alert mais à remplacer par un vrai toast
+    alert(message);
   }
 }

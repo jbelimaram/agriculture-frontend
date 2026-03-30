@@ -1,6 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { ChatbotService } from '../../services/chatbot.service';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-chatbot-modal',
@@ -23,7 +22,6 @@ export class ChatbotModalComponent implements OnInit, OnDestroy {
   currentTime: Date = new Date();
   welcomeMessage: string = '';
 
-  private subscriptions: Subscription = new Subscription();
   private timeInterval: any;
 
   constructor(private chatbotService: ChatbotService) {}
@@ -38,7 +36,6 @@ export class ChatbotModalComponent implements OnInit, OnDestroy {
     if (this.timeInterval) {
       clearInterval(this.timeInterval);
     }
-    this.subscriptions.unsubscribe();
   }
 
   private setWelcomeMessage() {
@@ -75,7 +72,6 @@ export class ChatbotModalComponent implements OnInit, OnDestroy {
     const message = question || this.userInput.trim();
     if (!message) return;
 
-    // Ajouter le message utilisateur
     this.messages.push({
       text: message,
       sender: 'user',
@@ -84,90 +80,44 @@ export class ChatbotModalComponent implements OnInit, OnDestroy {
     this.userInput = '';
     this.scrollToBottom();
 
-    // Envoyer à l'API
     this.isLoading = true;
-
-    // Créer le contexte avec la page
-    const context = {
-      page: this.page,
-      region: 'tunisie',
-      userType: 'young' as const
-    };
-
-    const askSub = this.chatbotService.askQuestion(message, context).subscribe({
-      next: (response) => {
-        // Ajouter la réponse du bot
-        this.messages.push({
-          text: response.response,
-          sender: 'bot',
-          timestamp: new Date()
-        });
-        this.isLoading = false;
-        this.scrollToBottom();
-        this.hasNewResponse = true;
-      },
-      error: (error) => {
-        console.error('Erreur chatbot:', error);
-        
-        // Message d'erreur personnalisé selon le type d'erreur
-        let errorMessage = "Désolé, je n'ai pas pu répondre pour le moment.";
-        
-        if (error.status === 0) {
-          errorMessage = "❌ L'assistant n'est pas accessible. Vérifie que le serveur est lancé (python app.py).";
-        } else if (error.status === 404) {
-          errorMessage = "❌ API non trouvée. Vérifie l'URL dans le service.";
-        } else if (error.status === 500) {
-          errorMessage = "❌ Erreur serveur. Vérifie les logs de l'API.";
-        }
-        
-        this.messages.push({
-          text: errorMessage,
-          sender: 'bot',
-          timestamp: new Date()
-        });
-        this.isLoading = false;
-        this.scrollToBottom();
-      }
-    });
-
-    this.subscriptions.add(askSub);
+    setTimeout(() => {
+      const response = this.getBotResponse(message);
+      this.messages.push({
+        text: response,
+        sender: 'bot',
+        timestamp: new Date()
+      });
+      this.isLoading = false;
+      this.scrollToBottom();
+      this.hasNewResponse = true;
+    }, 1000);
   }
 
-  /**
-   * Copie le texte dans le presse-papiers
-   * @param text Le texte à copier
-   */
-  copyToClipboard(text: string): void {
-    navigator.clipboard.writeText(text).then(() => {
-      console.log('✅ Réponse copiée dans le presse-papiers');
-      
-      // Optionnel : Ajouter un retour visuel (changement temporaire du bouton)
-      // Tu pourrais émettre un événement ou montrer un tooltip
-      
-    }).catch(err => {
-      console.error('❌ Erreur lors de la copie:', err);
-      
-      // Fallback pour les anciens navigateurs
-      this.fallbackCopyToClipboard(text);
-    });
-  }
-
-  /**
-   * Méthode de secours pour la copie (navigateurs plus anciens)
-   */
-  private fallbackCopyToClipboard(text: string): void {
-    try {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      console.log('✅ Copie réussie (fallback)');
-    } catch (err) {
-      console.error('❌ Échec de la copie (fallback):', err);
+  private getBotResponse(question: string): string {
+    const lowerQ = question.toLowerCase();
+    
+    if (lowerQ.includes('bonjour') || lowerQ.includes('salut')) {
+      return 'Bonjour ! Comment puis-je vous aider aujourd\'hui ? 🌱';
+    }
+    
+    if (lowerQ.includes('merci')) {
+      return 'Je vous en prie ! N\'hésitez pas si vous avez d\'autres questions. 😊';
+    }
+    
+    switch(this.page) {
+      case 'dashboard':
+        return 'Votre tableau de bord affiche les métriques en temps réel. Les données sont mises à jour toutes les 30 secondes. 📊';
+      case 'diseases':
+        return 'Pour analyser une maladie, prenez une photo de la plante avec l\'option "Analyser". Je vous guiderai ensuite. 📸';
+      case 'irrigation':
+        return 'L\'irrigation est gérée par IA. Actuellement, l\'humidité du sol est optimale. 💧';
+      case 'history':
+        return 'L\'historique montre toutes vos opérations. Vous pouvez filtrer par date. 📅';
+      case 'forum':
+        return 'Le forum vous permet d\'échanger avec d\'autres agriculteurs. 💬';
+      default:
+        return 'Je suis désolé, je ne peux pas répondre à cette question pour le moment. Pouvez-vous reformuler ? 🤔';
     }
   }
 

@@ -29,15 +29,7 @@
          [class]="message.sender === 'user' ? 'message user-message' : 'message bot-message'">
       <div class="message-content">
         <p>{{ message.text }}</p>
-        <div class="message-footer">
-          <span class="message-time">{{ message.timestamp | date:'dd-MM-yyyy HH:mm' }}</span>
-          <button *ngIf="message.sender === 'bot'" 
-                  class="copy-btn" 
-                  (click)="copyToClipboard(message.text)"
-                  title="Copier la réponse">
-            <ion-icon name="copy-outline"></ion-icon>
-          </button>
-        </div>
+        <span class="message-time">{{ message.timestamp | date:'dd-MM-yyyy HH:mm' }}</span>
       </div>
     </div>
 

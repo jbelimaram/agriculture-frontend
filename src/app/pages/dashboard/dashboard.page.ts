@@ -2,25 +2,24 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslationService } from '../../services/translation.service';
 import { WeatherService, WeatherData } from '../../services/weather.service';
+import { AuthService } from '../../services/auth.service';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 export interface Parcelle {
   id: string;
   name: string;
-  cropName: string;
+  crop: string;  // Uniformiser avec cropName
   area: number;
   soilType?: string;
 }
 
-export interface FarmLocation {
+export interface FarmData {
+  user_email: string;
   name: string;
   size: number;
   region: string;
-  regionName: string;
-  latitude: number;
-  longitude: number;
-  address: string;
-  parcels: any[];
-  setupDate: string;
+  parcels: Parcelle[];
 }
 
 export interface Notification {
@@ -44,11 +43,15 @@ export class DashboardPage implements OnInit, OnDestroy {
   displayName: string = '';
   userEmail: string = '';
   
-  // ========== PARCELLE ACTIVE ==========
-  selectedParcelle: Parcelle | null = null;
+  // ========== PROPRIÉTÉS ADMIN ==========
+  isAdmin: boolean = false;
   
-  // ========== INFORMATIONS FERME ==========
-  farmLocation: FarmLocation | null = null;
+  // ========== DONNÉES DE LA FERME ==========
+  farmData: FarmData | null = null;
+  selectedParcelle: Parcelle | null = null;
+  farmName: string = '';
+  farmRegion: string = '';
+  farmSize: number = 0;
   
   // Météo
   weatherData: WeatherData | null = null;
@@ -85,40 +88,18 @@ export class DashboardPage implements OnInit, OnDestroy {
   locationPermissionBlocked: boolean = false;
   locationErrorMessage: string = '';
 
-  // Mapping des régions pour obtenir les noms
-  regionNames: { [key: string]: string } = {
-    'tunis': 'Tunis',
-    'ariana': 'Ariana',
-    'ben_arous': 'Ben Arous',
-    'manouba': 'Manouba',
-    'nabeul': 'Nabeul',
-    'zaghouan': 'Zaghouan',
-    'bizerte': 'Bizerte',
-    'beja': 'Béja',
-    'jendouba': 'Jendouba',
-    'kef': 'Le Kef',
-    'siliana': 'Siliana',
-    'sousse': 'Sousse',
-    'monastir': 'Monastir',
-    'mahdia': 'Mahdia',
-    'sfax': 'Sfax',
-    'kairouan': 'Kairouan',
-    'kasserine': 'Kasserine',
-    'sidi_bouzid': 'Sidi Bouzid',
-    'gabes': 'Gabès',
-    'medenine': 'Médenine',
-    'tataouine': 'Tataouine',
-    'gafsa': 'Gafsa',
-    'tozeur': 'Tozeur',
-    'kebili': 'Kébili'
-  };
+  // ========== ÉTAT DE CHARGEMENT ==========
+  loading: boolean = true;
+  farmNotFound: boolean = false;
 
   private weatherInterval: any;
 
   constructor(
     private router: Router,
     private translationService: TranslationService,
-    private weatherService: WeatherService
+    private weatherService: WeatherService,
+    private authService: AuthService,
+    private http: HttpClient
   ) {
     this.currentLang = this.translationService.getCurrentLang();
   }
@@ -126,36 +107,41 @@ export class DashboardPage implements OnInit, OnDestroy {
   // ========== CYCLE DE VIE ==========
   ngOnInit(): void {
     this.loadUserData();
-    this.loadFarmData();
-    this.loadActiveParcelle();
-    this.getLocationAndWeather();
-    this.startWeatherUpdates();
-    this.loadNotifications();
   }
 
   ngOnDestroy(): void {
     if (this.weatherInterval) clearInterval(this.weatherInterval);
   }
 
-  // ========== LANGUE ==========
+  // ========== CHANGEMENT DE LANGUE ==========
   changeLanguage(lang: string): void {
     this.translationService.switchLanguage(lang);
     this.currentLang = lang;
   }
 
   // ========== CHARGEMENT DES DONNÉES ==========
-  private loadUserData(): void {
-    const userData = localStorage.getItem('current_user');
-    if (userData) {
+  private async loadUserData(): Promise<void> {
+    this.loading = true;
+    
+    try {
+      const userData = sessionStorage.getItem('current_user');
+      if (!userData) {
+        this.router.navigate(['/login']);
+        return;
+      }
+
       const user = JSON.parse(userData);
+      this.userEmail = user.email;
       
-      this.userEmail = user.email || '';
-      
+      // Traitement du nom d'utilisateur
       if (user.name) {
         this.userName = user.name;
         this.displayName = this.cleanName(user.name);
-      } else if (user.email) {
-        const emailParts = user.email.split('@');
+      } else if (user.username) {
+        this.userName = user.username;
+        this.displayName = this.cleanName(user.username);
+      } else if (this.userEmail) {
+        const emailParts = this.userEmail.split('@');
         if (emailParts.length > 0) {
           let nameFromEmail = emailParts[0].replace(/[0-9]/g, '');
           nameFromEmail = nameFromEmail.replace(/[._]/g, ' ');
@@ -174,37 +160,95 @@ export class DashboardPage implements OnInit, OnDestroy {
         this.userName = 'Agriculteur';
         this.displayName = 'Agriculteur';
       }
-    } else {
-      this.router.navigate(['/login']);
+
+      // Charger les données de la ferme
+      await this.loadFarmData();
+      
+      // Vérifier le statut admin
+      this.checkAdminStatus(user);
+      
+      // Charger les autres données
+      this.getLocationAndWeather();
+      this.startWeatherUpdates();
+      this.loadNotifications();
+      this.loadMetricsData();
+      
+    } catch (error) {
+      console.error('Erreur lors du chargement des données:', error);
+    } finally {
+      this.loading = false;
     }
   }
 
-  // Charger les données de la ferme depuis localStorage
-  private loadFarmData(): void {
-    const userEmail = localStorage.getItem('current_user_email');
-    if (!userEmail) return;
-    
-    const farmConfig = localStorage.getItem('farm_' + userEmail);
-    if (farmConfig) {
-      const farm = JSON.parse(farmConfig);
+  private async loadFarmData(): Promise<void> {
+    try {
+      // Appel à l'API pour récupérer les données de la ferme
+      const response = await firstValueFrom(
+        this.http.get<FarmData>(`http://127.0.0.1:8000/farm/${this.userEmail}`)
+      );
       
-      // Ajouter le nom de la région
-      const regionName = this.regionNames[farm.region] || farm.region;
-      
-      this.farmLocation = {
-        name: farm.name || 'Ferme sans nom',
-        size: farm.size || 0,
-        region: farm.region,
-        regionName: regionName,
-        latitude: farm.latitude,
-        longitude: farm.longitude,
-        address: farm.address,
-        parcels: farm.parcels || [],
-        setupDate: farm.setupDate
-      };
-      
-      console.log('🏡 Données ferme chargées:', this.farmLocation);
+      if (response) {
+        this.farmData = response;
+        this.farmName = response.name;
+        this.farmRegion = response.region;
+        this.farmSize = response.size;
+        
+        // Charger la parcelle active
+        this.loadActiveParcelle();
+        
+        // Si aucune parcelle active n'est définie, prendre la première
+        if (!this.selectedParcelle && response.parcels && response.parcels.length > 0) {
+          this.selectedParcelle = response.parcels[0];
+          sessionStorage.setItem('active_parcelle', JSON.stringify(this.selectedParcelle));
+        }
+        
+        this.farmNotFound = false;
+        console.log('✅ Données de la ferme chargées:', response);
+      } else {
+        this.farmNotFound = true;
+      }
+    } catch (error) {
+      console.error('❌ Erreur lors du chargement de la ferme:', error);
+      this.farmNotFound = true;
     }
+  }
+
+  private loadActiveParcelle(): void {
+    const savedParcelle = sessionStorage.getItem('active_parcelle');
+    if (savedParcelle && this.farmData) {
+      const parsed = JSON.parse(savedParcelle);
+      // Vérifier que la parcelle appartient toujours à la ferme
+      const exists = this.farmData.parcels?.some(p => p.id === parsed.id);
+      if (exists) {
+        this.selectedParcelle = parsed;
+      } else if (this.farmData.parcels && this.farmData.parcels.length > 0) {
+        this.selectedParcelle = this.farmData.parcels[0];
+      }
+    } else if (this.farmData?.parcels && this.farmData.parcels.length > 0) {
+      this.selectedParcelle = this.farmData.parcels[0];
+    }
+  }
+
+  private checkAdminStatus(user: any): void {
+    // Vérifier si l'utilisateur est admin (vous pouvez adapter cette logique)
+    this.isAdmin = user.email === 'admin@example.com' || user.role === 'admin';
+    console.log('👑 Admin status:', this.isAdmin);
+  }
+
+  private loadMetricsData(): void {
+    // Simuler des données métriques (à remplacer par de vraies données API)
+    this.soilMoisture = 65;
+    this.temperature = 24;
+    this.airHumidity = 70;
+    this.irrigationDecision = false;
+    this.aiConfidence = 85;
+    this.lastDecisionTime = new Date();
+    
+    // Simuler des données de santé des plantes
+    this.diseaseAnalysesCount = 12;
+    this.diseasesDetectedCount = 2;
+    this.healthyPlantsCount = 10;
+    this.totalPlantsCount = 12;
   }
 
   private cleanName(name: string): string {
@@ -212,18 +256,9 @@ export class DashboardPage implements OnInit, OnDestroy {
   }
 
   private loadNotifications(): void {
+    // Simuler des notifications (à remplacer par de vraies données)
     this.notifications = [];
     this.unreadNotifications = this.notifications.filter(n => !n.read).length;
-  }
-
-  private loadActiveParcelle(): void {
-    const savedParcelle = localStorage.getItem('active_parcelle');
-    if (savedParcelle) {
-      this.selectedParcelle = JSON.parse(savedParcelle);
-    } else if (this.farmLocation?.parcels && this.farmLocation.parcels.length > 0) {
-      // Si aucune parcelle active mais que des parcelles existent, prendre la première
-      this.selectedParcelle = this.farmLocation.parcels[0];
-    }
   }
 
   // ========== MÉTÉO ==========
@@ -297,48 +332,103 @@ export class DashboardPage implements OnInit, OnDestroy {
 
   // ========== MÉTHODES UTILITAIRES ==========
   getIrrigationIcon(): string {
-    return 'fas fa-toggle-off';
+    return this.irrigationDecision ? 'fas fa-toggle-on' : 'fas fa-toggle-off';
   }
-
+get hasMultipleParcelles(): boolean {
+  return this.farmData?.parcels ? this.farmData.parcels.length > 1 : false;
+}
+// Méthode pour traduire les types de sol
+getTranslatedSoilType(soilType: string): string {
+  const soilTypes: {[key: string]: string} = {
+    'clay': 'Argileux',
+    'sandy': 'Sableux',
+    'loamy': 'Limoneux',
+    'silty': 'Limoneux fin',
+    'peaty': 'Tourbeux',
+    'chalky': 'Calcaire',
+    'rocky': 'Rocheux'
+  };
+  
+  // Retourne la traduction ou la valeur originale si non trouvée
+  return soilTypes[soilType] || soilType;
+}
   getIrrigationStateText(): string {
-    return '';
+    return this.irrigationDecision ? 'Arrosage recommandé' : 'Pas d\'arrosage nécessaire';
   }
 
   getDecisionExplanation(): string {
-    return '';
+    if (this.irrigationDecision) {
+      return `L'IA recommande l'arrosage car l'humidité du sol (${this.soilMoisture}%) est inférieure au seuil optimal pour ${this.selectedParcelle?.crop || 'vos cultures'}.`;
+    } else {
+      return `L'IA ne recommande pas l'arrosage pour le moment. L'humidité du sol (${this.soilMoisture}%) est suffisante.`;
+    }
   }
 
   getMoistureStatus(): string {
-    return '';
+    if (this.soilMoisture < 30) return 'warning';
+    if (this.soilMoisture < 50) return 'medium';
+    if (this.soilMoisture < 70) return 'good';
+    return 'excellent';
   }
 
   getMoistureStatusText(): string {
-    return '';
+    const status = this.getMoistureStatus();
+    const statusMap: {[key: string]: string} = {
+      'warning': 'Critique - Arrosage nécessaire',
+      'medium': 'Faible - Surveiller',
+      'good': 'Optimal',
+      'excellent': 'Excellent - Trop humide'
+    };
+    return statusMap[status] || 'Inconnu';
   }
 
   getTemperatureStatus(): string {
-    return '';
+    if (this.temperature < 5) return 'freezing';
+    if (this.temperature < 15) return 'cold';
+    if (this.temperature < 25) return 'moderate';
+    if (this.temperature < 35) return 'warm';
+    return 'hot';
   }
 
   getTemperatureStatusText(): string {
-    return '';
+    const status = this.getTemperatureStatus();
+    const statusMap: {[key: string]: string} = {
+      'freezing': 'Gel - Risque élevé',
+      'cold': 'Froid - Surveiller',
+      'moderate': 'Modéré - Optimal',
+      'warm': 'Chaud - Attention',
+      'hot': 'Canicule - Risque'
+    };
+    return statusMap[status] || 'Inconnu';
   }
 
   getHumidityStatusText(): string {
-    return '';
+    if (this.airHumidity < 30) return 'Sec - Risque de déshydratation';
+    if (this.airHumidity < 50) return 'Modéré - Optimal';
+    if (this.airHumidity < 70) return 'Humide - Surveiller maladies';
+    return 'Très humide - Risque élevé de maladies';
+  }
+
+  // ========== CHANGEMENT DE PARCELLE ==========
+  changeParcelle(parcelle: Parcelle): void {
+    this.selectedParcelle = parcelle;
+    sessionStorage.setItem('active_parcelle', JSON.stringify(parcelle));
+    // Recharger les données spécifiques à la parcelle
+    this.loadMetricsData();
   }
 
   // ========== NAVIGATION ==========
   goToIrrigation(): void { this.router.navigate(['/irrigation']); }
   goToDiseases(): void { this.router.navigate(['/diseases']); }
   goToRendement(): void { this.router.navigate(['/rendement']); }
-  goToAdmin(): void { this.router.navigate(['/admin']); }
   viewAllAlerts(): void { this.router.navigate(['/alerts']); }
+  
+  goToFarmSetup(): void {
+    this.router.navigate(['/farm-setup']);
+  }
 
   logout(): void {
-    localStorage.removeItem('current_user');
-    localStorage.removeItem('current_user_email');
-    this.router.navigate(['/login']);
+    this.authService.logout();
   }
 
   // ========== NOTIFICATIONS ==========

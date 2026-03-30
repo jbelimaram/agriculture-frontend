@@ -16,86 +16,90 @@
       </div>
     </div>
 
-    <!-- Informations utilisateur (AMÉLIORÉ avec localisation) -->
-    <div class="farm-info-card">
+    <!-- État de chargement -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Chargement de vos données...</p>
+    </div>
+
+    <!-- Informations utilisateur -->
+    <div class="farm-info-card" *ngIf="!loading">
       <h3><i class="fas fa-user"></i> {{ 'DASHBOARD.USER.INFO' | translate }}</h3>
       <div class="farm-details">
         <div class="farm-item">
           <span class="label">{{ 'DASHBOARD.USER.NAME' | translate }} :</span>
           <span class="value">{{ displayName }}</span>
         </div>
-        
-        <!-- Email de l'utilisateur -->
         <div class="farm-item" *ngIf="userEmail">
-          <span class="label"><i class="fas fa-envelope"></i> Email :</span>
+          <span class="label">Email :</span>
           <span class="value">{{ userEmail }}</span>
-        </div>
-        
-        <!-- Localisation de la ferme (Région) -->
-        <div class="farm-item" *ngIf="farmLocation?.regionName">
-          <span class="label"><i class="fas fa-map-marker-alt"></i> Région :</span>
-          <span class="value">{{ farmLocation?.regionName }}</span>
-        </div>
-        
-        <!-- Coordonnées GPS -->
-        <div class="farm-item" *ngIf="farmLocation?.latitude && farmLocation?.longitude">
-          <span class="label"><i class="fas fa-globe"></i> GPS :</span>
-          <span class="value">{{ farmLocation?.latitude | number:'1.2f' }}, {{ farmLocation?.longitude | number:'1.2f' }}</span>
-        </div>
-        
-        <!-- Adresse complète -->
-        <div class="farm-item" *ngIf="farmLocation?.address">
-          <span class="label"><i class="fas fa-map-pin"></i> Adresse :</span>
-          <span class="value">{{ farmLocation?.address | slice:0:30 }}...</span>
         </div>
       </div>
     </div>
 
-    <!-- Informations de la ferme (NOUVELLE SECTION) -->
-    <div class="farm-info-card" *ngIf="farmLocation">
-      <h3><i class="fas fa-tractor"></i> Ma Ferme</h3>
-      <div class="farm-details">
-        <div class="farm-item">
-          <span class="label">Nom :</span>
-          <span class="value">{{ farmLocation?.name || 'Non définie' }}</span>
-        </div>
-        <div class="farm-item">
-          <span class="label">Superficie :</span>
-          <span class="value">{{ farmLocation?.size || '0' }} ha</span>
-        </div>
-        <div class="farm-item">
-          <span class="label">Parcelles :</span>
-          <span class="value">{{ farmLocation?.parcels?.length || 0 }}</span>
-        </div>
-        <div class="farm-item" *ngIf="farmLocation?.setupDate">
-          <span class="label">Configurée le :</span>
-          <span class="value">{{ farmLocation?.setupDate | date:'dd/MM/yyyy' }}</span>
-        </div>
-      </div>
+    <!-- Informations de la ferme -->
+    <div class="farm-info-card" *ngIf="!loading && !farmNotFound && farmData">
+  <h3><i class="fas fa-tractor"></i> {{ 'DASHBOARD.FARM_INFO.INFO' | translate }}</h3>
+  <div class="farm-details">
+    <div class="farm-item">
+      <span class="label">{{ 'DASHBOARD.FARM_INFO.NAME' | translate }} :</span>
+      <span class="value">{{ farmData.name || 'Non définie' }}</span>
+    </div>
+    <div class="farm-item">
+      <span class="label">{{ 'DASHBOARD.FARM_INFO.REGION' | translate }} :</span>
+      <span class="value">{{ farmData.region || 'Non définie' }}</span>
+    </div>
+    <div class="farm-item">
+      <span class="label">{{ 'DASHBOARD.FARM_INFO.SIZE' | translate }} :</span>
+      <span class="value">{{ farmData.size ? farmData.size + ' ha' : 'Non définie' }}</span>
+    </div>
+  </div>
+</div>
+
+    <!-- Message si ferme non trouvée -->
+    <div class="farm-not-found" *ngIf="!loading && farmNotFound">
+      <i class="fas fa-exclamation-triangle"></i>
+      <p>Aucune ferme configurée</p>
+      <button class="setup-farm-btn" (click)="goToFarmSetup()">
+        <i class="fas fa-plus"></i> Configurer ma ferme
+      </button>
     </div>
 
     <!-- Informations de la parcelle active -->
-    <div class="parcelle-info-card">
-      <h3><i class="fas fa-map-marked-alt"></i> {{ 'DASHBOARD.PARCEL.INFO' | translate }}</h3>
-      <div class="parcelle-details">
-        <div class="parcelle-item">
-          <span class="label">{{ 'DASHBOARD.PARCEL.NAME' | translate }} :</span>
-          <span class="value">{{ selectedParcelle?.name || 'Non définie' }}</span>
-        </div>
-        <div class="parcelle-item">
-          <span class="label">{{ 'DASHBOARD.PARCEL.CROP' | translate }} :</span>
-          <span class="value">{{ selectedParcelle?.cropName || 'Non définie' }}</span>
-        </div>
-        <div class="parcelle-item">
-          <span class="label">{{ 'DASHBOARD.PARCEL.AREA' | translate }} :</span>
-          <span class="value">{{ selectedParcelle?.area || '0' }} ha</span>
-        </div>
-        <div class="parcelle-item" *ngIf="selectedParcelle?.soilType">
-          <span class="label">Type de sol :</span>
-          <span class="value">{{ selectedParcelle?.soilType }}</span>
-        </div>
-      </div>
+    <div class="parcelle-info-card" *ngIf="!loading && selectedParcelle">
+  <h3><i class="fas fa-map-marked-alt"></i> {{ 'DASHBOARD.PARCEL.INFO' | translate }}</h3>
+  <div class="parcelle-details">
+    <div class="parcelle-item">
+      <span class="label">{{ 'DASHBOARD.PARCEL.NAME' | translate }} :</span>
+      <span class="value">{{ selectedParcelle.name }}</span>
     </div>
+    <div class="parcelle-item">
+      <span class="label">{{ 'DASHBOARD.PARCEL.CROP' | translate }} :</span>
+      <span class="value">{{ selectedParcelle.crop || 'Non définie' }}</span>
+    </div>
+    <div class="parcelle-item">
+      <span class="label">{{ 'DASHBOARD.PARCEL.AREA' | translate }} :</span>
+      <span class="value">{{ selectedParcelle.area }} ha</span>
+    </div>
+    <div class="parcelle-item" *ngIf="selectedParcelle.soilType">
+      <span class="label">{{ 'DASHBOARD.PARCEL.SOIL_TYPE' | translate }} :</span>
+      <span class="value">{{ getTranslatedSoilType(selectedParcelle.soilType) }}</span>
+    </div>
+  </div>
+</div>
+    <!-- Sélecteur de parcelle (si plusieurs parcelles) -->
+<div class="parcelle-selector" *ngIf="!loading && hasMultipleParcelles">
+  <h4><i class="fas fa-exchange-alt"></i> Changer de parcelle</h4>
+  <div class="parcelle-list">
+    <button *ngFor="let parcelle of farmData?.parcels" 
+            class="parcelle-option" 
+            [class.active]="selectedParcelle?.id === parcelle.id"
+            (click)="changeParcelle(parcelle)">
+      <i class="fas fa-seedling"></i>
+      <span>{{ parcelle.name }}</span>
+    </button>
+  </div>
+</div>
 
     <!-- Navigation -->
     <nav class="sidebar-nav">
@@ -118,8 +122,8 @@
         <i class="fas fa-comments"></i> {{ 'DASHBOARD.NAV.FORUM' | translate }}
       </a>
 
-      <!-- ===== BOUTON ADMIN TOUJOURS VISIBLE POUR LES TESTS ===== -->
-      <a [routerLink]="['/admin']" routerLinkActive="active" class="nav-item admin-link">
+      <!-- ===== BOUTON ADMIN (visible seulement pour les admins) ===== -->
+      <a *ngIf="isAdmin" [routerLink]="['/admin']" routerLinkActive="active" class="nav-item admin-link">
         <i class="fas fa-crown"></i> Administration
       </a>
     </nav>
@@ -140,6 +144,9 @@
         <h1>{{ 'DASHBOARD.WELCOME' | translate:{name: displayName} }} 👋</h1>
         <div class="date-parcelle">
           <p class="current-date">{{ currentDate | date: (currentLang === 'fr' ? 'EEEE d MMMM y' : 'EEEE d MMMM y') }}</p>
+          <p class="active-parcelle" *ngIf="selectedParcelle">
+            <i class="fas fa-map-marker-alt"></i> {{ selectedParcelle.name }}
+          </p>
         </div>
       </div>
       
@@ -196,23 +203,29 @@
     <section class="metrics-section">
       <h2><i class="fas fa-chart-line"></i> {{ 'DASHBOARD.METRICS.TITLE' | translate }}</h2>
       <div class="metrics-grid">
-        <div class="metric-card">
+        <div class="metric-card" [ngClass]="getMoistureStatus()">
           <div class="metric-header">
             <i class="fas fa-tint"></i>
             <h3>{{ 'DASHBOARD.METRICS.SOIL_MOISTURE' | translate }}</h3>
           </div>
+          <div class="metric-value">{{ soilMoisture }}%</div>
+          <div class="metric-status">{{ getMoistureStatusText() }}</div>
         </div>
-        <div class="metric-card">
+        <div class="metric-card" [ngClass]="getTemperatureStatus()">
           <div class="metric-header">
             <i class="fas fa-temperature-high"></i>
             <h3>{{ 'DASHBOARD.METRICS.TEMPERATURE' | translate }}</h3>
           </div>
+          <div class="metric-value">{{ temperature }}°C</div>
+          <div class="metric-status">{{ getTemperatureStatusText() }}</div>
         </div>
         <div class="metric-card">
           <div class="metric-header">
             <i class="fas fa-wind"></i>
             <h3>{{ 'DASHBOARD.METRICS.AIR_HUMIDITY' | translate }}</h3>
           </div>
+          <div class="metric-value">{{ airHumidity }}%</div>
+          <div class="metric-status">{{ getHumidityStatusText() }}</div>
         </div>
       </div>
     </section>
@@ -241,25 +254,29 @@
       <div class="irrigation-info">
         <div class="irrigation-state">
           <div class="state-indicator">
-            <i class="fas fa-toggle-off"></i>
-            <h4>{{ 'DASHBOARD.IRRIGATION.STATUS' | translate }}</h4>
+            <i class="{{ getIrrigationIcon() }}"></i>
+            <h4>{{ getIrrigationStateText() }}</h4>
           </div>
           
           <div class="irrigation-details">
             <div class="detail-item">
               <span class="detail-label">{{ 'DASHBOARD.IRRIGATION.DECISION' | translate }}</span>
+              <span class="detail-value">{{ irrigationDecision ? 'Oui' : 'Non' }}</span>
             </div>
             <div class="detail-item">
               <span class="detail-label">{{ 'DASHBOARD.IRRIGATION.CONFIDENCE' | translate }}</span>
+              <span class="detail-value">{{ aiConfidence }}%</span>
             </div>
             <div class="detail-item">
               <span class="detail-label">{{ 'DASHBOARD.IRRIGATION.LAST' | translate }}</span>
+              <span class="detail-value">{{ lastDecisionTime | date:'HH:mm' }}</span>
             </div>
           </div>
         </div>
         
         <div class="ai-explanation">
           <h4><i class="fas fa-info-circle"></i> {{ 'DASHBOARD.IRRIGATION.EXPLANATION' | translate }}</h4>
+          <p>{{ getDecisionExplanation() }}</p>
         </div>
       </div>
     </section>
@@ -278,18 +295,21 @@
           <div class="stat-icon"><i class="fas fa-search"></i></div>
           <div class="stat-content">
             <h4>{{ 'DASHBOARD.HEALTH.ANALYSES' | translate }}</h4>
+            <span class="stat-value">{{ diseaseAnalysesCount }}</span>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
           <div class="stat-content">
             <h4>{{ 'DASHBOARD.HEALTH.DISEASES' | translate }}</h4>
+            <span class="stat-value">{{ diseasesDetectedCount }}</span>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon success"><i class="fas fa-check-circle"></i></div>
           <div class="stat-content">
             <h4>{{ 'DASHBOARD.HEALTH.HEALTHY' | translate }}</h4>
+            <span class="stat-value">{{ healthyPlantsCount }}</span>
           </div>
         </div>
       </div>

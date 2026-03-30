@@ -18,7 +18,6 @@ interface Topic {
   fullContent: string;
   category: 'irrigation' | 'diseases';
   author: string;
-  authorId: string;        // NOUVEAU : ID de l'utilisateur qui a créé le sujet
   replies: number;
   views: number;
   solved: boolean;
@@ -33,7 +32,6 @@ interface Reply {
   content: string;
   date: string;
   helpfulCount: number;
-  images?: TopicImage[];   // Pour plus tard si vous voulez ajouter des images aux réponses
 }
 
 @Component({
@@ -58,11 +56,6 @@ export class ForumPage implements OnInit {
   activeRoute = 'forum';
   currentYear = new Date().getFullYear();
   
-  // ===== NOUVEAU : GESTION UTILISATEUR =====
-  isAdmin: boolean = false;
-  currentUserId: string = '';
-  currentUserName: string = '';
-  
   // Modal nouveau sujet
   showTopicModal = false;
   newTopic = {
@@ -83,11 +76,7 @@ export class ForumPage implements OnInit {
   selectedImageUrl: string | null = null;
   selectedImageCaption: string | null = null;
 
-  // Modal confirmation suppression
-  showDeleteConfirmModal = false;
-  topicToDelete: Topic | null = null;
-
-  // Données des sujets (AVEC authorId ajouté)
+  // Données des sujets
   topicsData: Topic[] = [
     {
       id: 1,
@@ -96,14 +85,13 @@ export class ForumPage implements OnInit {
       fullContent: "FORUM.TOPICS_DATA.TOMATO_MILDEW.CONTENT",
       category: "diseases",
       author: "Karim Ben Salah",
-      authorId: "user1",        // NOUVEAU
       replies: 8,
       views: 145,
       solved: true,
       date: "2025-10-15",
       images: [
-        { id: 1, url: 'assets/photos/tomate1.jpg', caption: 'Feuilles de tomate atteintes' },
-        { id: 2, url: 'assets/photos/tomate2.jpg', caption: 'Taches brunes sur les feuilles' }
+        { id: 1, url: 'assets/photos/tomate1.jpg' },
+        { id: 2, url: 'assets/photos/tomate2.jpg' }
       ]
     },
     {
@@ -113,13 +101,12 @@ export class ForumPage implements OnInit {
       fullContent: "FORUM.TOPICS_DATA.IRRIGATION_OPTIMIZATION.CONTENT",
       category: "irrigation",
       author: "Fatma Trabelsi",
-      authorId: "user2",        // NOUVEAU
       replies: 12,
       views: 210,
       solved: false,
       date: "2025-10-18",
       images: [
-        { id: 3, url: 'assets/photos/irrigation1.jpg', caption: 'Système d\'irrigation actuel' }
+        { id: 3, url: 'assets/photos/irrigation1.jpg' }
       ]
     },
     {
@@ -129,7 +116,6 @@ export class ForumPage implements OnInit {
       fullContent: "FORUM.TOPICS_DATA.DRIP_AUTOMATION.CONTENT",
       category: "irrigation",
       author: "Tarek Gharbi",
-      authorId: "user3",        // NOUVEAU
       replies: 15,
       views: 180,
       solved: false,
@@ -142,14 +128,13 @@ export class ForumPage implements OnInit {
       fullContent: "FORUM.TOPICS_DATA.CITRUS_PESTS.CONTENT",
       category: "diseases",
       author: "Leila Mabrouk",
-      authorId: "user4",        // NOUVEAU
       replies: 10,
       views: 156,
       solved: true,
       date: "2025-10-24",
       images: [
-        { id: 4, url: 'assets/photos/agrumes1.jpg', caption: 'Feuilles d\'oranger attaquées' },
-        { id: 5, url: 'assets/photos/agrumes2.jpg', caption: 'Cochenilles sur les branches' }
+        { id: 4, url: 'assets/photos/agrumes1.jpg' },
+        { id: 5, url: 'assets/photos/agrumes2.jpg' }
       ]
     },
     {
@@ -159,7 +144,6 @@ export class ForumPage implements OnInit {
       fullContent: "FORUM.TOPICS_DATA.SPRINKLER_ISSUE.CONTENT",
       category: "irrigation",
       author: "Mohamed Ali",
-      authorId: "user5",        // NOUVEAU
       replies: 6,
       views: 98,
       solved: false,
@@ -172,13 +156,12 @@ export class ForumPage implements OnInit {
       fullContent: "FORUM.TOPICS_DATA.VINE_FUNGUS.CONTENT",
       category: "diseases",
       author: "Sophie Martin",
-      authorId: "user6",        // NOUVEAU
       replies: 15,
       views: 189,
       solved: false,
       date: "2025-10-26",
       images: [
-        { id: 6, url: 'assets/photos/vigne1.jpg', caption: 'Vigne avec oïdium' }
+        { id: 6, url: 'assets/photos/vigne1.jpg' }
       ]
     }
   ];
@@ -214,79 +197,8 @@ export class ForumPage implements OnInit {
   }
 
   ngOnInit() {
-    this.checkUserStatus();  // NOUVEAU : Vérifier le statut de l'utilisateur
     this.filterTopics();
     this.setActiveRouteFromUrl(this.router.url);
-  }
-
-  // ===== NOUVEAU : VÉRIFICATION DU STATUT UTILISATEUR =====
-  checkUserStatus() {
-    // Récupérer l'utilisateur connecté depuis localStorage
-    const userStr = localStorage.getItem('current_user');
-    if (userStr) {
-      try {
-        const user = JSON.parse(userStr);
-        this.currentUserId = user.id || user.email || 'user1';
-        this.currentUserName = user.name || user.email || 'Utilisateur';
-        // Vérifier si l'utilisateur est admin (adaptez selon votre structure)
-        this.isAdmin = user.role === 'admin' || user.isAdmin || false;
-      } catch (e) {
-        console.error('Erreur parsing utilisateur', e);
-        this.currentUserId = 'guest';
-        this.currentUserName = 'Invité';
-        this.isAdmin = false;
-      }
-    } else {
-      // Pour la démo, on simule un utilisateur
-      this.currentUserId = 'user1';
-      this.currentUserName = 'Karim Ben Salah';
-      this.isAdmin = false;
-    }
-    console.log('👤 Utilisateur connecté:', this.currentUserName, 'Admin:', this.isAdmin);
-  }
-
-  // ===== NOUVEAU : VÉRIFIER SI L'UTILISATEUR PEUT SUPPRIMER =====
-  canDeleteTopic(topic: Topic): boolean {
-    return this.isAdmin || (topic.authorId === this.currentUserId);
-  }
-
-  // ===== NOUVEAU : OUVRIR LE MODAL DE CONFIRMATION SUPPRESSION =====
-  openDeleteConfirmModal(topic: Topic, event: Event) {
-    event.stopPropagation(); // Empêcher l'ouverture du détail du sujet
-    this.topicToDelete = topic;
-    this.showDeleteConfirmModal = true;
-  }
-
-  // ===== NOUVEAU : FERMER LE MODAL DE CONFIRMATION =====
-  closeDeleteConfirmModal() {
-    this.showDeleteConfirmModal = false;
-    this.topicToDelete = null;
-  }
-
-  // ===== NOUVEAU : SUPPRIMER LE SUJET =====
-  async deleteTopic() {
-    if (!this.topicToDelete) return;
-
-    // Supprimer le sujet du tableau
-    const index = this.topicsData.findIndex(t => t.id === this.topicToDelete!.id);
-    if (index !== -1) {
-      this.topicsData.splice(index, 1);
-      
-      // Supprimer aussi toutes les réponses associées
-      this.repliesData = this.repliesData.filter(r => r.topicId !== this.topicToDelete!.id);
-      
-      // Mettre à jour les listes affichées
-      this.filterTopics();
-      
-      // Fermer les modals
-      this.closeDeleteConfirmModal();
-      if (this.showTopicDetailModal) {
-        this.closeTopicDetail();
-      }
-      
-      // Afficher la notification
-      await this.showNotification('FORUM.NOTIFICATIONS.TOPIC_DELETED', 'success');
-    }
   }
 
   // ============ GESTION DE LA LANGUE ============
@@ -522,8 +434,7 @@ export class ForumPage implements OnInit {
       excerpt: this.newTopic.content.substring(0, 100) + (this.newTopic.content.length > 100 ? '...' : ''),
       fullContent: this.newTopic.content,
       category: this.newTopic.category as 'irrigation' | 'diseases',
-      author: this.currentUserName,
-      authorId: this.currentUserId,           // NOUVEAU : Lier l'utilisateur au sujet
+      author: "Vous",
       replies: 0,
       views: 0,
       solved: false,
@@ -574,7 +485,7 @@ export class ForumPage implements OnInit {
     const newReply: Reply = {
       id: this.repliesData.length + 1,
       topicId: this.selectedTopic.id,
-      author: this.currentUserName,
+      author: "Vous",
       content: this.newReplyContent,
       date: new Date().toISOString().split('T')[0],
       helpfulCount: 0
