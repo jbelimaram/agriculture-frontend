@@ -1,47 +1,132 @@
-<!-- src/app/pages/history/history.page.html -->
 <div class="page-wrapper">
-  <!-- HEADER COMPOSANT (du SharedModule) -->
-  <app-header></app-header>
+  <!-- HEADER (identique aux autres pages) -->
+  <header class="content-header">
+    <div class="welcome-section">
+      <button class="menu-btn" (click)="toggleNavDrawer()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div>
+        <h1>{{ 'HISTORY.TITLE' | translate }}</h1>
+      </div>
+    </div>
+  </header>
 
-  <!-- Contenu principal -->
-  <div class="main-content">
-    <div class="history-container">
-      <h1 class="page-title">{{ 'HISTORY.TITLE' | translate }}</h1>
-      
-      <!-- Barre de recherche -->
-      <div class="search-section">
-        <div class="search-box">
-          <i class="fas fa-search search-icon"></i>
-          <input 
-            type="text" 
-            [(ngModel)]="searchQuery" 
-            (keyup.enter)="performSearch()"
-            [placeholder]="'HISTORY.SEARCH.PLACEHOLDER' | translate"
-            [disabled]="searchInProgress">
-          <div class="search-actions">
-            <button class="search-clear-btn" (click)="clearSearch()" *ngIf="searchQuery">
-              <i class="fas fa-times"></i>
-            </button>
-            <button class="search-btn" (click)="performSearch()" [disabled]="searchInProgress">
-              <i class="fas" [ngClass]="searchInProgress ? 'fa-spinner fa-spin' : 'fa-search'"></i>
-              {{ searchInProgress ? ('HISTORY.SEARCH.SEARCHING' | translate) : ('HISTORY.SEARCH.BUTTON' | translate) }}
-            </button>
+  <!-- DRAWER DE NAVIGATION (GAUCHE) -->
+  <div class="nav-overlay" [class.open]="navDrawerOpen" (click)="closeNavDrawer()"></div>
+  <div class="nav-drawer" [class.open]="navDrawerOpen">
+    <div class="drawer-header">
+      <div class="logo-title">
+        <img src="assets/photos/logo.png" alt="AgriTunisie" class="sidebar-logo">
+        <h2>Agri<span class="tunisie">Tunisie</span></h2>
+      </div>
+      <button class="close-drawer" (click)="closeNavDrawer()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="drawer-content">
+      <div class="language-selector-drawer">
+        <button class="lang-btn" [class.active]="currentLang === 'fr'" (click)="changeLanguage('fr')">français </button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" [class.active]="currentLang === 'ar'" (click)="changeLanguage('ar')">عربي</button>
+      </div>
+
+      <div class="farm-info-card">
+        <h3><i class="fas fa-user"></i> {{ 'DASHBOARD.USER.INFO' | translate }}</h3>
+        <div class="farm-details">
+          <div class="farm-item">
+            <span class="label">{{ 'DASHBOARD.USER.NAME' | translate }} :</span>
+            <span class="value">{{ displayName }}</span>
+          </div>
+          <div class="farm-item" *ngIf="userEmail">
+            <span class="label">Email :</span>
+            <span class="value">{{ userEmail }}</span>
           </div>
         </div>
       </div>
-      
-      <div class="history-controls">
+
+      <nav class="sidebar-nav">
+        <a [routerLink]="['/dashboard']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-home"></i> {{ 'DASHBOARD.NAV.DASHBOARD' | translate }}
+        </a>
+        <a [routerLink]="['/irrigation']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-tint"></i> {{ 'DASHBOARD.NAV.IRRIGATION' | translate }}
+        </a>
+        <a [routerLink]="['/diseases']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-bug"></i> {{ 'DASHBOARD.NAV.PLANT_HEALTH' | translate }}
+        </a>
+        <a [routerLink]="['/rendement']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-chart-bar"></i> {{ 'DASHBOARD.NAV.YIELD_PREDICTION' | translate }}
+        </a>
+        <a [routerLink]="['/history']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-history"></i> {{ 'DASHBOARD.NAV.HISTORY' | translate }}
+        </a>
+        <a [routerLink]="['/forum']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-comments"></i> {{ 'DASHBOARD.NAV.FORUM' | translate }}
+        </a>
+        <a *ngIf="isAdmin" [routerLink]="['/admin']" routerLinkActive="active" class="nav-item admin-link" (click)="closeNavDrawer()">
+          <i class="fas fa-crown"></i> Administration
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i> {{ 'DASHBOARD.LOGOUT' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER NOTIFICATIONS (DROITE) -->
+  <div class="notifications-overlay" [class.open]="notificationsPanelOpen" (click)="closeNotificationsPanel()"></div>
+  <div class="notifications-drawer" [class.open]="notificationsPanelOpen">
+    <div class="drawer-header">
+      <h3><i class="fas fa-bell"></i> Notifications</h3>
+      <button class="close-drawer" (click)="closeNotificationsPanel()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-actions" *ngIf="notifications.length > 0">
+      <button class="mark-all-btn" (click)="markAllNotificationsAsRead()"><i class="fas fa-check-double"></i> Tout marquer comme lu</button>
+    </div>
+    <div class="drawer-content">
+      <div class="notifications-empty" *ngIf="notifications.length === 0"><i class="fas fa-check-circle"></i><p>Aucune notification</p></div>
+      <div class="notifications-list" *ngIf="notifications.length > 0">
+        <div class="notification-item" *ngFor="let notif of notifications" [class.unread]="!notif.read">
+          <i class="fas" [ngClass]="notif.icon"></i>
+          <div class="notification-content">
+            <div class="notification-header"><strong>{{ notif.title }}</strong><span class="notification-time">{{ notif.created_at | date:'dd/MM/yyyy HH:mm' }}</span></div>
+            <p>{{ notif.message }}</p>
+          </div>
+          <button *ngIf="!notif.read" class="mark-read-btn" (click)="markNotificationAsRead(notif.id); $event.stopPropagation()"><i class="fas fa-check"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENU PRINCIPAL (HISTORIQUE) -->
+  <div class="history-container">
+    <div class="search-section">
+      <div class="search-box">
+  <i class="fas fa-search search-icon"></i>
+  <input 
+    type="text" 
+    [(ngModel)]="searchQuery" 
+    (keyup.enter)="performSearch()" 
+    [placeholder]="'HISTORY.SEARCH.PLACEHOLDER' | translate"
+    [disabled]="searchInProgress"
+  >
+</div>
+    </div>
+
+    <div class="history-controls">
+      <div class="filters-group">
         <div class="filter-group">
           <label for="filter-type">{{ 'HISTORY.FILTERS.TYPE' | translate }} :</label>
           <select id="filter-type" [(ngModel)]="selectedType" (change)="applyFilters()">
             <option value="all">{{ 'HISTORY.FILTERS.ALL_TYPES' | translate }}</option>
-            <option value="irrigation">{{ 'HISTORY.FILTERS.IRRIGATION' | translate }}</option>
-            <option value="maladie">{{ 'HISTORY.FILTERS.DISEASE' | translate }}</option>
-            <option value="rendement">{{ 'HISTORY.FILTERS.YIELD' | translate }}</option>
-            <option value="alerte">{{ 'HISTORY.FILTERS.ALERT' | translate }}</option>
+            <option value="disease_detection">{{ 'HISTORY.FILTERS.DISEASE' | translate }}</option>
+            <option value="yield_prediction">{{ 'HISTORY.FILTERS.YIELD' | translate }}</option>
+            <option value="irrigation_decision">{{ 'HISTORY.FILTERS.IRRIGATION' | translate }}</option>
           </select>
         </div>
-        
         <div class="filter-group">
           <label for="filter-date">{{ 'HISTORY.FILTERS.DATE' | translate }} :</label>
           <select id="filter-date" [(ngModel)]="selectedDate" (change)="applyFilters()">
@@ -51,123 +136,111 @@
             <option value="month">{{ 'HISTORY.FILTERS.THIS_MONTH' | translate }}</option>
           </select>
         </div>
-        
+      </div>
+      <div class="action-buttons">
         <button class="export-btn" (click)="exportData()">
           <i class="fas fa-download"></i> {{ 'HISTORY.EXPORT' | translate }} ({{ filteredData.length }})
         </button>
+        <button class="delete-all-btn" (click)="confirmClearAll()" [disabled]="filteredData.length === 0">
+          <i class="fas fa-trash-alt"></i> {{ 'HISTORY.DELETE_ALL.TITLE' | translate }}
+        </button>
       </div>
-      
-      <div class="history-table-container">
-        <table id="history-table">
-          <thead>
-            <tr>
-              <th (click)="toggleSort('date')" class="sortable">
-                <span>{{ 'HISTORY.TABLE.DATE' | translate }}</span>
-                <i class="fas {{ getSortIcon('date') }}"></i>
-              </th>
-              <th (click)="toggleSort('type')" class="sortable">
-                <span>{{ 'HISTORY.TABLE.TYPE' | translate }}</span>
-                <i class="fas {{ getSortIcon('type') }}"></i>
-              </th>
-              <th (click)="toggleSort('operation')" class="sortable">
-                <span>{{ 'HISTORY.TABLE.OPERATION' | translate }}</span>
-                <i class="fas {{ getSortIcon('operation') }}"></i>
-              </th>
-              <th (click)="toggleSort('details')" class="sortable">
-                <span>{{ 'HISTORY.TABLE.DETAILS' | translate }}</span>
-                <i class="fas {{ getSortIcon('details') }}"></i>
-              </th>
-              <th (click)="toggleSort('status')" class="sortable">
-                <span>{{ 'HISTORY.TABLE.STATUS' | translate }}</span>
-                <i class="fas {{ getSortIcon('status') }}"></i>
-              </th>
-            </tr>
-          </thead>
-          <tbody id="history-body">
-            <tr *ngFor="let item of paginatedData" (click)="openDetailsModal(item)">
-              <td>{{ item.date }}</td>
-              <td>
-                <span [ngClass]="'operation-type type-' + item.type">
-                  {{ getTypeText(item.type) | translate }}
-                </span>
-              </td>
-              <td>{{ item.operationKey | translate }}</td>
-              <td class="operation-details" [title]="formatDetails(item)">{{ formatDetails(item) }}</td>
-              <td>
-                <span [ngClass]="'status status-' + item.status">
-                  {{ getStatusText(item.status) | translate }}
-                </span>
-              </td>
-            </tr>
-            <tr *ngIf="paginatedData.length === 0">
-              <td colspan="5" style="text-align: center; padding: 40px;">
-                <i class="fas fa-history" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
-                <p style="font-size: 16px; color: #666;">
-                  {{ 'HISTORY.NO_OPERATIONS_YET' | translate }}
-                </p>
-                <p style="font-size: 14px; color: #999; margin-top: 10px;">
-                  {{ 'HISTORY.WAITING_FOR_DATA' | translate }}
-                </p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    </div>
+
+    <div class="history-table-container">
+      <table id="history-table">
+        <thead>
+          <tr>
+            <th (click)="toggleSort('created_at')" class="sortable">
+              <span>{{ 'HISTORY.TABLE.DATE' | translate }}</span>
+              <i class="fas {{ getSortIcon('created_at') }}"></i>
+            </th>
+            <th (click)="toggleSort('operation_type')" class="sortable">
+              <span>{{ 'HISTORY.TABLE.TYPE' | translate }}</span>
+              <i class="fas {{ getSortIcon('operation_type') }}"></i>
+            </th>
+            <th (click)="toggleSort('operation_key')" class="sortable">
+              <span>{{ 'HISTORY.TABLE.OPERATION' | translate }}</span>
+              <i class="fas {{ getSortIcon('operation_key') }}"></i>
+            </th>
+            <th>{{ 'HISTORY.TABLE.DETAILS' | translate }}</th>
+            <th (click)="toggleSort('status')" class="sortable">
+              <span>{{ 'HISTORY.TABLE.STATUS' | translate }}</span>
+              <i class="fas {{ getSortIcon('status') }}"></i>
+            </th>
+            <th>{{ 'HISTORY.TABLE.ACTIONS' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody id="history-body">
+          <tr *ngFor="let item of paginatedData">
+            <td (click)="openDetailsModal(item)">{{ getDateString(item) }}</td>
+            <td (click)="openDetailsModal(item)">
+              <span [ngClass]="'operation-type type-' + item.operation_type">
+                {{ getTypeText(item.operation_type) | translate }}
+              </span>
+            </td>
+            <td (click)="openDetailsModal(item)">{{ getOperationText(item) }}</td>
+            <td class="operation-details" (click)="openDetailsModal(item)" [title]="formatDetails(item)">{{ formatDetails(item) }}</td>
+            <td (click)="openDetailsModal(item)">
+              <span [ngClass]="'status status-' + item.status">
+                {{ getStatusText(item.status) | translate }}
+              </span>
+            </td>
+            <td class="action-cell">
+              <button class="delete-item-btn" (click)="confirmDeleteItem(item); $event.stopPropagation()" title="Supprimer">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="paginatedData.length === 0">
+            <td colspan="6" style="text-align: center; padding: 40px;">
+              <i class="fas fa-history" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+              <p style="font-size: 16px; color: #666;">
+                {{ 'HISTORY.NO_OPERATIONS_YET' | translate }}
+              </p>
+              <p style="font-size: 14px; color: #999; margin-top: 10px;">
+                {{ 'HISTORY.WAITING_FOR_DATA' | translate }}
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="filteredData.length > 0 && totalPages > 0">
+      <div class="pagination-info">
+        {{ 'HISTORY.PAGINATION.SHOWING' | translate }} {{ getStartIndex() }} {{ 'HISTORY.PAGINATION.TO' | translate }} {{ getEndIndex() }} {{ 'HISTORY.PAGINATION.OF' | translate }} {{ filteredData.length }} {{ 'HISTORY.PAGINATION.OPERATIONS' | translate }}
       </div>
-      
-      <div class="pagination" *ngIf="filteredData.length > 0 && totalPages > 0">
-        <div class="pagination-info">
-          {{ 'HISTORY.PAGINATION.SHOWING' | translate }} {{ getStartIndex() }} {{ 'HISTORY.PAGINATION.TO' | translate }} {{ getEndIndex() }} {{ 'HISTORY.PAGINATION.OF' | translate }} {{ filteredData.length }} {{ 'HISTORY.PAGINATION.OPERATIONS' | translate }}
-        </div>
-        
-        <div class="pagination-controls">
-          <button class="pagination-btn" (click)="previousPage()" [disabled]="currentPage === 1">
-            <i class="fas fa-chevron-left"></i>
+      <div class="pagination-controls">
+        <button class="pagination-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="pagination-btn" (click)="goToPage(1)" [disabled]="currentPage === 1">1</button>
+        <span *ngIf="currentPage > 3" class="pagination-ellipsis">...</span>
+        <ng-container *ngFor="let page of getPageNumbers()">
+          <button *ngIf="page > 1 && page < totalPages" class="pagination-btn" [class.active]="page === currentPage" (click)="goToPage(page)">
+            {{ page }}
           </button>
-          
-          <button class="pagination-btn" (click)="goToPage(1)" [disabled]="currentPage === 1">
-            1
-          </button>
-          
-          <span *ngIf="currentPage > 3" class="pagination-ellipsis">...</span>
-          
-          <ng-container *ngFor="let page of getPageNumbers()">
-            <button *ngIf="page > 1 && page < totalPages" 
-                    class="pagination-btn" 
-                    [class.active]="page === currentPage"
-                    (click)="goToPage(page)">
-              {{ page }}
-            </button>
-          </ng-container>
-          
-          <span *ngIf="currentPage < totalPages - 2" class="pagination-ellipsis">...</span>
-          
-          <button *ngIf="totalPages > 1" 
-                  class="pagination-btn" 
-                  (click)="goToPage(totalPages)" 
-                  [disabled]="currentPage === totalPages">
-            {{ totalPages }}
-          </button>
-          
-          <button class="pagination-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
-            <i class="fas fa-chevron-right"></i>
-          </button>
-        </div>
-        
-        <div class="pagination-size">
-          <label>{{ 'HISTORY.PAGINATION.ROWS_PER_PAGE' | translate }} :</label>
-          <select [(ngModel)]="rowsPerPage" (change)="currentPage=1; updatePagination(); renderTable()">
-            <option value="5">5</option>
-            <option value="10">10</option>
-            <option value="20">20</option>
-            <option value="50">50</option>
-          </select>
-        </div>
+        </ng-container>
+        <span *ngIf="currentPage < totalPages - 2" class="pagination-ellipsis">...</span>
+        <button *ngIf="totalPages > 1" class="pagination-btn" (click)="goToPage(totalPages)" [disabled]="currentPage === totalPages">
+          {{ totalPages }}
+        </button>
+        <button class="pagination-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="pagination-size">
+        <label>{{ 'HISTORY.PAGINATION.ROWS_PER_PAGE' | translate }} :</label>
+        <select [(ngModel)]="rowsPerPage" (change)="currentPage=1; updatePagination(); renderTable()">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
       </div>
     </div>
   </div>
-
-  <!-- FOOTER COMPOSANT (du SharedModule) -->
-  <app-footer></app-footer>
 
   <!-- Modale des détails -->
   <div class="details-modal" *ngIf="detailsModalOpen">
@@ -180,17 +253,17 @@
       <div class="modal-body" *ngIf="selectedItem">
         <div class="modal-info-item">
           <label>{{ 'HISTORY.TABLE.DATE' | translate }} :</label>
-          <span>{{ selectedItem.date }}</span>
+          <span>{{ getDateString(selectedItem) }}</span>
         </div>
         <div class="modal-info-item">
           <label>{{ 'HISTORY.TABLE.TYPE' | translate }} :</label>
-          <span [ngClass]="'modal-type type-' + selectedItem.type">
-            {{ getTypeText(selectedItem.type) | translate }}
+          <span [ngClass]="'modal-type type-' + selectedItem.operation_type">
+            {{ getTypeText(selectedItem.operation_type) | translate }}
           </span>
         </div>
         <div class="modal-info-item">
           <label>{{ 'HISTORY.TABLE.OPERATION' | translate }} :</label>
-          <span>{{ selectedItem.operationKey | translate }}</span>
+          <span>{{ getOperationText(selectedItem) }}</span>
         </div>
         <div class="modal-info-item">
           <label>{{ 'HISTORY.TABLE.STATUS' | translate }} :</label>
@@ -210,11 +283,8 @@
       </div>
     </div>
   </div>
+    <!-- Footer -->
+  <app-footer></app-footer>
 
-  <!-- CHATBOT MODAL -->
-  <app-chatbot-modal 
-    [isOpen]="chatbotOpen"
-    [page]="'history'"
-    (closeModal)="onChatbotClose()">
-  </app-chatbot-modal>
+  <app-chatbot-modal [isOpen]="chatbotOpen" [page]="'history'" (closeModal)="onChatbotClose()"></app-chatbot-modal>
 </div>

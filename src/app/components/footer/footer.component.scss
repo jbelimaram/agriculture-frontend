@@ -5,8 +5,9 @@
   height: 70px;             /* Même hauteur que le header */
   display: flex;
   align-items: center;
-  margin-top: 2rem;
+  margin-top: 0;            /* CHANGÉ: 0 au lieu de 2rem */
   border-top: none;         /* Pas de bordure */
+  flex-shrink: 0;           /* Évite que le footer rétrécisse */
 }
 
 .footer-container {
@@ -67,5 +68,15 @@
     gap: 1rem;
     flex-wrap: wrap;
     justify-content: center;
+  }
+}
+
+/* Support RTL */
+:host-context([dir="rtl"]) {
+  .footer-links {
+    a:first-child {
+      margin-right: 0;
+      margin-left: auto;
+    }
   }
 }

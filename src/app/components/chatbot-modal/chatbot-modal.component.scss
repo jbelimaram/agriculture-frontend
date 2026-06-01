@@ -21,21 +21,31 @@
   --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
   --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
   --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
   
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-full: 9999px;
+  
+  // Variables responsives
+  --chatbot-width: 380px;
+  --chatbot-height: 500px;
+  --chatbot-bottom: 90px;
+  --chatbot-right: 20px;
+  --btn-size: 56px;
+  --btn-bottom: 20px;
+  --btn-right: 20px;
 }
 
 /* ===== BOUTON FLOTTANT ===== */
 .chatbot-toggle-btn {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 56px;
-  height: 56px;
+  bottom: var(--btn-bottom);
+  right: var(--btn-right);
+  width: var(--btn-size);
+  height: var(--btn-size);
   background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
   color: white;
   border: none;
@@ -54,48 +64,83 @@
     box-shadow: 0 15px 30px rgba(46, 125, 50, 0.3);
   }
 
+  &:active {
+    transform: scale(0.95);
+  }
+
   .notification-dot {
     position: absolute;
     top: 5px;
     right: 5px;
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
     background: #ef4444;
     border-radius: 50%;
     border: 2px solid white;
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
   }
 }
 
 /* ===== FENÊTRE DE CHAT ===== */
 .chatbot-window {
   position: fixed;
-  bottom: 100px;
-  right: 30px;
-  width: 360px;
-  height: 420px;
+  bottom: var(--chatbot-bottom);
+  right: var(--chatbot-right);
+  width: var(--chatbot-width);
+  height: var(--chatbot-height);
   background: var(--bg-white);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   z-index: 1001;
   border: 1px solid var(--border-light);
   animation: slideIn 0.3s ease;
+  transition: all 0.3s ease;
+
+  @media (max-width: 768px) {
+    width: calc(100% - 40px);
+    max-width: 400px;
+    right: 20px;
+    left: 20px;
+    margin: 0 auto;
+  }
 
   @media (max-width: 480px) {
-    width: 90%;
-    right: 5%;
-    left: 5%;
-    bottom: 80px;
-    height: 400px;
+    width: calc(100% - 30px);
+    right: 15px;
+    left: 15px;
+    bottom: 75px;
+    height: 70vh;
+    max-height: 550px;
+  }
+
+  @media (min-width: 1400px) {
+    --chatbot-width: 420px;
+    --chatbot-height: 550px;
   }
 }
 
-/* ===== HEADER - DÉGRADÉ EXACT DE LA MÉTÉO ===== */
+/* ===== HEADER ===== */
 .chatbot-header {
   background: linear-gradient(135deg, var(--green-soft), white);
-  padding: 12px 16px;
+  padding: 14px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -104,14 +149,22 @@
 
   h3 {
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--green-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    &::before {
+      content: '🌱';
+      font-size: 18px;
+    }
   }
 
   .close-btn {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     background: var(--green-soft);
     border: none;
     border-radius: 50%;
@@ -128,13 +181,17 @@
       transform: scale(1.1);
     }
 
+    &:active {
+      transform: scale(0.95);
+    }
+
     ion-icon {
-      font-size: 16px;
+      font-size: 18px;
     }
   }
 }
 
-/* ===== MESSAGES - FOND GRIS CLAIR ===== */
+/* ===== MESSAGES ===== */
 .chatbot-messages {
   flex: 1;
   padding: 16px;
@@ -142,10 +199,10 @@
   background: var(--bg-light);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 
   &::-webkit-scrollbar {
-    width: 4px;
+    width: 5px;
   }
 
   &::-webkit-scrollbar-track {
@@ -154,35 +211,59 @@
 
   &::-webkit-scrollbar-thumb {
     background: var(--border-medium);
-    border-radius: 2px;
+    border-radius: var(--radius-full);
   }
 
   .message {
     max-width: 85%;
     animation: messageAppear 0.3s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+
+    @media (max-width: 480px) {
+      max-width: 92%;
+    }
 
     &.user-message {
       margin-left: auto;
+      flex-direction: row-reverse;
 
       .message-content {
         background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
         color: white;
-        border-radius: 16px 16px 4px 16px;
+        border-radius: 20px 20px 4px 20px;
       }
 
       .message-time {
         color: rgba(255, 255, 255, 0.8);
       }
+
+      .copy-btn {
+        &:hover {
+          background: rgba(46, 125, 50, 0.15);
+          color: var(--green-primary);
+        }
+      }
     }
 
     &.bot-message {
       margin-right: auto;
+      flex-direction: row;
 
       .message-content {
         background: var(--bg-white);
         border: 1px solid var(--border-light);
-        border-radius: 16px 16px 16px 4px;
+        border-radius: 20px 20px 20px 4px;
         box-shadow: var(--shadow-sm);
+      }
+
+      .copy-btn {
+        &:hover {
+          background: rgba(0, 0, 0, 0.05);
+          color: var(--green-primary);
+        }
       }
     }
   }
@@ -190,32 +271,116 @@
   .message-content {
     padding: 10px 14px;
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--text-dark);
+    flex: 1;
 
     p {
-      margin: 0 0 4px 0;
+      margin: 0 0 6px 0;
       word-wrap: break-word;
+      white-space: pre-wrap;
     }
 
     .message-time {
       display: block;
       font-size: 9px;
-      color: var(--text-muted);
       text-align: right;
+      opacity: 0.7;
     }
+  }
+}
+
+/* ===== BOUTON DE COPIE ===== */
+.copy-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.25s ease;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  position: relative;
+  
+  ion-icon {
+    font-size: 16px;
+  }
+  
+  &:hover {
+    background: var(--green-soft);
+    color: var(--green-primary);
+    transform: scale(1.05);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Tooltip au survol */
+.copy-btn .copy-tooltip {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a202c;
+  color: white;
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  z-index: 10;
+  font-family: inherit;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 4px solid #1a202c;
+  }
+}
+
+.copy-btn:hover .copy-tooltip {
+  opacity: 1;
+  visibility: visible;
+  bottom: -36px;
+}
+
+/* Afficher le bouton de copie au survol du message */
+.message:hover .copy-btn {
+  opacity: 1;
+}
+
+/* Sur mobile, toujours visible */
+@media (max-width: 768px) {
+  .copy-btn {
+    opacity: 0.6;
   }
 }
 
 /* ===== TYPING INDICATOR ===== */
 .typing-indicator {
   display: flex;
-  gap: 4px;
-  padding: 2px 0;
+  gap: 5px;
+  padding: 8px 0;
 
   span {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
     background: var(--green-primary);
     border-radius: 50%;
     animation: typing 1.4s infinite;
@@ -230,10 +395,10 @@
   }
 }
 
-/* ===== INPUT AREA - BLANC ===== */
+/* ===== INPUT AREA ===== */
 .chatbot-input {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   padding: 12px 16px;
   border-top: 1px solid var(--border-light);
   background: var(--bg-white);
@@ -241,13 +406,14 @@
 
   input {
     flex: 1;
-    padding: 10px 14px;
+    padding: 12px 16px;
     border: 2px solid var(--border-light);
-    border-radius: 24px;
-    font-size: 13px;
+    border-radius: 30px;
+    font-size: 14px;
     outline: none;
     transition: all 0.2s ease;
     color: var(--text-dark);
+    font-family: inherit;
 
     &:focus {
       border-color: var(--green-primary);
@@ -261,12 +427,13 @@
 
     &::placeholder {
       color: var(--text-secondary);
+      font-size: 13px;
     }
   }
 
   .send-btn {
-    width: 40px;
-    height: 40px;
+    width: 46px;
+    height: 46px;
     background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
     color: white;
     border: none;
@@ -275,22 +442,55 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
 
     &:hover:not(:disabled) {
-      transform: scale(1.1);
+      transform: scale(1.08);
       box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.95);
     }
 
     &:disabled {
       background: var(--border-medium);
       cursor: not-allowed;
-      opacity: 0.5;
+      opacity: 0.6;
     }
 
     ion-icon {
-      font-size: 18px;
+      font-size: 20px;
     }
+  }
+}
+
+/* ===== NOTIFICATION DE COPIE ===== */
+.copy-notification {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green-primary);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 2000;
+  animation: fadeInOut 1.5s ease;
+  pointer-events: none;
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  
+  &.error {
+    background: #ef4444;
+  }
+
+  @media (max-width: 480px) {
+    bottom: 80px;
+    font-size: 12px;
+    padding: 8px 16px;
   }
 }
 
@@ -298,11 +498,11 @@
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -322,17 +522,267 @@
     transform: translateY(0);
   }
   30% {
-    transform: translateY(-6px);
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  85% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
   }
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 768px) {
-  .chatbot-toggle-btn {
-    bottom: 20px;
+
+/* Tablettes (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  :host {
+    --chatbot-width: 360px;
+    --chatbot-height: 480px;
+    --btn-size: 52px;
+    --btn-bottom: 25px;
+    --btn-right: 25px;
+  }
+}
+
+/* Grands smartphones (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  :host {
+    --chatbot-width: 350px;
+    --chatbot-height: 500px;
+    --chatbot-bottom: 85px;
+    --btn-size: 50px;
+    --btn-bottom: 20px;
+    --btn-right: 20px;
+  }
+  
+  .chatbot-window {
     right: 20px;
-    width: 48px;
-    height: 48px;
-    font-size: 20px;
+  }
+  
+  .chatbot-header h3 {
+    font-size: 15px;
+  }
+  
+  .message-content {
+    font-size: 12px;
+  }
+}
+
+/* Petits smartphones (max 480px) */
+@media (max-width: 480px) {
+  :host {
+    --chatbot-width: 100%;
+    --chatbot-height: 65vh;
+    --chatbot-bottom: 75px;
+    --chatbot-right: 0;
+    --btn-size: 48px;
+    --btn-bottom: 15px;
+    --btn-right: 15px;
+  }
+  
+  .chatbot-toggle-btn {
+    width: var(--btn-size);
+    height: var(--btn-size);
+    font-size: 22px;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+  
+  .chatbot-window {
+    right: 10px;
+    left: 10px;
+    width: auto;
+    border-radius: var(--radius-lg);
+    bottom: 70px;
+  }
+  
+  .chatbot-header {
+    padding: 12px 16px;
+    
+    h3 {
+      font-size: 14px;
+      
+      &::before {
+        font-size: 16px;
+      }
+    }
+    
+    .close-btn {
+      width: 28px;
+      height: 28px;
+      
+      ion-icon {
+        font-size: 16px;
+      }
+    }
+  }
+  
+  .chatbot-messages {
+    padding: 12px;
+    gap: 10px;
+  }
+  
+  .message-content {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .chatbot-input {
+    padding: 10px 12px;
+    gap: 8px;
+    
+    input {
+      padding: 10px 14px;
+      font-size: 13px;
+      
+      &::placeholder {
+        font-size: 12px;
+      }
+    }
+    
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+  }
+  
+  .copy-btn {
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+    
+    ion-icon {
+      font-size: 14px;
+    }
+  }
+  
+  .copy-btn .copy-tooltip {
+    display: none;
+  }
+}
+
+/* Très petits smartphones (max 380px) */
+@media (max-width: 380px) {
+  :host {
+    --chatbot-height: 60vh;
+    --btn-size: 44px;
+    --btn-bottom: 12px;
+    --btn-right: 12px;
+  }
+  
+  .chatbot-header h3 {
+    font-size: 13px;
+  }
+  
+  .message-content {
+    font-size: 11px;
+  }
+  
+  .chatbot-input input {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  
+  .chatbot-input .send-btn {
+    width: 38px;
+    height: 38px;
+    
+    ion-icon {
+      font-size: 16px;
+    }
+  }
+}
+
+/* ===== RTL SUPPORT ===== */
+:host-context([dir="rtl"]) {
+  .chatbot-toggle-btn {
+    right: auto;
+    left: var(--btn-right);
+  }
+  
+  .chatbot-window {
+    right: auto;
+    left: var(--chatbot-right);
+    
+    @media (max-width: 768px) {
+      left: 20px;
+      right: 20px;
+    }
+  }
+  
+  .user-message {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    
+    .message-content {
+      border-radius: 20px 20px 20px 4px !important;
+    }
+  }
+  
+  .bot-message {
+    margin-right: 0 !important;
+    margin-left: auto !important;
+    
+    .message-content {
+      border-radius: 20px 20px 4px 20px !important;
+    }
+  }
+  
+  .copy-notification {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .message-time {
+    text-align: left;
+  }
+}
+
+/* ===== DARK MODE SUPPORT (optionnel) ===== */
+@media (prefers-color-scheme: dark) {
+  :host-context(.dark-mode) {
+    --bg-white: #1e293b;
+    --bg-light: #0f172a;
+    --text-dark: #f1f5f9;
+    --text-primary: #cbd5e1;
+    --text-secondary: #94a3b8;
+    --border-light: #334155;
+    --border-medium: #475569;
+  }
+}
+
+/* ===== PERFORMANCE OPTIMISATIONS ===== */
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-window,
+  .chatbot-toggle-btn,
+  .message,
+  .copy-btn,
+  .send-btn {
+    animation: none;
+    transition: none;
+  }
+  
+  .typing-indicator span {
+    animation: none;
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, AfterViewInit, ChangeDetectorRef, AfterViewChecked } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastController, LoadingController } from '@ionic/angular';
 import { Geolocation } from '@capacitor/geolocation';
@@ -6,10 +6,20 @@ import { TranslationService } from '../../services/translation.service';
 import { TranslateService } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-
+import { environment } from '../../../environments/environment';
 declare var L: any;
+if (typeof L !== 'undefined') {
+  const defaultIcon = L.icon({
+    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+  });
+  L.Marker.prototype.options.icon = defaultIcon;
+}
 
-// Interface pour la réponse de login
 interface LoginResponse {
   email: string;
   username: string;
@@ -17,13 +27,11 @@ interface LoginResponse {
   token?: string;
 }
 
-// Interface pour la réponse d'inscription
 interface RegisterResponse {
   message: string;
   email: string;
 }
 
-// Interface pour la réponse de sauvegarde de ferme
 interface FarmResponse {
   message: string;
   farmId?: string;
@@ -35,7 +43,7 @@ interface FarmResponse {
   styleUrls: ['./farm-setup.page.scss'],
   standalone: false
 })
-export class FarmSetupPage implements OnInit, AfterViewInit {
+export class FarmSetupPage implements OnInit, AfterViewInit, AfterViewChecked {
   @ViewChild('mapContainer') mapContainer!: ElementRef;
 
   currentLang: string = 'fr';
@@ -46,17 +54,19 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
   acceptedTerms = false;
   isSatelliteView = false;
 
-  // Gestion dynamique des parcelles
   parcels: any[] = [
-    { id: 'P1', name: '', area: null, soilType: '', irrigationType: '', crop: '' } // parcelle principale obligatoire
+    { id: 'P1', name: '', area: null, soilType: '', irrigationType: '', crop: '' }
   ];
-  maxParcels = 4; // Maximum 4 parcelles
+  maxParcels = 4;
 
   farmData = {
     name: '',
     size: null as number | null,
     region: ''
   };
+
+  farmCoordinates: { lat: number; lng: number } | null = null;
+  farmAddress: string = '';
 
   tunisianRegions = [
     { value: 'tunis', name: 'Tunis' },
@@ -85,16 +95,14 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
     { value: 'kebili', name: 'Kébili' }
   ];
 
-  // Liste des cultures - ORANGE SUPPRIMÉ
   cropList = [
-    { value: 'epinard', label: 'CROPS.SPINACH', image: 'Épinard.jpg' },
-    { value: 'salade', label: 'CROPS.LETTUCE', image: 'Salade.jpg' },
-    { value: 'tomate', label: 'CROPS.TOMATO', image: 'tomate.jpg' },
-    { value: 'olive', label: 'CROPS.OLIVE', image: 'olive.jpg' },
-    { value: 'pommeDeTerre', label: 'CROPS.POTATO', image: 'potato.jpg' }
+    { value: 'tomate', label: 'Tomate', image: 'tomate.jpg' },
+    { value: 'pommeDeTerre', label: 'Pomme de terre', image: 'potato.jpg' },
+    { value: 'olive', label: 'Olivier', image: 'olive.jpg' },
+    { value: 'epinard', label: 'Épinard', image: 'Épinard.jpg' },
+    { value: 'salade', label: 'Salade', image: 'Salade.jpg' }
   ];
 
-  // Propriétés pour la carte et la localisation
   private map: any;
   private isMapInitialized = false;
   private currentMarker: any;
@@ -103,8 +111,7 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
   mapCenter = { lat: 36.8, lng: 10.17 };
   locationAddress: string = '';
 
-  private apiUrl = 'http://127.0.0.1:8000';
-
+  private apiUrl = environment.apiUrl;
   userEmail: string | null = null;
 
   constructor(
@@ -117,13 +124,24 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
     private http: HttpClient
   ) {
     this.currentLang = this.translationService.getCurrentLang();
+
+    // Fix Leaflet marker icons globally (prevents 404 errors)
+    setTimeout(() => {
+      if (typeof L !== 'undefined') {
+        const iconDefault = L.icon({
+          iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+          shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+          iconSize: [25, 41],
+          iconAnchor: [12, 41],
+          popupAnchor: [1, -34],
+          shadowSize: [41, 41]
+        });
+        L.Marker.prototype.options.icon = iconDefault;
+      }
+    }, 0);
   }
 
   ngOnInit() {
-    console.log('=== FARM-SETUP INITIALISÉ ===');
-    console.log('  temp_registration:', sessionStorage.getItem('temp_registration'));
-    console.log('  current_user:', sessionStorage.getItem('current_user'));
-    
     const tempData = sessionStorage.getItem('temp_registration');
     if (tempData) {
       const parsed = JSON.parse(tempData);
@@ -132,15 +150,12 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
       this.userEmail = sessionStorage.getItem('current_user_email');
     }
     
-    console.log('  userEmail:', this.userEmail);
-    
     if (!this.userEmail && !tempData) {
       this.showNotification('FARM_SETUP.ERRORS.LOGIN_REQUIRED', 'error');
       this.router.navigate(['/accueil']);
       return;
     }
     
-    // Vérifier si cet utilisateur a déjà une ferme
     if (this.userEmail) {
       const farmConfig = sessionStorage.getItem('farm_' + this.userEmail) || 
                         sessionStorage.getItem('farmConfiguration');
@@ -153,10 +168,12 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
     this.updateProgressBar();
   }
 
-  ngAfterViewInit() {
-    setTimeout(() => {
-      this.initMap();
-    }, 800);
+  ngAfterViewInit() {}
+
+  ngAfterViewChecked() {
+    if (this.currentStep === 2 && !this.isMapInitialized) {
+      setTimeout(() => this.initMap(), 300);
+    }
   }
 
   changeLanguage(lang: string): void {
@@ -210,24 +227,17 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
           isValid = false;
         }
         break;
-        
       case 2:
-        if (!this.farmData.region) {
-          errorKey = 'FARM_SETUP.ERRORS.REGION_REQUIRED';
-          isValid = false;
-        }
+        // La région peut être auto-détectée, pas obligatoire ici
         break;
-        
       case 3:
         errorKey = this.validateAllParcels();
         if (errorKey) isValid = false;
         break;
-        
       case 4:
         errorKey = this.validateCropsForAllParcels();
         if (errorKey) isValid = false;
         break;
-        
       case 5:
         if (!this.acceptedTerms) {
           errorKey = 'FARM_SETUP.ERRORS.TERMS_REQUIRED';
@@ -244,24 +254,12 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
   }
 
   validateAllParcels(): string {
-    // Parcelle principale obligatoire
-    if (!this.parcels[0].name?.trim()) {
-      return 'FARM_SETUP.ERRORS.PARCEL1_NAME_REQUIRED';
-    }
-    if (this.parcels[0].area === null || this.parcels[0].area === undefined) {
-      return 'FARM_SETUP.ERRORS.PARCEL1_AREA_REQUIRED';
-    }
-    if (this.parcels[0].area <= 0) {
-      return 'FARM_SETUP.ERRORS.PARCEL1_AREA_POSITIVE';
-    }
-    if (!this.parcels[0].soilType) {
-      return 'FARM_SETUP.ERRORS.PARCEL1_SOIL_REQUIRED';
-    }
-    if (!this.parcels[0].irrigationType) {
-      return 'FARM_SETUP.ERRORS.PARCEL1_IRRIGATION_REQUIRED';
-    }
+    if (!this.parcels[0].name?.trim()) return 'FARM_SETUP.ERRORS.PARCEL1_NAME_REQUIRED';
+    if (this.parcels[0].area === null || this.parcels[0].area === undefined) return 'FARM_SETUP.ERRORS.PARCEL1_AREA_REQUIRED';
+    if (this.parcels[0].area <= 0) return 'FARM_SETUP.ERRORS.PARCEL1_AREA_POSITIVE';
+    if (!this.parcels[0].soilType) return 'FARM_SETUP.ERRORS.PARCEL1_SOIL_REQUIRED';
+    if (!this.parcels[0].irrigationType) return 'FARM_SETUP.ERRORS.PARCEL1_IRRIGATION_REQUIRED';
     
-    // Parcelles optionnelles : si une parcelle a des données, tous les champs doivent être remplis
     for (let i = 1; i < this.parcels.length; i++) {
       const parcel = this.parcels[i];
       const hasName = parcel.name?.trim();
@@ -277,7 +275,6 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
         if (!hasIrrigation) return `FARM_SETUP.ERRORS.PARCEL${i+1}_IRRIGATION_REQUIRED`;
       }
     }
-    
     return '';
   }
 
@@ -323,56 +320,64 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
       return;
     }
 
-    if (!L.Icon.Default.prototype._getIconUrl) {
-      L.Icon.Default.mergeOptions({
-        iconRetinaUrl: 'assets/leaflet/marker-icon-2x.png',
-        iconUrl: 'assets/leaflet/marker-icon.png',
-        shadowUrl: 'assets/leaflet/marker-shadow.png',
-      });
+    const mapContainer = document.getElementById('farm-map');
+    if (!mapContainer) {
+      console.log('Conteneur #farm-map introuvable');
+      return;
     }
 
-    setTimeout(() => {
-      const mapElement = document.getElementById('farm-map');
-      if (!mapElement) return;
+    const style = window.getComputedStyle(mapContainer);
+    if (style.display === 'none' || style.visibility === 'hidden') {
+      console.log('Conteneur masqué, réessai dans 500ms');
+      setTimeout(() => this.initMap(), 500);
+      return;
+    }
 
-      mapElement.style.height = '400px';
-      mapElement.style.width = '100%';
-      mapElement.style.minHeight = '400px';
+    const rect = mapContainer.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) {
+      console.log('Dimensions nulles, réessai dans 500ms');
+      setTimeout(() => this.initMap(), 500);
+      return;
+    }
 
-      try {
-        this.map = L.map('farm-map', {
-          center: [this.mapCenter.lat, this.mapCenter.lng],
-          zoom: 7,
-          zoomControl: true
-        });
+    mapContainer.style.height = '400px';
+    mapContainer.style.width = '100%';
+    mapContainer.style.minHeight = '400px';
 
-        this.baseLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '© OpenStreetMap',
-          maxZoom: 19
-        }).addTo(this.map);
+    if (this.map) this.map.remove();
 
-        this.satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-          attribution: 'Esri, DigitalGlobe, GeoEye',
-          maxZoom: 19
-        });
+    try {
+      this.map = L.map('farm-map', {
+        center: [this.mapCenter.lat, this.mapCenter.lng],
+        zoom: 7,
+        zoomControl: true
+      });
 
-        this.isMapInitialized = true;
+      this.baseLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap',
+        maxZoom: 19
+      }).addTo(this.map);
 
-        this.currentMarker = L.marker([this.mapCenter.lat, this.mapCenter.lng])
-          .addTo(this.map)
-          .bindPopup(this.translate.instant('FARM_SETUP.LOCATION.DEFAULT_POSITION'))
-          .openPopup();
+      this.satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Esri, DigitalGlobe, GeoEye',
+        maxZoom: 19
+      });
 
-        this.map.on('click', (e: any) => this.onMapClick(e));
+      this.isMapInitialized = true;
 
-        setTimeout(() => {
-          this.map.invalidateSize();
-        }, 300);
+      this.currentMarker = L.marker([this.mapCenter.lat, this.mapCenter.lng])
+        .addTo(this.map)
+        .bindPopup(this.translate.instant('FARM_SETUP.LOCATION.DEFAULT_POSITION'))
+        .openPopup();
 
-      } catch (error) {
-        console.error('Erreur carte:', error);
-      }
-    }, 100);
+      this.map.on('click', (e: any) => this.onMapClick(e));
+
+      setTimeout(() => {
+        if (this.map) this.map.invalidateSize();
+      }, 200);
+    } catch (error) {
+      console.error('Erreur création carte:', error);
+    }
   }
 
   loadLeaflet() {
@@ -391,15 +396,104 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
     }
   }
 
+  async getRegionFromCoordinates(lat: number, lng: number): Promise<string> {
+    try {
+      const response = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&addressdetails=1`
+      );
+      const data = await response.json();
+      if (data && data.address) {
+        const region = data.address.state || data.address.region || data.address.county;
+        if (region) {
+          const normalized = this.normalizeRegionName(region);
+          if (normalized) return normalized;
+        }
+        const city = data.address.city || data.address.town || data.address.village;
+        if (city) {
+          const normalized = this.normalizeRegionName(city);
+          if (normalized) return normalized;
+        }
+      }
+      if (data.display_name) {
+        const matched = this.matchRegionFromAddress(data.display_name);
+        if (matched) return matched;
+      }
+      return '';
+    } catch (error) {
+      console.error('Erreur Nominatim:', error);
+      return '';
+    }
+  }
+
+  normalizeRegionName(name: string): string {
+    if (!name) return '';
+    const nameLower = name.toLowerCase().trim();
+    const regionMapping: { [key: string]: string } = {
+      'tunis': 'tunis', 'تونس': 'tunis',
+      'ariana': 'ariana', 'أريانة': 'ariana',
+      'ben arous': 'ben_arous', 'ben arouss': 'ben_arous', 'بن عروس': 'ben_arous',
+      'manouba': 'manouba', 'منوبة': 'manouba',
+      'nabeul': 'nabeul', 'نابل': 'nabeul',
+      'zaghouan': 'zaghouan', 'زغوان': 'zaghouan',
+      'bizerte': 'bizerte', 'بنزرت': 'bizerte',
+      'beja': 'beja', 'باجة': 'beja',
+      'jendouba': 'jendouba', 'جندوبة': 'jendouba',
+      'kef': 'kef', 'الكاف': 'kef',
+      'siliana': 'siliana', 'سليانة': 'siliana',
+      'sousse': 'sousse', 'سوسة': 'sousse',
+      'monastir': 'monastir', 'المنستير': 'monastir',
+      'mahdia': 'mahdia', 'المهدية': 'mahdia',
+      'sfax': 'sfax', 'صفاقس': 'sfax',
+      'kairouan': 'kairouan', 'القيروان': 'kairouan',
+      'kasserine': 'kasserine', 'القصرين': 'kasserine',
+      'sidi bouzid': 'sidi_bouzid', 'سيدي بوزيد': 'sidi_bouzid',
+      'gabes': 'gabes', 'قابس': 'gabes',
+      'medenine': 'medenine', 'مدنين': 'medenine',
+      'tataouine': 'tataouine', 'تطاوين': 'tataouine',
+      'gafsa': 'gafsa', 'قفصة': 'gafsa',
+      'tozeur': 'tozeur', 'توزر': 'tozeur',
+      'kebili': 'kebili', 'قبلي': 'kebili'
+    };
+    for (const [key, value] of Object.entries(regionMapping)) {
+      if (nameLower.includes(key)) {
+        return value;
+      }
+    }
+    return '';
+  }
+
+  matchRegionFromAddress(address: string): string {
+    const lower = address.toLowerCase();
+    for (const region of this.tunisianRegions) {
+      if (lower.includes(region.name.toLowerCase())) {
+        return region.value;
+      }
+    }
+    return '';
+  }
+
   async onMapClick(event: any) {
     const latlng = event.latlng;
     this.mapCenter = { lat: latlng.lat, lng: latlng.lng };
-    if (this.currentMarker) {
-      this.map.removeLayer(this.currentMarker);
-    }
-    this.currentMarker = L.marker([latlng.lat, latlng.lng]).addTo(this.map)
-      .bindPopup('Position sélectionnée').openPopup();
+    this.farmCoordinates = { lat: latlng.lat, lng: latlng.lng };
+    
+    if (this.currentMarker) this.map.removeLayer(this.currentMarker);
+    this.currentMarker = L.marker([latlng.lat, latlng.lng])
+      .addTo(this.map)
+      .bindPopup('Position sélectionnée')
+      .openPopup();
+    
     await this.reverseGeocode(latlng.lat, latlng.lng);
+    this.farmAddress = this.locationAddress;
+    
+    const region = await this.getRegionFromCoordinates(latlng.lat, latlng.lng);
+    if (region) {
+      this.farmData.region = region;
+      const regionName = this.getRegionName(region);
+      this.showNotification(`Région détectée : ${regionName}`, 'success');
+    } else {
+      this.showNotification('Région non trouvée, veuillez la sélectionner manuellement', 'warning');
+    }
   }
 
   async reverseGeocode(lat: number, lng: number) {
@@ -407,17 +501,18 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
       const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
       const data = await response.json();
       this.locationAddress = data.display_name;
+      this.farmAddress = this.locationAddress;
     } catch (error) {
       console.error('Erreur de géocodage inverse', error);
       this.locationAddress = '';
+      this.farmAddress = '';
     }
   }
 
   async locateMe() {
     try {
-      const loadingMessage = this.translate.instant('FARM_SETUP.LOCATION.LOCATING');
       const loading = await this.loadingController.create({
-        message: loadingMessage,
+        message: this.translate.instant('FARM_SETUP.LOCATION.LOCATING'),
         duration: 3000
       });
       await loading.present();
@@ -432,29 +527,33 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
       const lat = coordinates.coords.latitude;
       const lng = coordinates.coords.longitude;
       this.mapCenter = { lat, lng };
+      this.farmCoordinates = { lat, lng };
       
       if (this.map) {
         this.map.setView([lat, lng], 15);
-        
-        if (this.currentMarker) {
-          this.map.removeLayer(this.currentMarker);
-        }
-        
+        if (this.currentMarker) this.map.removeLayer(this.currentMarker);
         this.currentMarker = L.marker([lat, lng])
           .addTo(this.map)
           .bindPopup('<b>' + this.translate.instant('FARM_SETUP.LOCATION.YOUR_POSITION') + '</b>')
           .openPopup();
         
         await this.reverseGeocode(lat, lng);
+        this.farmAddress = this.locationAddress;
+        
+        const region = await this.getRegionFromCoordinates(lat, lng);
+        if (region) {
+          this.farmData.region = region;
+          const regionName = this.getRegionName(region);
+          this.showNotification(`Région détectée : ${regionName}`, 'success');
+        } else {
+          this.showNotification('Région non trouvée, veuillez la sélectionner manuellement', 'warning');
+        }
+        
         this.showNotification('FARM_SETUP.SUCCESS.LOCATION_FOUND', 'success');
       }
-      
     } catch (error: any) {
       this.showNotification('FARM_SETUP.ERRORS.LOCATION_FAILED', 'error');
-      
-      if (this.map) {
-        this.map.setView([36.8, 10.17], 10);
-      }
+      if (this.map) this.map.setView([36.8, 10.17], 10);
     }
   }
 
@@ -476,16 +575,26 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
         const lat = parseFloat(data[0].lat);
         const lon = parseFloat(data[0].lon);
         this.mapCenter = { lat, lng: lon };
+        this.farmCoordinates = { lat, lng: lon };
 
         if (this.map) {
           this.map.setView([lat, lon], 13);
-          if (this.currentMarker) {
-            this.map.removeLayer(this.currentMarker);
-          }
-          this.currentMarker = L.marker([lat, lon]).addTo(this.map)
+          if (this.currentMarker) this.map.removeLayer(this.currentMarker);
+          this.currentMarker = L.marker([lat, lon])
+            .addTo(this.map)
             .bindPopup(data[0].display_name)
             .openPopup();
           this.locationAddress = data[0].display_name;
+          this.farmAddress = data[0].display_name;
+          
+          const region = await this.getRegionFromCoordinates(lat, lon);
+          if (region) {
+            this.farmData.region = region;
+            const regionName = this.getRegionName(region);
+            this.showNotification(`Région détectée : ${regionName}`, 'success');
+          } else {
+            this.showNotification('Région non trouvée, veuillez la sélectionner manuellement', 'warning');
+          }
         }
         this.showNotification('FARM_SETUP.LOCATION.FOUND', 'success');
       } else {
@@ -503,7 +612,6 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
     if (!this.map || !this.isMapInitialized) return;
     
     this.isSatelliteView = !this.isSatelliteView;
-    
     if (this.isSatelliteView) {
       this.map.removeLayer(this.baseLayer);
       this.satelliteLayer.addTo(this.map);
@@ -511,10 +619,7 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
       this.map.removeLayer(this.satelliteLayer);
       this.baseLayer.addTo(this.map);
     }
-    
-    setTimeout(() => {
-      this.map.invalidateSize();
-    }, 100);
+    setTimeout(() => this.map.invalidateSize(), 100);
   }
 
   async submitForm() {
@@ -527,12 +632,9 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
     await loading.present();
 
     try {
-      if (!this.userEmail) {
-        throw new Error('Utilisateur non connecté');
-      }
+      if (!this.userEmail) throw new Error('Utilisateur non connecté');
 
       const activeParcels = this.parcels.filter((p, i) => this.isParcelConfigured(i));
-
       const farmPayload = {
         user_email: this.userEmail,
         name: this.farmData.name,
@@ -545,98 +647,70 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
           soilType: p.soilType,
           irrigationType: p.irrigationType,
           crop: p.crop
-        }))
+        })),
+        latitude: this.farmCoordinates?.lat ?? null,
+        longitude: this.farmCoordinates?.lng ?? null,
+        address: this.farmAddress || null
       };
 
       const tempDataJson = sessionStorage.getItem('temp_registration');
-      
       if (tempDataJson) {
         const userData = JSON.parse(tempDataJson);
-        console.log('📤 Envoi au /register...');
+        await firstValueFrom(this.http.post<RegisterResponse>(`${this.apiUrl}/register`, userData));
+        const loginResponse = await firstValueFrom(this.http.post<LoginResponse>(`${this.apiUrl}/login`, {
+          email: userData.email,
+          password: userData.password
+        }));
         
-        // Inscription de l'utilisateur
-        await firstValueFrom(
-          this.http.post<RegisterResponse>(`${this.apiUrl}/register`, userData)
-        );
-        console.log('✅ Utilisateur créé');
-        
-        // Auto-login après inscription
-        console.log('🔄 Auto-login après inscription...');
-        const loginResponse = await firstValueFrom(
-          this.http.post<LoginResponse>(`${this.apiUrl}/login`, {
-            email: userData.email,
-            password: userData.password
-          })
-        );
-        
-        // Vérifier que loginResponse a les propriétés attendues
         if (loginResponse && loginResponse.email && loginResponse.username) {
-          // Stocker l'utilisateur dans sessionStorage
           const user = {
             email: loginResponse.email,
             username: loginResponse.username,
-            hasFarm: true,  // ← Important : 'hasFarm' (camelCase)
-            role: 'agriculteur'  // ← Ajout du rôle
+            hasFarm: true,
+            role: 'agriculteur'
           };
-          
           sessionStorage.setItem('current_user', JSON.stringify(user));
           sessionStorage.setItem('current_user_email', user.email);
           sessionStorage.setItem('farm_configured', 'true');
           sessionStorage.setItem('user_role', 'agriculteur');
           
-          console.log('✅ Auto-login réussi:', user);
-        } else {
-          console.error('❌ Réponse de login invalide:', loginResponse);
+          // ✅ STOCKER LE TOKEN JWT pour que le forum fonctionne immédiatement
+          if (loginResponse.token) {
+            sessionStorage.setItem('jwt_token', loginResponse.token);
+          }
         }
-        
         sessionStorage.removeItem('temp_registration');
-        
       } else {
-        console.log('ℹ️ Utilisateur déjà existant, envoi direct de la ferme');
-        
-        // Récupérer l'utilisateur existant
         const userStr = sessionStorage.getItem('current_user');
         if (userStr) {
           const user = JSON.parse(userStr);
           user.hasFarm = true;
-          // S'assurer que le rôle existe
-          if (!user.role) {
-            user.role = 'agriculteur';
-          }
+          if (!user.role) user.role = 'agriculteur';
           sessionStorage.setItem('current_user', JSON.stringify(user));
           sessionStorage.setItem('farm_configured', 'true');
-          sessionStorage.setItem('user_role', user.role || 'agriculteur');
+          sessionStorage.setItem('user_role', user.role);
         }
       }
 
-      console.log('📤 Envoi au /farm/save...');
-      const farmResponse = await firstValueFrom(
-        this.http.post<FarmResponse>(`${this.apiUrl}/farm/save`, farmPayload)
-      );
-      console.log('✅ Ferme configurée', farmResponse);
+      await firstValueFrom(this.http.post<FarmResponse>(`${this.apiUrl}/farm/save`, farmPayload));
+      if (this.farmCoordinates) {
+        sessionStorage.setItem(`farm_coordinates_${this.userEmail}`, JSON.stringify({
+          lat: this.farmCoordinates.lat,
+          lng: this.farmCoordinates.lng,
+          address: this.farmAddress
+        }));
+      }
 
       await loading.dismiss();
       this.showNotification('FARM_SETUP.SUCCESS.CONFIGURED', 'success');
-      
-      // Rediriger vers dashboard directement
-      console.log('➡️ Redirection vers dashboard...');
-      setTimeout(() => {
-        this.router.navigate(['/dashboard']);
-      }, 500);
-
+      setTimeout(() => this.router.navigate(['/dashboard']), 500);
     } catch (error: any) {
-      console.error('❌ Erreur lors de la configuration:', error);
+      console.error('Erreur configuration:', error);
       await loading.dismiss();
-      
       let errorMessage = 'FARM_SETUP.ERRORS.CONFIGURATION_FAILED';
-      if (error.error?.detail) {
-        errorMessage = error.error.detail;
-      }
+      if (error.error?.detail) errorMessage = error.error.detail;
       this.showNotification(errorMessage, 'error');
-      
-      if (error.message?.includes('non connecté')) {
-        this.router.navigate(['/accueil']);
-      }
+      if (error.message?.includes('non connecté')) this.router.navigate(['/accueil']);
     }
   }
 
@@ -674,7 +748,6 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
 
   async showNotification(key: string, type: 'success' | 'error' | 'warning' | 'info' = 'success') {
     const message = this.translate.instant(key);
-    
     const toast = await this.toastController.create({
       message: message,
       duration: 3000,
@@ -684,7 +757,6 @@ export class FarmSetupPage implements OnInit, AfterViewInit {
              type === 'warning' ? 'warning' : 'primary',
       buttons: [{ text: this.translate.instant('COMMON.OK'), role: 'cancel' }]
     });
-    
     await toast.present();
   }
 }

@@ -1,38 +1,14 @@
 {
-  "RESET_PASSWORD": {
-    "TITLE": "Réinitialisation du mot de passe",
-    "INSTRUCTION": "Saisissez votre nouveau mot de passe.",
-    "NEW_PASSWORD": "Nouveau mot de passe",
-    "CONFIRM_PASSWORD": "Confirmer le mot de passe",
-    "SUBMIT": "Réinitialiser",
-    "INVALID_TOKEN": "Le lien de réinitialisation est invalide ou a expiré.",
-    "SUCCESS": "Mot de passe modifié avec succès.",
-    "ERROR": "Une erreur est survenue. Veuillez réessayer.",
-    "SENDING": "Envoi en cours...",
-    "UPDATING": "Mise à jour...",
-    "EMAIL_SENT": "Si cet email existe, un lien de réinitialisation a été envoyé à {{email}}.",
-    "ERRORS": {
-      "PASSWORD_REQUIRED": "Le mot de passe est requis",
-      "PASSWORD_MINLENGTH": "Minimum 6 caractères",
-      "CONFIRM_PASSWORD_REQUIRED": "La confirmation du mot de passe est requise",
-      "PASSWORD_MISMATCH": "Les mots de passe ne correspondent pas"
-    }
-  },
-
-  "FORGOT_PASSWORD": {
-    "TITLE": "Mot de passe oublié",
-    "INSTRUCTION": "Saisissez votre adresse email pour recevoir un lien de réinitialisation.",
-    "SEND": "Envoyer le lien",
-    "SENT_TITLE": "Email envoyé !",
-    "SENT_MESSAGE": "Si l'adresse {{email}} existe dans notre base, un lien de réinitialisation a été envoyé.",
-    "ERROR": "Une erreur est survenue. Veuillez réessayer."
-  },
-
   "COMMON": {
+    "CLOSE": "Fermer",
+    "BACK_TO_HOME": "Retour à l'accueil",
+    "REDIRECTING": "Redirection en cours...",
+    "CONFIRM_DELETE": "Êtes-vous sûr de vouloir supprimer cet élément ?",
     "YES": "Oui",
     "NO": "Non",
-    "REDIRECTING": "Redirection en cours...",
+    "DELETE": "Supprimer",
     "OR": "OU",
+    "BACK_TO_LOGIN": "Retour à la connexion",
     "DEMO": "Démo",
     "LOGIN": "Se connecter",
     "REGISTER": "S'inscrire",
@@ -43,31 +19,32 @@
     "PRIVACY": "Confidentialité",
     "TERMS": "Conditions d'utilisation",
     "OK": "OK",
-    "CLOSE": "Fermer",
-    "ACTIVATED": "Activé",
-    "DEACTIVATED": "Désactivé",
+    "ACTIVATED": "ACTIVÉ",
+    "DEACTIVATED": "DÉSACTIVÉ",
     "WARNING": "Attention",
     "ERROR": "Erreur",
     "LOGOUT": "Déconnexion",
     "DETAILS": "Détails",
+    "EDIT": "Modifier",
+    "DELETE_ALL": "Supprimer tout l'historique",
+    "VIEW": "Consulter",
     "CANCEL": "Annuler",
-    "BACK_TO_HOME": "Retour à l'accueil",
-    "BACK_TO_LOGIN": "Retour à la connexion"
+    "SAVE": "Sauvegarder",
+    "SUSPEND": "Suspendre",
+    "ACTIVATE": "Activer"
   },
-
   "HEADER": {
     "LOGO": "Agri{{accent}}",
     "LOGO_ACCENT": "Tunisie"
   },
-
   "HERO": {
     "TITLE": "L'agriculture <span class=\"accent-text\">intelligente</span>",
     "SUBTITLE": "Optimisez votre irrigation et boostez vos rendements avec l'IA",
     "SOIL_MOISTURE": "Humidité sol",
     "TEMPERATURE": "Température",
+    "LUMINOSITY": "Luminosité",
     "PLANT_HEALTH": "Santé plantes"
   },
-
   "FEATURES": {
     "TITLE": "Pourquoi nous choisir ?",
     "SUBTITLE": "Une solution complète pour votre exploitation",
@@ -85,10 +62,10 @@
     },
     "DISEASE": {
       "TITLE": "Détection des maladies",
+      "SUBTITLE": "Détectez et identifiez les maladies de vos cultures",
       "DESC": "Identifiez les maladies avant qu'elles ne se propagent"
     }
   },
-
   "ADVANTAGES": {
     "TITLE": "Nos avantages",
     "SUBTITLE": "Ce qui nous rend différents",
@@ -109,14 +86,12 @@
       "DESC": "Nouvelles fonctionnalités sans frais"
     }
   },
-
   "CTA": {
     "TITLE": "Prêt à commencer ?",
     "SUBTITLE": "Rejoignez gratuitement la communauté AgriTunisie",
     "TRY_DEMO": "Tester la démo",
     "REGISTER": "S'inscrire"
   },
-
   "FOOTER": {
     "COPYRIGHT": "© 2026 AgriTunisie",
     "CONTACT_EMAIL": "contact@agritunisie.tn",
@@ -127,8 +102,8 @@
     "CONTACT": "Contact",
     "RIGHTS": "Tous droits réservés"
   },
-
   "DEMO": {
+    "TITLE": "Page Demo",
     "TABS": {
       "IRRIGATION": "Irrigation",
       "HEALTH": "Santé",
@@ -142,7 +117,10 @@
       "INACTIVE": "IRRIGATION DÉSACTIVÉE",
       "CONFIDENCE": "Confiance",
       "SOIL_MOISTURE": "Humidité sol",
-      "TEMPERATURE": "Température"
+      "TEMPERATURE": "Température",
+      "CHART": {
+        "HOUR": "Heure"
+      }
     },
     "HEALTH": {
       "TITLE": "Santé des Plantes",
@@ -165,6 +143,7 @@
         "SPINACH": "Épinard",
         "LETTUCE": "Laitue",
         "TOMATO": "Tomate",
+        "ORANGE": "Orange",
         "OLIVE": "Olive",
         "POTATO": "Pomme de terre"
       },
@@ -180,8 +159,10 @@
       "TREATMENT": "Traitement"
     }
   },
-
   "DASHBOARD": {
+    "MAP": {
+      "TITLE": "Localisation de la ferme"
+    },
     "WELCOME": "Bonjour, {{name}} 👋",
     "LOGOUT": "Déconnexion",
     "FARM_INFO": {
@@ -229,7 +210,8 @@
       "IDEAL": "Idéal",
       "TOO_WET": "Trop humide",
       "THRESHOLD": "Seuil",
-      "OPTIMAL": "Optimal"
+      "OPTIMAL": "Optimal",
+      "LIGHT_INTENSITY": "Intensité lumineuse"
     },
     "IRRIGATION": {
       "TITLE": "Irrigation Intelligente",
@@ -303,7 +285,70 @@
     "NO_FARM": "Aucune ferme configurée",
     "SETUP_FARM": "Configurer la ferme"
   },
-
+  "ADMIN": {
+    "DASHBOARD": {
+      "USERS": "Utilisateurs",
+      "PARCELLES": "Parcelles",
+      "FORUM_TOPICS": "Sujets forum",
+      "DISEASES": "Maladies",
+      "RECENT_USERS": "Derniers inscrits"
+    },
+    "TABLE": {
+      "NAME": "Nom",
+      "EMAIL": "Email",
+      "DATE": "Date",
+      "STATUS": "Statut",
+      "ROLE": "Rôle",
+      "PARCELLES": "Parcelles",
+      "ACTIONS": "Actions",
+      "TITLE": "Titre",
+      "AUTHOR": "Auteur",
+      "REPLIES": "Réponses"
+    },
+    "USERS": {
+      "TITLE": "Gestion des utilisateurs",
+      "ADD": "Nouvel utilisateur",
+      "SEARCH_PLACEHOLDER": "Rechercher un utilisateur...",
+      "NO_RESULTS": "Aucun utilisateur trouvé"
+    },
+    "DISEASES": {
+      "DISEASES.SUBTITLE": "Détectez et identifiez les maladies de vos cultures",
+      "TITLE": "Base des maladies",
+      "ADD": "Ajouter maladie",
+      "SEARCH_PLACEHOLDER": "Rechercher une maladie...",
+      "NO_RESULTS": "Aucune maladie trouvée"
+    },
+    "FORUM": {
+    "TITLE": "Forum d'échange",
+    "SUBTITLE": "Posez vos questions, partagez vos expériences et conseils avec la communauté agricole",
+    "WELCOME": {
+      "TITLE": "Forum d'échange",
+      "SUBTITLE": "Posez vos questions, partagez vos expériences et conseils avec la communauté agricole"
+    },
+      "REPORTED_TOPICS": "Sujets signalés",
+      "REPORTS_COUNT": "signalements",
+      "BY": "Par",
+      "APPROVE": "Approuver",
+      "NO_REPORTS": "Aucun signalement en attente",
+      "RECENT_TOPICS": "Derniers sujets"
+    },
+    "MODERATION": {
+      "TITLE": "Modération des sujets",
+      "PENDING": "En attente",
+      "APPROVE": "Approuver",
+      "REJECT": "Rejeter",
+      "NO_PENDING": "Aucun sujet en attente de modération"
+    },
+    "MODAL": {
+      "FULL_NAME": "Nom complet",
+      "EMAIL": "Email",
+      "ROLE": "Rôle",
+      "STATUS": "Statut",
+      "CONFIRM_DELETE_TITLE": "Confirmer la suppression",
+      "CONFIRM_DELETE_MESSAGE": "Êtes-vous sûr de vouloir supprimer",
+      "IRREVERSIBLE_WARNING": "Cette action est irréversible."
+    }
+  },
   "DISEASES": {
     "TITLE": "Santé des Plantes",
     "LOGOUT": "Déconnexion",
@@ -323,6 +368,7 @@
         "DETAILS": "Détails visibles",
         "STABLE": "Photo stable"
       },
+      "UPLOAD": "Télécharger une image",
       "UPLOAD_TEXT": "Glissez-déposez une image ici ou cliquez pour sélectionner",
       "SELECT": "Sélectionner",
       "TAKE_PHOTO": "Prendre une photo",
@@ -330,6 +376,10 @@
       "ANALYZE": "Analyser l'Image",
       "ANALYZING": "Analyse en cours...",
       "CANCEL": "Annuler",
+      "ANALYSIS": {
+        "ANALYSIS": "Analyse de l'image",
+        "CANCEL": "Annuler l'analyse"
+      },
       "PROGRESS": {
         "ANALYZING": "Analyse de l'image en cours..."
       },
@@ -382,7 +432,6 @@
       "CONTACT": "Contact"
     }
   },
-
   "FARM_SETUP": {
     "STEPS": {
       "FARM_INFO": "Infos Ferme",
@@ -431,7 +480,7 @@
       "SELECT_SOIL": "Sélectionnez le type de sol...",
       "IRRIGATION_TYPE": "Type d'irrigation",
       "SELECT_IRRIGATION": "Sélectionnez le type d'irrigation...",
-      "ADD_PLOT": "Ajouter une troisième parcelle"
+      "ADD_PLOT": "Ajouter un autre parcelle"
     },
     "SOIL_TYPES": {
       "CLAY": "Argileux",
@@ -448,11 +497,12 @@
       "TITLE": "Cultures principales",
       "INSTRUCTIONS": "Sélectionnez les cultures principales de vos parcelles",
       "FOR_PLOT": "Pour",
-      "TOMATO": "Tomate",
-      "POTATO": "Pomme de terre",
       "OLIVE": "Olivier",
+      "POTATO": "Pomme de terre",
+      "TOMATO": "Tomate",
       "SPINACH": "Épinard",
-      "LETTUCE": "Salade"
+      "LETTUCE": "Salade",
+      "SOIL_REQUIRED": "Sélectionnez d'abord le type de sol pour choisir une culture"
     },
     "CONFIRMATION": {
       "TITLE": "Configuration terminée !",
@@ -468,6 +518,7 @@
     },
     "CONFIGURING": "Configuration en cours...",
     "ERRORS": {
+      "PHONE_INVALID": "Numéro de téléphone invalide (8 chiffres requis)",
       "LOGIN_REQUIRED": "Veuillez d'abord vous connecter",
       "ALREADY_CONFIGURED": "Votre ferme est déjà configurée",
       "NAME_REQUIRED": "Le nom de la ferme est requis",
@@ -500,8 +551,9 @@
       "CONFIGURED": "Ferme configurée avec succès !"
     }
   },
-
   "FORUM": {
+    "TITLE": "Forum d'échange",
+    "SUBTITLE": "Posez vos questions, partagez vos expériences et conseils avec la communauté agricole",
     "LOGOUT": "Déconnexion",
     "NAV": {
       "DASHBOARD": "Tableau de bord",
@@ -530,7 +582,8 @@
     "CATEGORIES": {
       "ALL": "Tous les sujets",
       "IRRIGATION": "Irrigation",
-      "DISEASES": "Maladies"
+      "DISEASES": "Maladies",
+      "YIELD": "Rendement"
     },
     "TOPICS": {
       "RECENT": "Sujets récents",
@@ -545,7 +598,8 @@
       "REPLY_PLACEHOLDER": "Partagez votre expérience ou conseil...",
       "CLOSE": "Fermer",
       "PUBLISH_REPLY": "Publier la réponse",
-      "HELPFUL": "Utile"
+      "HELPFUL": "Utile",
+      "UPLOADING": "Téléchargement en cours..."
     },
     "SORT": {
       "BY": "Trier par",
@@ -565,10 +619,13 @@
         "IMAGES_LABEL": "Ajouter des images (optionnel)",
         "SELECT_FILES": "Sélectionner des fichiers",
         "IMAGES_HINT": "Cliquez pour sélectionner des images (max 5)",
-        "PUBLISH": "Publier"
+        "PUBLISH": "Publier",
+        "UPLOADING": "Téléchargement des images..."
       }
     },
     "NOTIFICATIONS": {
+      "CANNOT_REPORT_OWN": "Vous ne pouvez pas signaler votre propre sujet.",
+      "REPLY_NOT_ALLOWED": "Vous ne pouvez pas répondre à ce sujet car il n'est pas approuvé.",
       "TITLE_REQUIRED": "Veuillez saisir un titre",
       "CATEGORY_REQUIRED": "Veuillez choisir une catégorie",
       "CONTENT_REQUIRED": "Veuillez saisir une description",
@@ -576,7 +633,13 @@
       "REPLY_REQUIRED": "Veuillez saisir une réponse",
       "REPLY_ADDED": "Votre réponse a été publiée !",
       "FEEDBACK_THANKS": "Merci pour votre retour !",
-      "LOGOUT": "Déconnexion en cours..."
+      "LOGOUT": "Déconnexion en cours...",
+      "CREATE_ERROR": "Erreur lors de la création du sujet. Veuillez réessayer.",
+      "REPLY_ERROR": "Erreur lors de l'ajout de la réponse. Veuillez réessayer.",
+      "LOAD_ERROR": "Erreur lors du chargement des sujets.",
+      "REPORT_SUCCESS": "Sujet signalé avec succès. Merci !",
+      "REPORT_ERROR": "Erreur lors du signalement. Veuillez réessayer.",
+      "IMAGE_UPLOAD_ERROR": "Erreur lors du téléchargement des images. Veuillez réessayer."
     },
     "FOOTER": {
       "RIGHTS_RESERVED": "Tous droits réservés",
@@ -624,9 +687,18 @@
       "IOT_EXPERIENCE": "J'utilise un système connecté depuis 2 ans. Très satisfait ! Je peux tout contrôler depuis mon téléphone. Investissement rentabilisé en 2 saisons."
     }
   },
-
   "HISTORY": {
+    "HISTORY.EXPORT.SUCCESS_TITLE": "Export réussi",
+    "HISTORY.EXPORT.SUCCESS_MESSAGE": "Les données ont été exportées avec succès.",
     "TITLE": "Historique des Opérations",
+    "SUBTITLE": "Consultez l'historique de toutes vos activités",
+    "EXPORT": "Exporter",
+    "EXPORT_DIALOG": {
+      "TITLE": "Export de l'historique",
+      "NO_DATA": "Aucune donnée à exporter",
+      "SUCCESS_TITLE": "Export réussi",
+      "SUCCESS_MESSAGE": "{{count}} entrées ont été exportées avec succès"
+    },
     "LOGOUT": "Déconnexion",
     "NAV": {
       "DASHBOARD": "Tableau de bord",
@@ -640,11 +712,18 @@
       "BUTTON": "Rechercher",
       "SEARCHING": "Recherche..."
     },
+    "OPERATION": {
+  "DISEASE_DETECTION": "Détection de maladie",
+  "YIELD_PREDICTION": "Prédiction de rendement",
+  "IRRIGATION_DECISION": "Décision d'irrigation",
+  "NO_LEAF_DETECTED": "Aucune feuille détectée"
+},
     "FILTERS": {
       "TYPE": "Filtrer par type",
       "ALL_TYPES": "Tous les types",
       "IRRIGATION": "Irrigation",
       "DISEASE": "Détection de maladies",
+      "NO_LEAF_DETECTED": "Aucune feuille détectée",
       "YIELD": "Prédiction de rendement",
       "ALERT": "Alertes",
       "DATE": "Filtrer par date",
@@ -654,6 +733,7 @@
       "THIS_MONTH": "Ce mois"
     },
     "TABLE": {
+      "ACTIONS": "Actions",
       "DATE": "Date",
       "TYPE": "Type",
       "OPERATION": "Opération",
@@ -708,26 +788,22 @@
       "GREETING_RESPONSE": "Bonjour ! Comment puis-je vous assister concernant l'historique de vos opérations agricoles ?",
       "THANKS_RESPONSE": "De rien ! N'hésitez pas si vous avez d'autres questions."
     },
-    "EXPORT": "Exporter",
-    "OPERATIONS": {
-      "AUTO_IRRIGATION": "Arrosage automatique",
-      "MANUAL_IRRIGATION": "Arrosage manuel",
-      "DISEASE_DETECTION": "Détection de maladie",
-      "DISEASE_TREATMENT": "Traitement de maladie",
-      "YIELD_PREDICTION": "Prédiction de rendement",
-      "LOW_WATER_ALERT": "Niveau d'eau bas",
-      "SENSOR_FAILURE": "Capteur défaillant",
-      "WEATHER_ALERT": "Alerte météo"
+    "DELETE_ITEM": {
+      "TITLE": "Supprimer l'entrée",
+      "CONFIRM": "Supprimer l'entrée du {{date}} ?",
+      "SUCCESS": "Entrée supprimée",
+      "ERROR": "Erreur lors de la suppression"
     },
-    "DETAILS": {
-      "IRRIGATION": "Durée: {{duree}}min - Volume: {{volume}}L - Parcelle: {{parcelle}}",
-      "DISEASE": "Maladie: {{maladie}} - Probabilité: {{probabilite}}% - Traitement: {{traitement}}",
-      "YIELD": "Culture: {{culture}} - Superficie: {{superficie}}ha - Rendement: {{rendement}} kg/ha - Potentiel: {{potentiel}}%",
-      "ALERT": "{{message}}"
+    "DELETE_ALL":{
+      "TITLE": "Supprimer tout l'historique",
+      "CONFIRM": "Supprimer définitivement les {{count}} entrées ?",
+      "SUCCESS": "Historique vidé",
+      "ERROR": "Erreur lors de la suppression"
     }
   },
-
   "IRRIGATION": {
+    "TITLE": "Irrigation intelligente",
+    "SUBTITLE": "Gérez l'arrosage de vos cultures avec l'IA",
     "LOGOUT": "Déconnexion",
     "NAV": {
       "DASHBOARD": "Tableau de bord",
@@ -770,13 +846,20 @@
       "TEMPERATURE": "Température",
       "AIR_HUMIDITY": "Humidité air",
       "THRESHOLD": "Seuil",
-      "OPTIMAL": "Optimal"
+      "OPTIMAL": "Optimal",
+      "TOO_LOW": "Trop bas",
+      "TOO_HIGH": "Trop haut",
+      "NO_DATA": "Aucune donnée de capteur",
+      "LIGHT_INTENSITY":"Intensité lumineuse"
     },
     "ALERTS": {
       "TITLE": "Alertes",
       "NO_ALERTS": "Aucune alerte",
       "IA_ACTIVE": "Irrigation activée",
       "IA_INACTIVE": "Irrigation désactivée"
+    },
+    "CHART": {
+      "HOUR": "Heure"
     },
     "FOOTER": {
       "PRIVACY": "Confidentialité",
@@ -790,13 +873,18 @@
       "DEFAULT_RESPONSE": "Je suis votre assistant irrigation."
     }
   },
-
   "RENDEMENT": {
-    "TITLE": "Prédiction de rendement avancée",
+    "TITLE": "Prédiction de rendement",
+    "SUBTITLE": "Estimez le rendement de vos cultures avec l'IA",
     "CROP_SELECTION": {
       "TITLE": "Sélectionnez votre culture"
     },
     "CROPS": {
+      "TOMATO": "Tomate",
+      "POTATO": "Pomme de terre",
+      "OLIVE": "Olivier",
+      "SPINACH": "Épinard",
+      "LETTUCE": "Salade",
       "COTTON": "Coton",
       "RICE": "Riz",
       "BARLEY": "Orge",
@@ -808,18 +896,16 @@
       "GROWTH_PERIOD": "Période de croissance",
       "WATER_NEED": "Besoin en eau",
       "TEMP_RANGE": "Température optimale",
-      "COTTON_WATER": "Modéré",
-      "COTTON_TEMP": "20-30°C",
-      "RICE_WATER": "Élevé",
-      "RICE_TEMP": "20-35°C",
-      "BARLEY_WATER": "Faible à modéré",
-      "BARLEY_TEMP": "15-25°C",
-      "SOYBEAN_WATER": "Modéré",
-      "SOYBEAN_TEMP": "20-30°C",
-      "WHEAT_WATER": "Modéré",
-      "WHEAT_TEMP": "15-25°C",
-      "MAIZE_WATER": "Élevé",
-      "MAIZE_TEMP": "18-27°C"
+      "TOMATO_WATER": "Modéré",
+      "TOMATO_TEMP": "20-30°C",
+      "POTATO_WATER": "Modéré",
+      "POTATO_TEMP": "15-25°C",
+      "OLIVE_WATER": "Faible",
+      "OLIVE_TEMP": "15-30°C",
+      "SPINACH_WATER": "Élevé",
+      "SPINACH_TEMP": "10-20°C",
+      "LETTUCE_WATER": "Élevé",
+      "LETTUCE_TEMP": "10-20°C"
     },
     "PARAMETERS": {
       "LOCATION": "Localisation",
@@ -862,11 +948,6 @@
       "RAINY": "Pluvieux",
       "CLOUDY": "Nuageux"
     },
-    "HARVEST": {
-      "HINT_MIN": "Minimum",
-      "HINT_MAX": "Maximum",
-      "DAYS": "jours"
-    },
     "PREDICT_BUTTON": "Prédire le rendement",
     "CALCULATING": "Calcul en cours...",
     "RESULTS": {
@@ -874,74 +955,7 @@
       "ESTIMATED_YIELD": "Rendement estimé",
       "KG_PER_HA": "kg/ha",
       "EXPORT_CSV": "Exporter en CSV",
-      "SAVE_PREDICTION": "Enregistrer la prédiction",
-      "CONFIDENCE": "Fiabilité",
-      "YIELD_VS_TARGET": "Rendement / Objectif",
-      "FACTORS_ANALYSIS": "Analyse des facteurs",
-      "TOTAL_YIELD": "Rendement total"
-    },
-    "EXPLANATION": {
-      "REGION_NORTH": "Région Nord favorable",
-      "REGION_SOUTH": "Région Sud moins favorable",
-      "REGION_EAST": "Région Est favorable",
-      "REGION_WEST": "Région Ouest moins favorable",
-      "SOIL_LOAMY": "Sol limoneux idéal",
-      "SOIL_CLAY": "Sol argileux (bonne rétention)",
-      "SOIL_SANDY": "Sol sableux (faible rétention)",
-      "SOIL_SILT": "Sol limoneux équilibré",
-      "RAINFALL_OPTIMAL": "Précipitations optimales",
-      "RAINFALL_LOW": "Précipitations insuffisantes",
-      "RAINFALL_HIGH": "Excès de précipitations",
-      "TEMPERATURE_OPTIMAL": "Température idéale",
-      "TEMPERATURE_STRESS": "Température stressante",
-      "FERTILIZER_USED": "Utilisation d'engrais",
-      "FERTILIZER_NOT_USED": "Pas d'engrais",
-      "IRRIGATION_DRIP": "Irrigation goutte-à-goutte efficace",
-      "IRRIGATION_SPRINKLER": "Irrigation par aspersion",
-      "IRRIGATION_SURFACE": "Irrigation de surface peu efficace",
-      "IRRIGATION_SUBSURFACE": "Irrigation souterraine économique",
-      "WEATHER_SUNNY": "Conditions ensoleillées",
-      "WEATHER_RAINY": "Conditions pluvieuses",
-      "WEATHER_CLOUDY": "Conditions nuageuses modérées",
-      "HARVEST_LONG": "Cycle long favorable",
-      "HARVEST_SHORT": "Cycle trop court",
-      "SUMMARY_EXCELLENT": "✅ Excellent potentiel ! Les conditions sont très favorables.",
-      "SUMMARY_GOOD": "👍 Bon potentiel. Optimisez les points faibles pour améliorer.",
-      "SUMMARY_AVERAGE": "⚖️ Potentiel moyen. Des ajustements sont possibles.",
-      "SUMMARY_LIMITED": "⚠️ Potentiel limité. Revoir les pratiques (irrigation, engrais, choix de la région)."
-    },
-    "SAVE_PREDICTION": {
-      "TITLE": "Nom de la prédiction",
-      "MESSAGE": "Veuillez donner un nom à cette prédiction",
-      "PLACEHOLDER": "Ex: Champ Nord 2025",
-      "SAVE": "Sauvegarder",
-      "SUCCESS": "Prédiction enregistrée avec succès!",
-      "ERROR": "Erreur lors de la sauvegarde"
-    },
-    "EXPORT": {
-      "REPORT_TITLE": "RAPPORT DE PRÉDICTION DE RENDEMENT AGRICOLE",
-      "GENERATED_ON": "Généré le {{date}} à {{time}}",
-      "NO_DATA": "Aucune donnée à exporter",
-      "GENERAL_INFO": "INFORMATIONS GÉNÉRALES",
-      "CLIMATE_CONDITIONS": "CONDITIONS CLIMATIQUES",
-      "CULTURAL_PRACTICES": "PRATIQUES CULTURALES",
-      "PREDICTION_RESULTS": "RÉSULTATS DE LA PRÉDICTION",
-      "ADDITIONAL_INFO": "INFORMATIONS COMPLÉMENTAIRES",
-      "FACTORS_ANALYSIS": "ANALYSE DES FACTEURS",
-      "PARAMETER": "Paramètre",
-      "VALUE": "Valeur",
-      "UNIT": "Unité",
-      "TYPE": "Type",
-      "FACTOR": "Facteur",
-      "IMPACT": "Impact",
-      "POSITIVE": "Positif",
-      "NEGATIVE": "Négatif",
-      "SUMMARY": "RÉSUMÉ",
-      "END_REPORT": "-- FIN DU RAPPORT --",
-      "PREDICTION_ID": "ID de prédiction",
-      "PREDICTION_DATE": "Date de la prédiction",
-      "PREDICTION_TIME": "Heure de la prédiction",
-      "SUCCESS": "Rapport exporté avec succès ({{fileName}})"
+      "SAVE_PREDICTION": "Enregistrer la prédiction"
     },
     "CHATBOT": {
       "TITLE": "Assistant de prédiction IA",
@@ -949,7 +963,6 @@
       "PLACEHOLDER": "Posez votre question..."
     }
   },
-
   "WEATHER": {
     "DAYS": {
       "SUN": "DIM",
@@ -961,8 +974,58 @@
       "SAT": "SAM"
     }
   },
-
+  "PASSWORD_CRITERIA": {
+    "LENGTH": "8+ caractères",
+    "UPPERCASE": "Majuscule",
+    "LOWERCASE": "Minuscule",
+    "NUMBER": "Chiffre",
+    "SPECIAL": "Spécial"
+  },
+  "FORGOT_PASSWORD": {
+    "TITLE": "Mot de passe oublié",
+    "INSTRUCTION": "Entrez votre email pour recevoir un lien de réinitialisation",
+    "SEND": "Envoyer",
+    "SENDING": "Envoi en cours...",
+    "SENT_TITLE": "Email envoyé",
+    "SENT_MESSAGE": "Un lien de réinitialisation a été envoyé à {{email}}",
+    "EMAIL_REQUIRED": "L'email est requis",
+    "ERROR": "Une erreur est survenue. Veuillez réessayer.",
+    "SUCCESS": "Si un compte existe avec cet email, vous recevrez un lien de réinitialisation."
+  },
+  "SET_PASSWORD": {
+    "TITLE": "Créer un mot de passe",
+    "NEW_PASSWORD": "Nouveau mot de passe",
+    "CONFIRM_PASSWORD": "Confirmer le mot de passe",
+    "SUBMIT": "Enregistrer",
+    "UPDATING": "Enregistrement en cours...",
+    "SUCCESS": "Mot de passe créé avec succès",
+    "ERROR": "Une erreur est survenue. Veuillez réessayer.",
+    "ERRORS": {
+      "PASSWORD_REQUIRED": "Le mot de passe est requis",
+      "PASSWORD_MINLENGTH": "Le mot de passe doit contenir au moins 6 caractères",
+      "CONFIRM_PASSWORD_REQUIRED": "Veuillez confirmer votre mot de passe",
+      "PASSWORD_MISMATCH": "Les mots de passe ne correspondent pas"
+    }
+  },
+  "RESET_PASSWORD": {
+    "TITLE": "Réinitialiser le mot de passe",
+    "INSTRUCTION": "Créez un nouveau mot de passe sécurisé pour votre compte",
+    "NEW_PASSWORD": "Nouveau mot de passe",
+    "CONFIRM_PASSWORD": "Confirmer le mot de passe",
+    "SUBMIT": "Réinitialiser",
+    "UPDATING": "Mise à jour en cours...",
+    "SUCCESS": "Mot de passe réinitialisé avec succès",
+    "ERROR": "Une erreur est survenue. Veuillez réessayer",
+    "INVALID_TOKEN": "Lien de réinitialisation invalide ou expiré",
+    "ERRORS": {
+      "PASSWORD_REQUIRED": "Le mot de passe est requis",
+      "PASSWORD_MINLENGTH": "Le mot de passe doit contenir au moins 6 caractères",
+      "CONFIRM_PASSWORD_REQUIRED": "Veuillez confirmer votre mot de passe",
+      "PASSWORD_MISMATCH": "Les mots de passe ne correspondent pas"
+    }
+  },
   "LOGIN": {
+    "SECURE_CONNECTION": "Connexion sécurisée - Projet étudiant",
     "WELCOME_TITLE": "Bienvenue sur AgriTunisie",
     "WELCOME_SUBTITLE": "Plateforme d'agriculture intelligente pour une gestion optimisée de votre exploitation",
     "TITLE": "Connexion",
@@ -971,7 +1034,7 @@
     "PASSWORD": "Mot de passe",
     "PASSWORD_PLACEHOLDER": "Votre mot de passe",
     "SHOW_PASSWORD": "Afficher/masquer le mot de passe",
-    "CAPTCHA": "Vérification de sécurité",
+    "CAPTCHA": "Code de vérification",
     "CAPTCHA_PLACEHOLDER": "Saisissez le code",
     "CAPTCHA_HINT": "Code CAPTCHA dans la boîte grise",
     "REFRESH_CAPTCHA": "Rafraîchir le CAPTCHA",
@@ -982,10 +1045,10 @@
     "GOOGLE_LOGIN": "Se connecter avec Google",
     "OR": "ou",
     "CREATE_ACCOUNT": "Créer un compte",
-    "SECURE_CONNECTION": "Connexion sécurisée - Projet étudiant",
     "BACK_TO_HOME": "Retour à la page d'accueil",
     "RESET_TITLE": "Réinitialiser votre mot de passe",
     "RESET_INSTRUCTION": "Saisissez votre adresse email pour recevoir un lien de réinitialisation.",
+    "RESET_INFO": "Le lien sera valide pendant 1 heure",
     "SEND_LINK": "Envoyer le lien",
     "SENDING": "Envoi en cours...",
     "CANCEL": "Annuler",
@@ -993,6 +1056,7 @@
     "RESET_SUCCESS": "Si l'adresse {{email}} existe dans notre base, un lien de réinitialisation a été envoyé.",
     "RESET_ERROR": "Une erreur est survenue. Veuillez réessayer plus tard.",
     "WARNING_REMAINING_ATTEMPTS": "Il vous reste {{count}} tentative(s).",
+    "SUCCESS": "Connexion réussie ! Redirection en cours...",
     "ERRORS": {
       "EMAIL_REQUIRED": "L'adresse email est requise",
       "EMAIL_INVALID": "Email invalide",
@@ -1000,12 +1064,13 @@
       "PASSWORD_MINLENGTH": "Minimum 6 caractères",
       "CAPTCHA_REQUIRED": "Le code CAPTCHA est requis",
       "CAPTCHA_INCORRECT": "Code CAPTCHA incorrect",
+      "CAPTCHA_INVALID": "Code CAPTCHA incorrect",
       "TOO_MANY_ATTEMPTS": "Trop de tentatives. Rechargez la page.",
       "INVALID_CREDENTIALS": "Email ou mot de passe incorrect",
-      "CONNECTION_ERROR": "Erreur de connexion"
+      "CONNECTION_ERROR": "Erreur de connexion",
+      "GOOGLE_ERROR": "Échec de connexion avec Google. Veuillez réessayer."
     }
   },
-
   "REGISTER": {
     "ACCEPT_TERMS": "J'accepte les",
     "TERMS": "conditions d'utilisation",
@@ -1041,16 +1106,20 @@
     "PRIVACY_LINK": "politique de confidentialité",
     "AND": "et la",
     "TERMS_TITLE": "Conditions d'utilisation",
-    "TERMS_CONTENT": "Conditions Générales d'Utilisation\n\n1. Acceptation des conditions\nEn créant un compte, vous acceptez nos conditions.\n\n2. Description du service\nAgriTunisie fournit des outils d'aide à la décision pour l'agriculture.\n\n3. Compte utilisateur\nVous êtes responsable de la confidentialité de votre compte.\n\n4. Données agricoles\nVos données sont utilisées uniquement pour améliorer les services.\n\n5. Responsabilité\nAgriTunisie ne peut être tenu responsable des décisions agricoles basées sur les prédictions.\n\nProjet étudiant - Version 1.0",
+    "TERMS_CONTENT": "<div style='text-align: left; padding: 10px;'><h3>Conditions Générales d'Utilisation</h3><p><strong>AgriTunisie - Plateforme d'Agriculture Intelligente</strong></p><p><strong>1. Acceptation des conditions</strong></p><p>En créant un compte, vous acceptez nos conditions.</p><p><strong>2. Description du service</strong></p><p>AgriTunisie fournit des outils d'aide à la décision pour l'agriculture.</p><p><strong>3. Compte utilisateur</strong></p><p>Vous êtes responsable de la confidentialité de votre compte.</p><p><strong>4. Données agricoles</strong></p><p>Vos données sont utilisées uniquement pour améliorer les services.</p><p><strong>5. Responsabilité</strong></p><p>AgriTunisie ne peut être tenu responsable des décisions agricoles basées sur les prédictions.</p><p><strong>Projet étudiant - Version 1.0</strong></p></div>",
     "PRIVACY_TITLE": "Politique de confidentialité",
-    "PRIVACY_CONTENT": "Politique de Confidentialité\n\nAgriTunisie respecte votre vie privée.\n\n1. Données collectées\nNom, email, téléphone, données de ferme (parcelles, cultures).\n\n2. Utilisation des données\nPour fournir et améliorer nos services agricoles.\n\n3. Protection des données\nChiffrement et accès restreint à vos données.\n\n4. Vos droits\nAccès, modification et suppression de vos données.\n\nContact : privacy@agritunisie.tn",
+    "PRIVACY_CONTENT": "<div style='text-align: left; padding: 10px;'><h3>Politique de Confidentialité</h3><p><strong>AgriTunisie respecte votre vie privée</strong></p><p><strong>1. Données collectées</strong></p><p>Nom, email, téléphone, données de ferme (parcelles, cultures).</p><p><strong>2. Utilisation des données</strong></p><p>Pour fournir et améliorer nos services agricoles.</p><p><strong>3. Protection des données</strong></p><p>Chiffrement et accès restreint à vos données.</p><p><strong>4. Vos droits</strong></p><p>Accès, modification et suppression de vos données.</p><p><strong>Contact : privacy@agritunisie.tn</strong></p></div>",
     "ALREADY_MEMBER": "Déjà membre ?",
     "LOGIN_LINK": "Se connecter",
     "REGISTER_BUTTON": "S'inscrire",
     "REGISTERING": "Création du compte...",
     "SECURE_DATA": "Données sécurisées",
     "SUCCESS_MESSAGE": "Compte créé avec succès !",
+    "SUCCESS": "Inscription réussie ! Vous pouvez maintenant vous connecter.",
     "ERRORS": {
+      "FIRST_NAME_MINLENGTH_4": "Le prénom doit contenir au moins 4 caractères",
+      "LAST_NAME_MINLENGTH_4": "Le nom doit contenir au moins 4 caractères",
+      "EMAIL_LOCAL_MINLENGTH": "La partie avant @ doit contenir au moins {{min}} caractères",
       "SERVER_ERROR": "Erreur de communication avec le serveur. Veuillez réessayer.",
       "CHECKING_EMAIL": "Vérification de l'email en cours...",
       "EMAIL_ALREADY_USED_DESC": "Cet email est déjà utilisé. Veuillez en choisir un autre ou vous connecter.",
@@ -1063,6 +1132,7 @@
       "EMAIL_REQUIRED": "L'email est requis",
       "EMAIL_INVALID": "Format d'email invalide",
       "PHONE_REQUIRED": "Le téléphone est requis",
+      "PHONE_INVALID": "Numéro de téléphone invalide (8 chiffres requis)",
       "PASSWORD_REQUIRED": "Le mot de passe est requis",
       "PASSWORD_MINLENGTH": "Minimum 8 caractères",
       "CONFIRM_PASSWORD_REQUIRED": "La confirmation est requise",
@@ -1071,13 +1141,5 @@
       "REGISTRATION_FAILED": "Impossible de créer le compte.",
       "CONNECTION_ERROR": "Une erreur est survenue lors de l'inscription."
     }
-  },
-
-  "CROPS": {
-    "SPINACH": "Épinard",
-    "LETTUCE": "Salade",
-    "TOMATO": "Tomate",
-    "OLIVE": "Olivier",
-    "POTATO": "Pomme de terre"
   }
 }

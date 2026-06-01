@@ -1,18 +1,17 @@
-// src/app/app-routing.module.ts
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './services/auth.guards';
 import { FarmSetupGuard } from './services/farm-setup.guards';
 import { DashboardGuard } from './services/dashboard.guards';
-import { AdminGuard } from './services/admin.guard'; // ← Ajout de l'import
-import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
+import { AdminGuard } from './services/admin.guard';
+import { ResetPasswordGuard } from './services/reset-password.guard';
+import { SetPasswordGuard } from './services/set-password.guard';
+import { SimpleCallbackComponent } from './components/simple-callback/simple-callback.component';
 
 const routes: Routes = [
-  { path: 'auth-callback', component: AuthCallbackComponent },
   {
-    path: '',
-    redirectTo: 'accueil',
-    pathMatch: 'full'
+    path: 'auth-callback',
+    component: SimpleCallbackComponent
   },
   {
     path: 'forgot-password',
@@ -20,7 +19,13 @@ const routes: Routes = [
   },
   {
     path: 'reset-password',
-    loadChildren: () => import('./pages/reset-password/reset-password.module').then(m => m.ResetPasswordPageModule)
+    loadChildren: () => import('./pages/reset-password/reset-password.module').then(m => m.ResetPasswordPageModule),
+    canActivate: [ResetPasswordGuard]
+  },
+  {
+    path: 'set-password',
+    loadChildren: () => import('./pages/set-password/set-password.module').then(m => m.SetPasswordPageModule),
+    canActivate: [AuthGuard, SetPasswordGuard]
   },
   {
     path: 'accueil',
@@ -51,38 +56,42 @@ const routes: Routes = [
   {
     path: 'irrigation',
     loadChildren: () => import('./pages/irrigation/irrigation.module').then(m => m.IrrigationPageModule),
-    canActivate: [AuthGuard, DashboardGuard] // ← Ajout de DashboardGuard pour s'assurer que c'est un agriculteur
+    canActivate: [AuthGuard, DashboardGuard]
   },
   {
     path: 'diseases',
     loadChildren: () => import('./pages/diseases/diseases.module').then(m => m.DiseasesPageModule),
-    canActivate: [AuthGuard, DashboardGuard] // ← Ajout de DashboardGuard
+    canActivate: [AuthGuard, DashboardGuard]
   },
   {
     path: 'forum',
     loadChildren: () => import('./pages/forum/forum.module').then(m => m.ForumPageModule),
-    canActivate: [AuthGuard, DashboardGuard] // ← Ajout de DashboardGuard
+    canActivate: [AuthGuard, DashboardGuard]
   },
   {
     path: 'history',
     loadChildren: () => import('./pages/history/history.module').then(m => m.HistoryPageModule),
-    canActivate: [AuthGuard, DashboardGuard] // ← Ajout de DashboardGuard
+    canActivate: [AuthGuard, DashboardGuard]
   },
   {
     path: 'rendement',
     loadChildren: () => import('./pages/rendement/rendement.module').then(m => m.RendementPageModule),
-    canActivate: [AuthGuard, DashboardGuard] // ← Ajout de DashboardGuard
+    canActivate: [AuthGuard, DashboardGuard]
   },
   {
     path: 'admin',
     loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminPageModule),
-    canActivate: [AuthGuard, AdminGuard] // ← Ajout du guard Admin
+    canActivate: [AuthGuard, AdminGuard]
+  },
+  {
+    path: '',
+    redirectTo: 'accueil',
+    pathMatch: 'full'
   },
   {
     path: '**',
     redirectTo: 'accueil'
   }
-  // La route 'forgot-password' en double a été supprimée
 ];
 
 @NgModule({
@@ -91,4 +100,4 @@ const routes: Routes = [
   ],
   exports: [RouterModule]
 })
-export class AppRoutingModule {}
+export class AppRoutingModule { }

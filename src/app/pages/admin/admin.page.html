@@ -1,112 +1,82 @@
-<!-- Header avec le même style que app-header -->
-<header class="accueil-header">
-  <div class="header-container">
-    <!-- Logo uniquement (sans sélecteur de langue) -->
-    <div class="header-left">
-      <span class="logo-text">Agri<span class="accent">Tunisie</span></span>
-    </div>
-
-    <!-- Navigation admin avec boxes comme dans header -->
-    <nav class="nav-links">
-      <a (click)="setActiveTab('dashboard')" [class.active]="activeTab === 'dashboard'">
-        <i class="fas fa-chart-pie"></i> Dashboard
-      </a>
-      <a (click)="setActiveTab('users')" [class.active]="activeTab === 'users'">
-        <i class="fas fa-users"></i> Utilisateurs
-      </a>
-      <a (click)="setActiveTab('diseases')" [class.active]="activeTab === 'diseases'">
-        <i class="fas fa-bug"></i> Maladies
-      </a>
-      <a (click)="setActiveTab('forum')" [class.active]="activeTab === 'forum'">
-        <i class="fas fa-comments"></i> Forum
-      </a>
-    </nav>
-
-    <!-- Bouton de déconnexion (comme dans le header original) -->
-    <div class="nav-actions">
-      <button class="logout-btn" (click)="logout()" title="Déconnexion">
-        <i class="fas fa-sign-out-alt"></i>
-      </button>
-    </div>
-  </div>
-</header>
-
-<!-- Contenu principal - avec padding bottom pour laisser place au footer fixe -->
-<div class="admin-content">
-  <div class="content-container">
-    
-    <!-- ===== ONGLET DASHBOARD ===== -->
-    <div *ngIf="activeTab === 'dashboard'" class="tab-content">
-      <h2 class="page-title"><i class="fas fa-chart-pie"></i> Tableau de bord admin</h2>
-      
-      <!-- Cartes de statistiques -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon users">
-            <i class="fas fa-users"></i>
-          </div>
-          <div class="stat-info">
-            <h3>Utilisateurs</h3>
-            <p class="stat-number">{{ stats.totalUsers }}</p>
-            <p class="stat-detail">+{{ stats.newUsers }} ce mois</p>
-          </div>
-        </div>
-        
-        <div class="stat-card">
-          <div class="stat-icon parcelles">
-            <i class="fas fa-tractor"></i>
-          </div>
-          <div class="stat-info">
-            <h3>Parcelles</h3>
-            <p class="stat-number">{{ stats.totalParcelles }}</p>
-            <p class="stat-detail">{{ stats.totalArea }} ha</p>
-          </div>
-        </div>
-        
-        <div class="stat-card">
-          <div class="stat-icon forum">
-            <i class="fas fa-comments"></i>
-          </div>
-          <div class="stat-info">
-            <h3>Sujets forum</h3>
-            <p class="stat-number">{{ stats.totalTopics }}</p>
-            <p class="stat-detail">{{ stats.pendingTopics }} en attente</p>
-          </div>
-        </div>
-        
-        <div class="stat-card">
-          <div class="stat-icon diseases">
-            <i class="fas fa-bug"></i>
-          </div>
-          <div class="stat-info">
-            <h3>Maladies</h3>
-            <p class="stat-number">{{ stats.totalDiseases }}</p>
-            <p class="stat-detail">{{ stats.diseaseDetections }} détections</p>
-          </div>
+<!-- WRAPPER PRINCIPAL -->
+<div class="dashboard-wrapper">
+  
+  <!-- CONTENU PRINCIPAL -->
+  <main class="main-content">
+    <!-- Header avec bouton menu -->
+    <header class="content-header">
+      <div class="welcome-section">
+        <button class="menu-btn" (click)="toggleNavDrawer()" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div>
+          <h1>Administration AgriTunisie</h1>
+          <p class="current-date">{{ currentDate | date:'EEEE d MMMM y' }}</p>
         </div>
       </div>
       
-      <!-- Dernières inscriptions -->
+      <div class="header-right">
+        <button class="notif-btn" (click)="toggleNotificationsPanel()" title="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge" *ngIf="unreadNotifications > 0">{{ unreadNotifications }}</span>
+        </button>
+        <button class="logout-header-btn" (click)="logout()" title="Déconnexion">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== ONGLET DASHBOARD ===== -->
+    <div *ngIf="activeTab === 'dashboard'" class="tab-content">
+      <h2 class="page-title"><i class="fas fa-chart-pie"></i> Tableau de bord</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon users"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <h3>Utilisateurs</h3>
+            <p class="stat-number">{{ stats.totalUsers }}</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon parcelles"><i class="fas fa-tractor"></i></div>
+          <div class="stat-info">
+            <h3>Parcelles</h3>
+            <p class="stat-number">{{ stats.totalParcelles }}</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon forum"><i class="fas fa-comments"></i></div>
+          <div class="stat-info">
+            <h3>Sujets forum</h3>
+            <p class="stat-number">{{ stats.totalTopics }}</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon diseases"><i class="fas fa-bug"></i></div>
+          <div class="stat-info">
+            <h3>Maladies</h3>
+            <p class="stat-number">{{ stats.totalDiseases }}</p>
+          </div>
+        </div>
+      </div>
+
       <div class="recent-section">
         <h3><i class="fas fa-clock"></i> Derniers inscrits</h3>
-        <table class="simple-table">
-          <thead>
-            <tr>
-              <th>Nom</th>
-              <th>Email</th>
-              <th>Date</th>
-              <th>Statut</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let user of recentUsers">
-              <td>{{ user.name }}</td>
-              <td>{{ user.email }}</td>
-              <td>{{ user.date | date:'dd/MM/yyyy' }}</td>
-              <td><span class="badge" [class.active]="user.status === 'actif'">{{ user.status }}</span></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="simple-table">
+            <thead>
+              <tr><th>Nom</th><th>Email</th><th>Date</th><th>Statut</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of recentUsers">
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.date | date:'dd/MM/yyyy' }}</td>
+                <td><span class="badge" [class.active]="user.status === 'actif'">{{ user.status }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -114,123 +84,80 @@
     <div *ngIf="activeTab === 'users'" class="tab-content">
       <div class="tab-header">
         <h2 class="page-title"><i class="fas fa-users"></i> Gestion des utilisateurs</h2>
-        <button class="btn-add" (click)="openUserModal()">
-          <i class="fas fa-plus"></i> Nouvel utilisateur
-        </button>
+        <button class="btn-add" (click)="openUserModal()"><i class="fas fa-plus"></i> Nouvel utilisateur</button>
       </div>
       
-      <!-- Barre de recherche -->
       <div class="search-bar">
         <i class="fas fa-search"></i>
-        <input type="text" [(ngModel)]="userSearchTerm" (input)="filterUsers()" 
-               placeholder="Rechercher un utilisateur...">
+        <input type="text" [(ngModel)]="userSearchTerm" (input)="filterUsers()" placeholder="Rechercher un utilisateur...">
       </div>
       
-      <!-- Tableau des utilisateurs -->
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Nom</th>
-            <th>Email</th>
-            <th>Rôle</th>
-            <th>Parcelles</th>
-            <th>Statut</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let user of filteredUsers">
-            <td>{{ user.name }}</td>
-            <td>{{ user.email }}</td>
-            <td>
-              <span class="badge" [class.admin]="user.role === 'admin'">
-                {{ user.role }}
-              </span>
-            </td>
-            <td>{{ user.parcelles || 0 }}</td>
-            <td>
-              <span class="status" [class.actif]="user.status === 'actif'" 
-                    [class.inactif]="user.status === 'inactif'">
-                {{ user.status }}
-              </span>
-            </td>
-            <td class="actions">
-              <button class="btn-icon" (click)="openUserModal(user)" title="Modifier">
-                <i class="fas fa-edit"></i>
-              </button>
-              <button class="btn-icon" (click)="toggleUserStatus(user)" 
-                      [title]="user.status === 'actif' ? 'Suspendre' : 'Activer'">
-                <i class="fas" [class.fa-ban]="user.status === 'actif'" 
-                             [class.fa-check-circle]="user.status === 'inactif'"></i>
-              </button>
-              <button class="btn-icon delete" (click)="confirmDeleteUser(user)" title="Supprimer">
-                <i class="fas fa-trash"></i>
-              </button>
-            </td>
-          </tr>
-          <tr *ngIf="filteredUsers.length === 0">
-            <td colspan="6" class="empty-state">Aucun utilisateur trouvé</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Parcelles</th><th>Statut</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of filteredUsers">
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td><span class="badge" [class.admin]="user.role === 'admin'">{{ user.role }}</span></td>
+              <td>{{ user.parcelles || 0 }}</td>
+              <td><span class="status" [class.actif]="user.status === 'actif'" [class.inactif]="user.status === 'inactif'">{{ user.status }}</span></td>
+              <td class="actions">
+                <button class="btn-icon" (click)="openUserModal(user)" title="Modifier"><i class="fas fa-edit"></i></button>
+                <button class="btn-icon" (click)="toggleUserStatus(user)" [title]="user.status === 'actif' ? 'Suspendre' : 'Activer'">
+                  <i class="fas" [class.fa-ban]="user.status === 'actif'" [class.fa-check-circle]="user.status === 'inactif'"></i>
+                </button>
+                <button class="btn-icon delete" (click)="confirmDeleteUser(user)" title="Supprimer"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr *ngIf="filteredUsers.length === 0">
+              <td colspan="6" class="empty-state">Aucun utilisateur trouvé</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- ===== ONGLET MALADIES ===== -->
     <div *ngIf="activeTab === 'diseases'" class="tab-content">
       <div class="tab-header">
         <h2 class="page-title"><i class="fas fa-bug"></i> Base des maladies</h2>
-        <button class="btn-add" (click)="openDiseaseModal()">
-          <i class="fas fa-plus"></i> Ajouter maladie
-        </button>
+        <button class="btn-add" (click)="openDiseaseModal()"><i class="fas fa-plus"></i> Ajouter maladie</button>
       </div>
       
-      <!-- Barre de recherche -->
       <div class="search-bar">
         <i class="fas fa-search"></i>
-        <input type="text" [(ngModel)]="diseaseSearchTerm" (input)="filterDiseases()" 
-               placeholder="Rechercher une maladie...">
+        <input type="text" [(ngModel)]="diseaseSearchTerm" (input)="filterDiseases()" placeholder="Rechercher une maladie...">
       </div>
       
-      <!-- Liste des maladies -->
-      <div class="diseases-list">
+      <div class="diseases-grid">
         <div class="disease-card" *ngFor="let disease of filteredDiseases">
-          <div class="disease-header">
+          <div class="disease-image">
+            <img [src]="getFirstImage(disease)" [alt]="disease.name" (error)="onImageError($event)">
+          </div>
+          <div class="disease-info">
             <h4>{{ disease.name }}</h4>
-            <span class="severity" [class]="disease.severity.toLowerCase()">
-              {{ disease.severity }}
-            </span>
-          </div>
-          <p class="disease-plants">
-            <i class="fas fa-leaf"></i> {{ disease.plants.join(', ') }}
-          </p>
-          <p class="disease-symptoms">
-            <strong>Symptômes:</strong> {{ disease.symptoms.join(', ') }}
-          </p>
-          <p class="disease-treatment">
-            <strong>Traitement:</strong> {{ disease.treatment }}
-          </p>
-          <div class="disease-actions">
-            <button class="btn-small" (click)="openDiseaseModal(disease)">
-              <i class="fas fa-edit"></i> Modifier
-            </button>
-            <button class="btn-small delete" (click)="confirmDeleteDisease(disease)">
-              <i class="fas fa-trash"></i> Supprimer
-            </button>
+            <p class="plant-type">{{ getFirstPlant(disease) }}</p>
+            <p class="disease-desc">{{ (disease.description || '') | slice:0:100 }}...</p>
+            <div class="disease-actions">
+              <button class="btn-consult" (click)="openDiseaseDetailModal(disease)"><i class="fas fa-eye"></i> Consulter</button>
+              <button class="btn-edit" (click)="openDiseaseModal(disease)"><i class="fas fa-edit"></i> Modifier</button>
+              <button class="btn-delete-disease" (click)="confirmDeleteDisease(disease)"><i class="fas fa-trash"></i> Supprimer</button>
+            </div>
           </div>
         </div>
-        <div *ngIf="filteredDiseases.length === 0" class="empty-state">
-          Aucune maladie trouvée
-        </div>
+        <div *ngIf="filteredDiseases.length === 0" class="empty-state">Aucune maladie trouvée</div>
       </div>
     </div>
 
-    <!-- ===== ONGLET FORUM ===== -->
+    <!-- ===== ONGLET FORUM (SIGNALEMENTS) ===== -->
     <div *ngIf="activeTab === 'forum'" class="tab-content">
       <h2 class="page-title"><i class="fas fa-comments"></i> Modération du forum</h2>
       
-      <!-- Sujets signalés -->
       <div class="reported-section">
-        <h3><i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i> Sujets signalés</h3>
+        <h3><i class="fas fa-exclamation-triangle"></i> Sujets signalés</h3>
         <div class="reported-list">
           <div class="reported-item" *ngFor="let report of reportedTopics">
             <div class="reported-content">
@@ -241,75 +168,196 @@
               <p class="reported-author">Par {{ report.author }} - {{ report.date | date:'dd/MM/yyyy' }}</p>
             </div>
             <div class="reported-actions">
-              <button class="btn-small" (click)="approveTopic(report)">
-                <i class="fas fa-check"></i> Approuver
+              <button class="btn-view" (click)="viewReportedTopic(report)" title="Voir le sujet">
+                <i class="fas fa-eye"></i> Voir
               </button>
-              <button class="btn-small delete" (click)="deleteTopic(report)">
-                <i class="fas fa-trash"></i> Supprimer
-              </button>
+              <button class="btn-approve" (click)="approveTopic(report)"><i class="fas fa-check"></i> Approuver</button>
+              <button class="btn-delete" (click)="deleteTopic(report)"><i class="fas fa-trash"></i> Supprimer</button>
             </div>
           </div>
-          <div *ngIf="reportedTopics.length === 0" class="empty-state">
-            Aucun signalement en attente
+          <div *ngIf="reportedTopics.length === 0" class="empty-state">Aucun signalement en attente</div>
+        </div>
+      </div>
+      
+      <div class="recent-topics">
+        <h3><i class="fas fa-clock"></i> Derniers sujets</h3>
+        <div class="table-responsive">
+          <table class="simple-table">
+            <thead><tr><th>Titre</th><th>Auteur</th><th>Réponses</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let topic of recentTopics">
+                <td>{{ topic.title }}</td>
+                <td>{{ topic.author }}</td>
+                <td>{{ topic.replies }}</td>
+                <td>{{ topic.date | date:'dd/MM/yyyy' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ONGLET MODÉRATION (SUJETS EN ATTENTE) ===== -->
+    <div *ngIf="activeTab === 'moderation'" class="tab-content">
+      <h2 class="page-title"><i class="fas fa-clock"></i> Sujets en attente</h2>
+      
+      <div class="moderation-list">
+        <div class="moderation-item" *ngFor="let topic of pendingTopics">
+          <div class="moderation-header">
+            <h4>{{ topic.title }}</h4>
+            <span class="status-badge pending">En attente</span>
+          </div>
+          <p class="moderation-excerpt">{{ topic.excerpt }}</p>
+          <div class="moderation-meta">
+            <span><i class="fas fa-user"></i> {{ topic.author }}</span>
+            <span><i class="fas fa-calendar"></i> {{ topic.date | date:'dd/MM/yyyy HH:mm' }}</span>
+            <span><i class="fas fa-tag"></i> {{ topic.category || 'Général' }}</span>
+          </div>
+          <div class="moderation-actions">
+            <button class="btn-approve" (click)="approveForumTopic(topic)"><i class="fas fa-check"></i> Approuver</button>
+            <button class="btn-reject" (click)="rejectForumTopic(topic)"><i class="fas fa-times"></i> Rejeter</button>
+            <button class="btn-delete" (click)="deleteForumTopic(topic)"><i class="fas fa-trash"></i> Supprimer</button>
           </div>
         </div>
       </div>
       
-      <!-- Derniers sujets -->
-      <div class="recent-topics">
-        <h3><i class="fas fa-clock"></i> Derniers sujets</h3>
-        <table class="simple-table">
-          <thead>
-            <tr>
-              <th>Titre</th>
-              <th>Auteur</th>
-              <th>Réponses</th>
-              <th>Date</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let topic of recentTopics">
-              <td>{{ topic.title }}</td>
-              <td>{{ topic.author }}</td>
-              <td>{{ topic.replies }}</td>
-              <td>{{ topic.date | date:'dd/MM/yyyy' }}</td>
-              <td>
-                <button class="btn-icon" (click)="viewTopic(topic)" title="Voir">
-                  <i class="fas fa-eye"></i>
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div *ngIf="pendingTopics.length === 0" class="empty-state">
+        <i class="fas fa-comment-slash"></i>
+        <p>Aucun sujet en attente de modération</p>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER (déplacé à l'intérieur du main) ===== -->
+    <app-footer></app-footer>
+  </main>
+
+  <!-- ===== DRAWER DE NAVIGATION (GAUCHE) ===== -->
+  <div class="nav-overlay" [class.open]="navDrawerOpen" (click)="closeNavDrawer()"></div>
+  <div class="nav-drawer" [class.open]="navDrawerOpen">
+    <div class="drawer-header">
+      <div class="logo-title">
+        <img src="assets/photos/logo.png" alt="AgriTunisie" class="sidebar-logo" onerror="this.src='https://via.placeholder.com/40?text=AT'">
+        <h2>Agri<span class="tunisie">Tunisie</span></h2>
+      </div>
+      <button class="close-drawer" (click)="closeNavDrawer()"><i class="fas fa-times"></i></button>
+    </div>
+    
+    <div class="drawer-content">
+      <div class="farm-info-card">
+        <h3><i class="fas fa-user-shield"></i> Administrateur</h3>
+        <div class="farm-details">
+          <div class="farm-item"><span class="label">Email :</span><span class="value">{{ adminEmail }}</span></div>
+          <div class="farm-item"><span class="label">Rôle :</span><span class="value">Administrateur</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a (click)="setActiveTab('dashboard'); closeNavDrawer()" class="nav-item" [class.active]="activeTab === 'dashboard'">
+          <i class="fas fa-chart-pie"></i> Dashboard
+        </a>
+        <a (click)="setActiveTab('users'); closeNavDrawer()" class="nav-item" [class.active]="activeTab === 'users'">
+          <i class="fas fa-users"></i> Utilisateurs
+        </a>
+        <a (click)="setActiveTab('diseases'); closeNavDrawer()" class="nav-item" [class.active]="activeTab === 'diseases'">
+          <i class="fas fa-bug"></i> Maladies
+        </a>
+        <a (click)="setActiveTab('forum'); closeNavDrawer()" class="nav-item" [class.active]="activeTab === 'forum'">
+          <i class="fas fa-comments"></i> Forum
+        </a>
+        <a (click)="setActiveTab('moderation'); closeNavDrawer()" class="nav-item" [class.active]="activeTab === 'moderation'">
+          <i class="fas fa-clock"></i> Modération
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" (click)="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRAWER NOTIFICATIONS (DROITE) ===== -->
+  <div class="notifications-overlay" [class.open]="notificationsPanelOpen" (click)="closeNotificationsPanel()"></div>
+  <div class="notifications-drawer" [class.open]="notificationsPanelOpen">
+    <div class="drawer-header">
+      <h3><i class="fas fa-bell"></i> Notifications</h3>
+      <button class="close-drawer" (click)="closeNotificationsPanel()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-actions" *ngIf="notifications.length > 0">
+      <button class="mark-all-btn" (click)="markAllNotificationsAsRead()">
+        <i class="fas fa-check-double"></i> Tout marquer comme lu
+      </button>
+    </div>
+    <div class="drawer-content">
+      <div class="notifications-empty" *ngIf="notifications.length === 0">
+        <i class="fas fa-check-circle"></i>
+        <p>Aucune notification</p>
+      </div>
+      <div class="notifications-list" *ngIf="notifications.length > 0">
+        <div class="notification-item" *ngFor="let notif of notifications" [class.unread]="!notif.read">
+          <i class="fas" [ngClass]="notif.icon || 'fa-bell'"></i>
+          <div class="notification-content">
+            <div class="notification-header">
+              <strong>{{ notif.title }}</strong>
+              <span class="notification-time">{{ notif.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+            <p>{{ notif.message }}</p>
+          </div>
+          <button *ngIf="!notif.read" class="mark-read-btn" (click)="markNotificationAsRead(notif.id); $event.stopPropagation()">
+            <i class="fas fa-check"></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL UTILISATEUR -->
+<!-- ========== MODALES ========== -->
+
+<!-- Modal Utilisateur -->
 <div class="modal" *ngIf="showUserModal">
-  <div class="modal-content">
+  <div class="modal-content small">
     <div class="modal-header">
       <h3>{{ editingUser ? 'Modifier' : 'Nouvel' }} utilisateur</h3>
       <button class="close-modal" (click)="closeUserModal()">&times;</button>
     </div>
     <div class="modal-body">
       <div class="form-group">
-        <label>Nom complet</label>
-        <input type="text" [(ngModel)]="userForm.name" class="form-control">
+        <label>Nom complet <span class="required">*</span></label>
+        <input type="text" [(ngModel)]="userForm.name" class="form-control" placeholder="Ex: Jean Dupont">
       </div>
+      
       <div class="form-group">
-        <label>Email</label>
-        <input type="email" [(ngModel)]="userForm.email" class="form-control">
+        <label>Email <span class="required">*</span></label>
+        <input type="email" [(ngModel)]="userForm.email" class="form-control" placeholder="exemple@domaine.com">
       </div>
+      
+      <div class="form-group">
+        <label>
+          Mot de passe 
+          <span class="required" *ngIf="!editingUser">*</span>
+          <span class="optional" *ngIf="editingUser">(laisser vide pour ne pas modifier)</span>
+        </label>
+        <div class="password-input-wrapper">
+          <input 
+            [type]="showPassword ? 'text' : 'password'" 
+            [(ngModel)]="userForm.password" 
+            class="form-control" 
+            [placeholder]="editingUser ? 'Nouveau mot de passe (optionnel)' : 'Mot de passe'">
+          <button type="button" class="toggle-password-btn" (click)="togglePasswordVisibility()">
+            <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+          </button>
+        </div>
+        <small *ngIf="!editingUser">Le mot de passe doit contenir au moins 6 caractères</small>
+      </div>
+      
       <div class="form-group">
         <label>Rôle</label>
         <select [(ngModel)]="userForm.role" class="form-control">
-          <option value="user">Utilisateur</option>
+          <option value="user">Agriculteur</option>
           <option value="admin">Administrateur</option>
         </select>
       </div>
+      
       <div class="form-group">
         <label>Statut</label>
         <select [(ngModel)]="userForm.status" class="form-control">
@@ -320,12 +368,15 @@
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" (click)="closeUserModal()">Annuler</button>
-      <button class="btn-save" (click)="saveUser()">Sauvegarder</button>
+      <button class="btn-save" (click)="saveUser()" [disabled]="savingUser">
+        <i class="fas fa-spinner fa-spin" *ngIf="savingUser"></i>
+        {{ savingUser ? 'Sauvegarde...' : 'Sauvegarder' }}
+      </button>
     </div>
   </div>
 </div>
 
-<!-- MODAL MALADIE -->
+<!-- Modal Maladie -->
 <div class="modal" *ngIf="showDiseaseModal">
   <div class="modal-content large">
     <div class="modal-header">
@@ -334,20 +385,15 @@
     </div>
     <div class="modal-body">
       <div class="form-group">
-        <label>Nom de la maladie</label>
+        <label>Nom de la maladie <span class="required">*</span></label>
         <input type="text" [(ngModel)]="diseaseForm.name" class="form-control">
       </div>
+      
       <div class="form-group">
-        <label>Plantes concernées</label>
-        <select [(ngModel)]="diseaseForm.plants" multiple class="form-control">
-          <option value="Tomate">Tomate</option>
-          <option value="Blé">Blé</option>
-          <option value="Maïs">Maïs</option>
-          <option value="Pomme de terre">Pomme de terre</option>
-          <option value="Olivier">Olivier</option>
-        </select>
-        <small>Maintenez Ctrl pour sélectionner plusieurs</small>
+        <label>Plante(s) concernée(s)</label>
+        <input type="text" [(ngModel)]="diseaseForm.plant" class="form-control" placeholder="Ex: Tomate, Pomme de terre">
       </div>
+      
       <div class="form-group">
         <label>Sévérité</label>
         <select [(ngModel)]="diseaseForm.severity" class="form-control">
@@ -356,28 +402,190 @@
           <option value="Haute">Haute</option>
         </select>
       </div>
+      
       <div class="form-group">
-        <label>Symptômes</label>
-        <textarea [(ngModel)]="diseaseForm.symptoms" class="form-control" rows="3"></textarea>
-        <small>Un par ligne</small>
+        <label>Description</label>
+        <textarea [(ngModel)]="diseaseForm.description" class="form-control" rows="3"></textarea>
       </div>
+      
+      <div class="form-group">
+        <label>Symptômes (un par ligne)</label>
+        <textarea [(ngModel)]="diseaseForm.symptoms" class="form-control" rows="3" placeholder="Jaunissement des feuilles&#10;Taches noires sur les fruits"></textarea>
+        <small>Un symptôme par ligne</small>
+      </div>
+      
       <div class="form-group">
         <label>Traitement</label>
         <textarea [(ngModel)]="diseaseForm.treatment" class="form-control" rows="3"></textarea>
       </div>
+      
       <div class="form-group">
         <label>Prévention</label>
         <textarea [(ngModel)]="diseaseForm.prevention" class="form-control" rows="2"></textarea>
       </div>
+      
+      <div class="form-group" *ngIf="diseaseForm.images && diseaseForm.images.length">
+        <label>Images actuelles :</label>
+        <div class="image-preview-list">
+          <div *ngFor="let img of diseaseForm.images" class="image-preview-item">
+            <img [src]="img" [alt]="diseaseForm.name" class="preview-thumb">
+            <button type="button" class="btn-icon delete" (click)="removeExistingImage(img)" title="Supprimer cette image">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Ajouter des nouvelles images :</label>
+        <input type="file" multiple accept="image/*" (change)="onFilesSelected($event)" class="form-control">
+        <small>Formats acceptés : JPG, PNG, GIF, WEBP (max 5MB par image)</small>
+      </div>
+      
+      <div class="form-group" *ngIf="selectedFiles && selectedFiles.length">
+        <label>Nouvelles images à ajouter :</label>
+        <div class="image-preview-list">
+          <div *ngFor="let file of selectedFiles; let j = index" class="image-preview-item">
+            <img [src]="getFilePreviewUrl(file)" class="preview-thumb">
+            <button type="button" class="btn-icon delete" (click)="removeSelectedFile(j)" title="Supprimer">
+              <i class="fas fa-times"></i>
+            </button>
+            <span class="file-name">{{ file.name }}</span>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" (click)="closeDiseaseModal()">Annuler</button>
-      <button class="btn-save" (click)="saveDisease()">Sauvegarder</button>
+      <button class="btn-save" (click)="saveDisease()" [disabled]="savingDisease">
+        <i class="fas fa-spinner fa-spin" *ngIf="savingDisease"></i>
+        {{ savingDisease ? 'Sauvegarde...' : 'Sauvegarder' }}
+      </button>
     </div>
   </div>
 </div>
 
-<!-- MODAL CONFIRMATION SUPPRESSION -->
+<!-- Modal Consultation Maladie -->
+<div class="modal" *ngIf="showDiseaseDetailModal">
+  <div class="modal-content medium">
+    <div class="modal-header">
+      <h3>{{ selectedDiseaseForDetail?.name }}</h3>
+      <button class="close-modal" (click)="closeDiseaseDetailModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-images" *ngIf="selectedDiseaseForDetail?.images?.length">
+        <img *ngFor="let img of selectedDiseaseForDetail?.images" [src]="img" [alt]="selectedDiseaseForDetail?.name" class="detail-img" (error)="onImageError($event)">
+      </div>
+      <div class="detail-info">
+        <p><strong>Plantes :</strong> {{ selectedDiseaseForDetail?.plants?.join(', ') || 'Non spécifié' }}</p>
+        <p><strong>Sévérité :</strong> <span class="severity-badge" [class]="selectedDiseaseForDetail?.severity?.toLowerCase()">{{ selectedDiseaseForDetail?.severity }}</span></p>
+        <p><strong>Description :</strong> {{ selectedDiseaseForDetail?.description }}</p>
+        <p><strong>Symptômes :</strong></p>
+        <ul><li *ngFor="let symptom of selectedDiseaseForDetail?.symptoms">{{ symptom }}</li></ul>
+        <p><strong>Traitement :</strong> {{ selectedDiseaseForDetail?.treatment }}</p>
+        <p><strong>Prévention :</strong> {{ selectedDiseaseForDetail?.prevention }}</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeDiseaseDetailModal()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Consultation Sujet Signalé - Version CORRIGÉE -->
+<div class="modal" *ngIf="showReportedTopicModal">
+  <div class="modal-content topic-detail-modal large">
+    <div class="modal-header">
+      <h3><i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i> Sujet signalé</h3>
+      <button class="close-modal" (click)="closeReportedTopicModal()">&times;</button>
+    </div>
+    
+    <div class="modal-body" *ngIf="!loadingReportedTopic && selectedReportedTopic">
+      <div class="reported-topic-header">
+        <h4>{{ selectedReportedTopic.title }}</h4>
+        <div class="reported-topic-meta">
+          <span class="topic-category">{{ getCategoryName(selectedReportedTopic.category) }}</span>
+          <span class="reports-badge">
+            <i class="fas fa-flag"></i> {{ selectedReportedTopic.reports || 0 }} signalement(s)
+          </span>
+          <span class="status-badge" [class.pending]="selectedReportedTopic.status === 'pending'"
+                [class.approved]="selectedReportedTopic.status === 'approved'"
+                [class.rejected]="selectedReportedTopic.status === 'rejected'">
+            {{ selectedReportedTopic.status === 'pending' ? 'En attente' : 
+               selectedReportedTopic.status === 'approved' ? 'Approuve' : 'Rejete' }}
+          </span>
+        </div>
+      </div>
+      
+      <div class="topic-author-info">
+        <div class="author-avatar">{{ selectedReportedTopic.author.charAt(0) || '?' }}</div>
+        <div class="author-details">
+          <strong>{{ selectedReportedTopic.author }}</strong>
+          <small>{{ selectedReportedTopic.date | date:'dd/MM/yyyy HH:mm' }}</small>
+        </div>
+      </div>
+      
+      <div class="topic-full-content">
+        <p>{{ selectedReportedTopic.fullContent || selectedReportedTopic.excerpt || 'Contenu non disponible' }}</p>
+        
+        <div class="topic-images" *ngIf="selectedReportedTopic.images && selectedReportedTopic.images.length">
+          <div class="topic-image" *ngFor="let img of selectedReportedTopic.images" (click)="openImageModal(img, selectedReportedTopic.title)">
+            <img [src]="img" [alt]="selectedReportedTopic.title" (error)="onImageError($event)">
+          </div>
+        </div>
+      </div>
+      
+      <div class="topic-stats">
+        <span><i class="fas fa-comment"></i> {{ selectedReportedTopic.replies || 0 }} reponses</span>
+        <span><i class="fas fa-eye"></i> {{ selectedReportedTopic.views || 0 }} vues</span>
+      </div>
+      
+      <div class="topic-replies-section" *ngIf="reportedTopicReplies.length > 0">
+        <h4><i class="fas fa-reply-all"></i> Reponses ({{ reportedTopicReplies.length }})</h4>
+        <div class="replies-list">
+          <div class="reply-item" *ngFor="let reply of reportedTopicReplies">
+            <div class="reply-author">
+              <div class="author-avatar small">{{ reply.author.charAt(0) || '?' }}</div>
+              <div class="reply-author-info">
+                <strong>{{ reply.author }}</strong>
+                <small>{{ reply.date | date:'dd/MM/yyyy HH:mm' }}</small>
+              </div>
+            </div>
+            <div class="reply-content">
+              <p>{{ reply.content }}</p>
+              <div class="reply-images" *ngIf="reply.images && reply.images.length">
+                <div class="reply-image" *ngFor="let img of reply.images" (click)="openImageModal(img, 'Image de reponse')">
+                  <img [src]="img" alt="Image de reponse" (error)="onImageError($event)">
+                </div>
+              </div>
+            </div>
+            <div class="reply-stats">
+              <span><i class="fas fa-thumbs-up"></i> {{ reply.helpfulCount || 0 }} utile(s)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="modal-body" *ngIf="loadingReportedTopic">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i> Chargement du sujet...
+      </div>
+    </div>
+    
+    <div class="modal-footer" *ngIf="selectedReportedTopic && !loadingReportedTopic">
+      <button class="btn-cancel" (click)="closeReportedTopicModal()">Fermer</button>
+      <button class="btn-approve" (click)="approveTopicFromModal()" *ngIf="selectedReportedTopic.status !== 'approved'">
+        <i class="fas fa-check"></i> Approuver
+      </button>
+      <button class="btn-delete" (click)="deleteTopicFromModal()">
+        <i class="fas fa-trash"></i> Supprimer
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmation suppression -->
 <div class="modal" *ngIf="showDeleteModal">
   <div class="modal-content small">
     <div class="modal-header">
@@ -385,14 +593,24 @@
       <button class="close-modal" (click)="showDeleteModal = false">&times;</button>
     </div>
     <div class="modal-body">
-      <p>Êtes-vous sûr de vouloir supprimer {{ deleteItemName }} ?</p>
+      <p>Êtes-vous sûr de vouloir supprimer <strong>{{ deleteItemName }}</strong> ?</p>
       <p class="warning">Cette action est irréversible.</p>
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" (click)="showDeleteModal = false">Annuler</button>
-      <button class="btn-delete" (click)="confirmDelete()">Supprimer</button>
+      <button class="btn-delete" (click)="confirmDelete()" [disabled]="deleting">
+        <i class="fas fa-spinner fa-spin" *ngIf="deleting"></i>
+        {{ deleting ? 'Suppression...' : 'Supprimer' }}
+      </button>
     </div>
   </div>
 </div>
 
-<app-footer></app-footer>
+<!-- Modal Image -->
+<div class="image-modal" *ngIf="selectedImageUrl" (click)="closeImageModal()">
+  <div class="image-modal-content">
+    <span class="close-image-btn" (click)="closeImageModal(); $event.stopPropagation()">&times;</span>
+    <img [src]="selectedImageUrl" [alt]="selectedImageCaption || 'Image'">
+    <div class="image-modal-caption" *ngIf="selectedImageCaption">{{ selectedImageCaption }}</div>
+  </div>
+</div>

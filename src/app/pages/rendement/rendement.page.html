@@ -1,378 +1,137 @@
 <!-- src/app/pages/rendement/rendement.page.html -->
 <div class="page-wrapper">
-  <app-header></app-header>
+  <!-- HEADER (identique) -->
+  <header class="content-header">
+    <div class="welcome-section">
+      <button class="menu-btn" (click)="toggleNavDrawer()"><i class="fas fa-bars"></i></button>
+      <div>
+        <h1>{{ 'RENDEMENT.TITLE' | translate }}</h1>
+      </div>
+    </div>
+  </header>
 
+  <!-- DRAWER GAUCHE (identique) -->
+  <div class="nav-overlay" [class.open]="navDrawerOpen" (click)="closeNavDrawer()"></div>
+  <div class="nav-drawer" [class.open]="navDrawerOpen">
+    <div class="drawer-header"><div class="logo-title"><img src="assets/photos/logo.png" alt="AgriTunisie" class="sidebar-logo"><h2>Agri<span class="tunisie">Tunisie</span></h2></div><button class="close-drawer" (click)="closeNavDrawer()"><i class="fas fa-times"></i></button></div>
+    <div class="drawer-content">
+      <div class="language-selector-drawer"><button class="lang-btn" [class.active]="currentLang === 'fr'" (click)="changeLanguage('fr')">français </button><span class="lang-sep">|</span><button class="lang-btn" [class.active]="currentLang === 'ar'" (click)="changeLanguage('ar')">عربي</button></div>
+      <div class="farm-info-card"><h3><i class="fas fa-user"></i> {{ 'DASHBOARD.USER.INFO' | translate }}</h3><div class="farm-details"><div class="farm-item"><span class="label">{{ 'DASHBOARD.USER.NAME' | translate }} :</span><span class="value">{{ displayName }}</span></div><div class="farm-item" *ngIf="userEmail"><span class="label">Email :</span><span class="value">{{ userEmail }}</span></div></div></div>
+      <nav class="sidebar-nav"><a [routerLink]="['/dashboard']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()"><i class="fas fa-home"></i> {{ 'DASHBOARD.NAV.DASHBOARD' | translate }}</a><a [routerLink]="['/irrigation']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()"><i class="fas fa-tint"></i> {{ 'DASHBOARD.NAV.IRRIGATION' | translate }}</a><a [routerLink]="['/diseases']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()"><i class="fas fa-bug"></i> {{ 'DASHBOARD.NAV.PLANT_HEALTH' | translate }}</a><a [routerLink]="['/rendement']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()"><i class="fas fa-chart-bar"></i> {{ 'DASHBOARD.NAV.YIELD_PREDICTION' | translate }}</a><a [routerLink]="['/history']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()"><i class="fas fa-history"></i> {{ 'DASHBOARD.NAV.HISTORY' | translate }}</a><a [routerLink]="['/forum']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()"><i class="fas fa-comments"></i> {{ 'DASHBOARD.NAV.FORUM' | translate }}</a><a *ngIf="isAdmin" [routerLink]="['/admin']" routerLinkActive="active" class="nav-item admin-link" (click)="closeNavDrawer()"><i class="fas fa-crown"></i> Administration</a></nav>
+      <div class="sidebar-footer"><button class="logout-btn" (click)="logout()"><i class="fas fa-sign-out-alt"></i> {{ 'DASHBOARD.LOGOUT' | translate }}</button></div>
+    </div>
+  </div>
+
+  <!-- DRAWER NOTIFICATIONS -->
+  <div class="notifications-overlay" [class.open]="notificationsPanelOpen" (click)="closeNotificationsPanel()"></div>
+  <div class="notifications-drawer" [class.open]="notificationsPanelOpen">
+    <div class="drawer-header"><h3><i class="fas fa-bell"></i> Notifications</h3><button class="close-drawer" (click)="closeNotificationsPanel()"><i class="fas fa-times"></i></button></div>
+    <div class="drawer-actions" *ngIf="notifications.length > 0"><button class="mark-all-btn" (click)="markAllNotificationsAsRead()"><i class="fas fa-check-double"></i> Tout marquer comme lu</button></div>
+    <div class="drawer-content"><div class="notifications-empty" *ngIf="notifications.length === 0"><i class="fas fa-check-circle"></i><p>Aucune notification</p></div><div class="notifications-list" *ngIf="notifications.length > 0"><div class="notification-item" *ngFor="let notif of notifications" [class.unread]="!notif.read"><i class="fas" [ngClass]="notif.icon"></i><div class="notification-content"><div class="notification-header"><strong>{{ notif.title }}</strong><span class="notification-time">{{ notif.created_at | date:'dd/MM/yyyy HH:mm' }}</span></div><p>{{ notif.message }}</p></div><button *ngIf="!notif.read" class="mark-read-btn" (click)="markNotificationAsRead(notif.id); $event.stopPropagation()"><i class="fas fa-check"></i></button></div></div></div>
+  </div>
+
+  <!-- CONTENU PRINCIPAL -->
   <div class="main-content">
     <div class="prediction-container">
       <h1 class="page-title">{{ 'RENDEMENT.TITLE' | translate }}</h1>
 
-      <div class="prediction-content">
-        <!-- Sélection de culture -->
-        <section class="crop-selection">
-          <h2 class="section-title">{{ 'RENDEMENT.CROP_SELECTION.TITLE' | translate }}</h2>
-          <div class="crop-options">
-            <div class="crop-card" [class.selected]="selectedCrop === 'cotton'" (click)="selectCrop('cotton')">
-              <div class="crop-image-wrapper">
-                <img src="assets/photos/Cotton.jpg" alt="Coton" class="crop-image" (error)="handleImageError($event)">
-                <div class="crop-overlay">
-                  <span class="crop-name">{{ 'RENDEMENT.CROPS.COTTON' | translate }}</span>
-                </div>
-              </div>
-              <div class="crop-info">
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 150-180 j</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.COTTON_WATER' | translate }}</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.COTTON_TEMP' | translate }}</p>
-              </div>
-            </div>
-            <div class="crop-card" [class.selected]="selectedCrop === 'rice'" (click)="selectCrop('rice')">
-              <div class="crop-image-wrapper">
-                <img src="assets/photos/Rice.jpg" alt="Riz" class="crop-image" (error)="handleImageError($event)">
-                <div class="crop-overlay">
-                  <span class="crop-name">{{ 'RENDEMENT.CROPS.RICE' | translate }}</span>
-                </div>
-              </div>
-              <div class="crop-info">
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 90-150 j</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.RICE_WATER' | translate }}</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.RICE_TEMP' | translate }}</p>
-              </div>
-            </div>
-            <div class="crop-card" [class.selected]="selectedCrop === 'barley'" (click)="selectCrop('barley')">
-              <div class="crop-image-wrapper">
-                <img src="assets/photos/Barley.jpg" alt="Orge" class="crop-image" (error)="handleImageError($event)">
-                <div class="crop-overlay">
-                  <span class="crop-name">{{ 'RENDEMENT.CROPS.BARLEY' | translate }}</span>
-                </div>
-              </div>
-              <div class="crop-info">
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 60-90 j</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.BARLEY_WATER' | translate }}</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.BARLEY_TEMP' | translate }}</p>
-              </div>
-            </div>
-            <div class="crop-card" [class.selected]="selectedCrop === 'soybean'" (click)="selectCrop('soybean')">
-              <div class="crop-image-wrapper">
-                <img src="assets/photos/Soybean.jpg" alt="Soja" class="crop-image" (error)="handleImageError($event)">
-                <div class="crop-overlay">
-                  <span class="crop-name">{{ 'RENDEMENT.CROPS.SOYBEAN' | translate }}</span>
-                </div>
-              </div>
-              <div class="crop-info">
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 100-130 j</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.SOYBEAN_WATER' | translate }}</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.SOYBEAN_TEMP' | translate }}</p>
-              </div>
-            </div>
-            <div class="crop-card" [class.selected]="selectedCrop === 'wheat'" (click)="selectCrop('wheat')">
-              <div class="crop-image-wrapper">
-                <img src="assets/photos/Wheat.jpg" alt="Blé" class="crop-image" (error)="handleImageError($event)">
-                <div class="crop-overlay">
-                  <span class="crop-name">{{ 'RENDEMENT.CROPS.WHEAT' | translate }}</span>
-                </div>
-              </div>
-              <div class="crop-info">
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 120-150 j</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.WHEAT_WATER' | translate }}</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.WHEAT_TEMP' | translate }}</p>
-              </div>
-            </div>
-            <div class="crop-card" [class.selected]="selectedCrop === 'maize'" (click)="selectCrop('maize')">
-              <div class="crop-image-wrapper">
-                <img src="assets/photos/Maize.jpg" alt="Maïs" class="crop-image" (error)="handleImageError($event)">
-                <div class="crop-overlay">
-                  <span class="crop-name">{{ 'RENDEMENT.CROPS.MAIZE' | translate }}</span>
-                </div>
-              </div>
-              <div class="crop-info">
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.GROWTH_PERIOD' | translate }}:</strong> 100-140 j</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.WATER_NEED' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.MAIZE_WATER' | translate }}</p>
-                <p><strong>{{ 'RENDEMENT.CROP_INFO.TEMP_RANGE' | translate }}:</strong> {{ 'RENDEMENT.CROP_INFO.MAIZE_TEMP' | translate }}</p>
-              </div>
-            </div>
-          </div>
-          <div class="error-message" *ngIf="cropError">{{ cropError }}</div>
-        </section>
+      <!-- Sélection de culture (identique à la démo) -->
+      <div class="crop-selection-card">
+        <h3><i class="fas fa-seedling"></i> {{ 'RENDEMENT.CROP_SELECTION.TITLE' | translate }}</h3>
+        <div class="crop-options">
+          <div class="crop-card" [class.selected]="selectedCrop === 'cotton'" (click)="selectCrop('cotton')"><img src="assets/photos/Cotton.jpg" alt="Coton"><span>Coton</span></div>
+          <div class="crop-card" [class.selected]="selectedCrop === 'rice'" (click)="selectCrop('rice')"><img src="assets/photos/Rice.jpg" alt="Riz"><span>Riz</span></div>
+          <div class="crop-card" [class.selected]="selectedCrop === 'barley'" (click)="selectCrop('barley')"><img src="assets/photos/Barley.jpg" alt="Orge"><span>Orge</span></div>
+          <div class="crop-card" [class.selected]="selectedCrop === 'soybean'" (click)="selectCrop('soybean')"><img src="assets/photos/Soybean.jpg" alt="Soja"><span>Soja</span></div>
+          <div class="crop-card" [class.selected]="selectedCrop === 'wheat'" (click)="selectCrop('wheat')"><img src="assets/photos/Wheat.jpg" alt="Blé"><span>Blé</span></div>
+          <div class="crop-card" [class.selected]="selectedCrop === 'maize'" (click)="selectCrop('maize')"><img src="assets/photos/Maize.jpg" alt="Maïs"><span>Maïs</span></div>
+        </div>
+        <div class="error-message" *ngIf="cropError">{{ cropError }}</div>
+      </div>
 
-        <!-- CARTES DE RÉSUMÉ -->
-        <div class="params-summary-cards" *ngIf="selectedCrop">
-          <div class="summary-grid">
-            <div class="summary-card">
-              <div class="card-icon"><ion-icon name="flask-outline"></ion-icon></div>
-              <div class="card-content">
-                <div class="card-label">{{ 'RENDEMENT.PARAMETERS.FERTILIZER' | translate }}</div>
-                <div class="card-value">{{ getTranslatedFertilizer(fertilizerUsed) }}</div>
-              </div>
-            </div>
-            <div class="summary-card">
-              <div class="card-icon"><ion-icon name="water-outline"></ion-icon></div>
-              <div class="card-content">
-                <div class="card-label">{{ 'RENDEMENT.PARAMETERS.IRRIGATION_TYPE' | translate }}</div>
-                <div class="card-value">{{ getTranslatedIrrigationType(irrigationType) }}</div>
-              </div>
-            </div>
-            <div class="summary-card">
-              <div class="card-icon"><ion-icon name="partly-sunny-outline"></ion-icon></div>
-              <div class="card-content">
-                <div class="card-label">{{ 'RENDEMENT.PARAMETERS.WEATHER_CONDITION' | translate }}</div>
-                <div class="card-value">{{ getTranslatedWeatherCondition(weatherCondition) }}</div>
-              </div>
-            </div>
-            <div class="summary-card">
-              <div class="card-icon"><ion-icon name="map-outline"></ion-icon></div>
-              <div class="card-content">
-                <div class="card-label">{{ 'RENDEMENT.PARAMETERS.REGION' | translate }}</div>
-                <div class="card-value">{{ getTranslatedRegion(region) }}</div>
-              </div>
-            </div>
-            <div class="summary-card">
-              <div class="card-icon"><ion-icon name="earth-outline"></ion-icon></div>
-              <div class="card-content">
-                <div class="card-label">{{ 'RENDEMENT.PARAMETERS.SOIL_TYPE' | translate }}</div>
-                <div class="card-value">{{ getTranslatedSoilType(soilType) }}</div>
-              </div>
-            </div>
-            <div class="summary-card">
-              <div class="card-icon"><ion-icon name="rainy-outline"></ion-icon></div>
-              <div class="card-content">
-                <div class="card-label">{{ 'RENDEMENT.PARAMETERS.RAINFALL' | translate }}</div>
-                <div class="card-value">{{ rainfall }} mm</div>
-              </div>
-            </div>
-            <div class="summary-card">
-              <div class="card-icon"><ion-icon name="thermometer-outline"></ion-icon></div>
-              <div class="card-content">
-                <div class="card-label">{{ 'RENDEMENT.PARAMETERS.TEMPERATURE' | translate }}</div>
-                <div class="card-value">{{ temperature }} °C</div>
-              </div>
-            </div>
-            <div class="summary-card">
-              <div class="card-icon"><ion-icon name="calendar-outline"></ion-icon></div>
-              <div class="card-content">
-                <div class="card-label">{{ 'RENDEMENT.PARAMETERS.DAYS_TO_HARVEST' | translate }}</div>
-                <div class="card-value">{{ daysToHarvest }} {{ 'RENDEMENT.HARVEST.DAYS' | translate }}</div>
-              </div>
-            </div>
-            <div class="summary-card">
-              <div class="card-icon"><ion-icon name="resize-outline"></ion-icon></div>
-              <div class="card-content">
-                <div class="card-label">{{ 'RENDEMENT.PARAMETERS.AREA' | translate }}</div>
-                <div class="card-value">{{ area }} ha</div>
-              </div>
-            </div>
+      <!-- Grille des paramètres (2 colonnes) -->
+      <div class="params-grid">
+        <!-- Colonne gauche -->
+        <div class="params-col">
+          <div class="param-card">
+            <h4><i class="fas fa-map-marker-alt"></i> Localisation</h4>
+            <div class="input-group"><label>Région</label><ion-select [(ngModel)]="region" interface="popover"><ion-select-option value="nord">Nord</ion-select-option><ion-select-option value="sud">Sud</ion-select-option><ion-select-option value="est">Est</ion-select-option><ion-select-option value="ouest">Ouest</ion-select-option></ion-select></div>
+          </div>
+          <div class="param-card">
+            <h4><i class="fas fa-tint"></i> Climat</h4>
+            <div class="input-group"><label>Précipitations (mm) : {{ rainfall }}</label><input type="range" min="100" max="1000" step="10" [(ngModel)]="rainfall" class="range-input"></div>
+          </div>
+          <div class="param-card">
+            <h4><i class="fas fa-flask"></i> Fertilisation</h4>
+            <div class="input-group"><label>Engrais utilisé</label><ion-select [(ngModel)]="fertilizerUsed" interface="popover"><ion-select-option value="oui">Oui</ion-select-option><ion-select-option value="non">Non</ion-select-option></ion-select></div>
+          </div>
+          <div class="param-card">
+            <h4><i class="fas fa-calendar-alt"></i> Récolte</h4>
+            <div class="input-group"><label>Jours avant récolte : {{ daysToHarvest }}</label><input type="range" min="60" max="150" step="1" [(ngModel)]="daysToHarvest" class="range-input"></div>
           </div>
         </div>
 
-        <!-- Grille de paramètres -->
-        <div class="grid-2-columns">
-          <section class="parameters-section">
-            <div class="parameter-inputs">
-              <div class="parameter-group">
-                <h3><ion-icon name="map-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.LOCATION' | translate }}</h3>
-                <div class="input-group">
-                  <label for="region">{{ 'RENDEMENT.PARAMETERS.REGION' | translate }}</label>
-                  <ion-select [(ngModel)]="region" interface="popover">
-                    <ion-select-option *ngFor="let opt of regionOptions" [value]="opt.value">
-                      {{ opt.label }}
-                    </ion-select-option>
-                  </ion-select>
-                </div>
-              </div>
-              <div class="parameter-group">
-                <h3><ion-icon name="earth-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.SOIL' | translate }}</h3>
-                <div class="input-group">
-                  <label for="soil-type">{{ 'RENDEMENT.PARAMETERS.SOIL_TYPE' | translate }}</label>
-                  <ion-select [(ngModel)]="soilType" interface="popover">
-                    <ion-select-option *ngFor="let opt of soilTypeOptions" [value]="opt.value">
-                      {{ opt.label }}
-                    </ion-select-option>
-                  </ion-select>
-                </div>
-              </div>
-              <div class="parameter-group">
-                <h3><ion-icon name="rainy-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.CLIMATE' | translate }}</h3>
-                <div class="input-group">
-                  <label for="rainfall">{{ 'RENDEMENT.PARAMETERS.RAINFALL' | translate }}</label>
-                  <div class="slider-container">
-                    <ion-range [(ngModel)]="rainfall" min="100" max="1000" step="10">
-                      <ion-label slot="start">100</ion-label>
-                      <ion-label slot="end">1000</ion-label>
-                    </ion-range>
-                    <span class="slider-value">{{ rainfall }} mm</span>
-                  </div>
-                </div>
-                <div class="input-group">
-                  <label for="temperature">{{ 'RENDEMENT.PARAMETERS.TEMPERATURE' | translate }}</label>
-                  <div class="slider-container">
-                    <ion-range [(ngModel)]="temperature" min="15" max="40" step="0.1">
-                      <ion-label slot="start">15</ion-label>
-                      <ion-label slot="end">40</ion-label>
-                    </ion-range>
-                    <span class="slider-value">{{ temperature }} °C</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section class="parameters-section">
-            <div class="parameter-inputs">
-              <div class="parameter-group">
-                <h3><ion-icon name="flask-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.FERTILIZER' | translate }}</h3>
-                <div class="input-group">
-                  <label for="fertilizer">{{ 'RENDEMENT.PARAMETERS.FERTILIZER_USED' | translate }}</label>
-                  <ion-select [(ngModel)]="fertilizerUsed" interface="popover">
-                    <ion-select-option *ngFor="let opt of fertilizerOptions" [value]="opt.value">
-                      {{ opt.label }}
-                    </ion-select-option>
-                  </ion-select>
-                </div>
-              </div>
-              <div class="parameter-group">
-                <h3><ion-icon name="water-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.IRRIGATION' | translate }}</h3>
-                <div class="input-group">
-                  <label for="irrigation-type">{{ 'RENDEMENT.PARAMETERS.IRRIGATION_TYPE' | translate }}</label>
-                  <ion-select [(ngModel)]="irrigationType" interface="popover">
-                    <ion-select-option *ngFor="let opt of irrigationTypeOptions" [value]="opt.value">
-                      {{ opt.label }}
-                    </ion-select-option>
-                  </ion-select>
-                </div>
-              </div>
-              <div class="parameter-group">
-                <h3><ion-icon name="partly-sunny-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.WEATHER' | translate }}</h3>
-                <div class="input-group">
-                  <label for="weather">{{ 'RENDEMENT.PARAMETERS.WEATHER_CONDITION' | translate }}</label>
-                  <ion-select [(ngModel)]="weatherCondition" interface="popover">
-                    <ion-select-option *ngFor="let opt of weatherOptions" [value]="opt.value">
-                      {{ opt.label }}
-                    </ion-select-option>
-                  </ion-select>
-                </div>
-              </div>
-              <div class="parameter-group">
-                <h3><ion-icon name="calendar-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.HARVEST' | translate }}</h3>
-                <div class="input-group">
-                  <label for="days-to-harvest">{{ 'RENDEMENT.PARAMETERS.DAYS_TO_HARVEST' | translate }}</label>
-                  <ion-input type="number" min="60" max="150" step="1" [(ngModel)]="daysToHarvest" (ionChange)="validateDaysToHarvest()"></ion-input>
-                  <small class="hint">{{ 'RENDEMENT.HARVEST.HINT_MIN' | translate }}: 60, {{ 'RENDEMENT.HARVEST.HINT_MAX' | translate }}: 150</small>
-                </div>
-              </div>
-              <div class="parameter-group">
-                <h3><ion-icon name="resize-outline"></ion-icon> {{ 'RENDEMENT.PARAMETERS.AREA' | translate }}</h3>
-                <div class="input-group">
-                  <label for="area">{{ 'RENDEMENT.PARAMETERS.AREA' | translate }}</label>
-                  <ion-input type="number" min="0.1" step="0.1" [(ngModel)]="area" (ionInput)="validateArea()"></ion-input>
-                  <div class="input-error" *ngIf="areaError">{{ areaError }}</div>
-                </div>
-              </div>
-            </div>
-            <ion-button color="primary" expand="block" size="large" (click)="predictYield()" [disabled]="isLoading">
-              <ion-icon slot="start" name="calculator-outline"></ion-icon>
-              {{ 'RENDEMENT.PREDICT_BUTTON' | translate }}
-            </ion-button>
-            <div class="loading-spinner" *ngIf="isLoading">
-              <ion-spinner name="crescent"></ion-spinner>
-              {{ 'RENDEMENT.CALCULATING' | translate }}
-            </div>
-          </section>
+        <!-- Colonne droite -->
+        <div class="params-col">
+          <div class="param-card">
+            <h4><i class="fas fa-globe-africa"></i> Sol</h4>
+            <div class="input-group"><label>Type de sol</label><ion-select [(ngModel)]="soilType" interface="popover"><ion-select-option value="argileux">Argileux</ion-select-option><ion-select-option value="sableux">Sableux</ion-select-option><ion-select-option value="limoneux">Limoneux</ion-select-option><ion-select-option value="limon">Limon</ion-select-option></ion-select></div>
+          </div>
+          <div class="param-card">
+            <div class="input-group"><label>Température (°C) : {{ temperature }}</label><input type="range" min="15" max="40" step="0.5" [(ngModel)]="temperature" class="range-input"></div>
+          </div>
+          <div class="param-card">
+            <h4><i class="fas fa-water"></i> Irrigation</h4>
+            <div class="input-group"><label>Irrigation</label><ion-select [(ngModel)]="irrigation" interface="popover"><ion-select-option [value]="true">Oui</ion-select-option><ion-select-option [value]="false">Non</ion-select-option></ion-select></div>
+          </div>
+          <div class="param-card">
+            <div class="input-group"><label>Superficie (ha) : {{ area }}</label><input type="number" step="0.1" min="0.1" [(ngModel)]="area" class="number-input" (input)="validateArea()"><div class="input-error" *ngIf="areaError">{{ areaError }}</div></div>
+          </div>
         </div>
+      </div>
 
-        <!-- Section Résultats -->
-        <section class="results-section" *ngIf="showResults">
-          <h2 class="section-title">{{ 'RENDEMENT.RESULTS.TITLE' | translate }}</h2>
-          <div class="result-card-enhanced">
-            <div class="result-header">
-              <div class="title-with-icon">
-                <ion-icon name="analytics-outline"></ion-icon>
-                <h3>{{ 'RENDEMENT.RESULTS.ESTIMATED_YIELD' | translate }}</h3>
-              </div>
-              <div class="confidence-badge" *ngIf="confidenceLevel">
-                <ion-icon name="shield-checkmark-outline"></ion-icon>
-                <span>{{ 'RENDEMENT.RESULTS.CONFIDENCE' | translate }}: {{ confidenceLevel }}%</span>
-              </div>
+      <!-- Bouton Prédire -->
+      <div class="predict-btn-wrapper">
+        <button class="predict-btn" (click)="predictYield()" [disabled]="isLoading">
+          <i class="fas" [ngClass]="isLoading ? 'fa-spinner fa-spin' : 'fa-calculator'"></i>
+          {{ isLoading ? 'Calcul en cours...' : 'Prédire le rendement' }}
+        </button>
+      </div>
+
+      <!-- Résultats (style identique à la démo) -->
+      <div *ngIf="showResults" class="results-card">
+        <div class="results-header">
+          <div class="title-badge"><i class="fas fa-chart-line"></i><h3>Rendement estimé</h3></div>
+          <div class="confidence-badge"><i class="fas fa-shield-alt"></i> Fiabilité: {{ confidenceLevel }}%</div>
+        </div>
+        <div class="yield-value">{{ currentPrediction?.yield | number:'1.0-0' }} <small>kg/ha</small></div>
+        <div class="total-yield">Rendement total : <strong>{{ getFormattedTotalYield() }}</strong></div>
+        <div class="progress-block">
+          <div class="progress-label">Potentiel <span>{{ yieldPercentage }}%</span></div>
+          <div class="progress-bar"><div class="progress-fill" [style.width.%]="yieldPercentage"></div></div>
+        </div>
+        <div class="analysis" *ngIf="explanationFactors">
+          <h4><i class="fas fa-info-circle"></i> Analyse des facteurs</h4>
+          <div class="factors-two-columns">
+            <div class="positive-factors" *ngIf="explanationFactors.positive.length">
+              <div class="factor-title"><i class="fas fa-check-circle"></i> Facteurs favorables</div>
+              <ul><li *ngFor="let f of explanationFactors.positive"><span>{{ f.text }}</span><span class="impact positive">+{{ f.impact }}%</span></li></ul>
             </div>
-            <div class="result-value-container">
-              <span class="result-value">{{ currentPrediction?.yield | number:'1.0-0' }}</span>
-              <span class="result-unit">{{ 'RENDEMENT.RESULTS.KG_PER_HA' | translate }}</span>
-            </div>
-            <div class="progress-container">
-              <div class="progress-label">
-                <span>{{ 'RENDEMENT.RESULTS.YIELD_VS_TARGET' | translate }}</span>
-                <span>{{ yieldPercentage }}%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" [style.width.%]="yieldPercentage"></div>
-              </div>
-            </div>
-            <div class="explanation-box" *ngIf="explanationFactors">
-              <h4><ion-icon name="information-circle-outline"></ion-icon> {{ 'RENDEMENT.RESULTS.FACTORS_ANALYSIS' | translate }}</h4>
-              <ul class="factors-list">
-                <li *ngFor="let factor of explanationFactors.positive" class="factor-positive">
-                  <ion-icon name="checkmark-circle"></ion-icon>
-                  <span class="factor-text">{{ factor.text }}</span>
-                  <span class="factor-impact">+{{ factor.impact }}%</span>
-                </li>
-                <li *ngFor="let factor of explanationFactors.negative" class="factor-negative">
-                  <ion-icon name="alert-circle"></ion-icon>
-                  <span class="factor-text">{{ factor.text }}</span>
-                  <span class="factor-impact">{{ factor.impact }}%</span>
-                </li>
-              </ul>
-              <div class="summary-box">
-                <ion-icon name="bulb-outline"></ion-icon>
-                <p class="summary-text">{{ explanationFactors.summary }}</p>
-              </div>
-            </div>
-            <div class="additional-metrics" *ngIf="currentPrediction">
-              <div class="metric-item">
-                <span class="metric-label">{{ 'RENDEMENT.RESULTS.TOTAL_YIELD' | translate }}</span>
-                <span class="metric-value">{{ getFormattedTotalYield() }}</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-label">{{ 'RENDEMENT.PARAMETERS.AREA' | translate }}</span>
-                <span class="metric-value">{{ area }} ha</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-label">{{ 'RENDEMENT.CROP_SELECTION.TITLE' | translate }}</span>
-                <span class="metric-value">{{ getTranslatedCropName(selectedCrop) }}</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-label">{{ 'RENDEMENT.PARAMETERS.SOIL_TYPE' | translate }}</span>
-                <span class="metric-value">{{ getTranslatedSoilType(soilType) }}</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-label">{{ 'RENDEMENT.PARAMETERS.IRRIGATION_TYPE' | translate }}</span>
-                <span class="metric-value">{{ getTranslatedIrrigationType(irrigationType) }}</span>
-              </div>
-              <div class="metric-item" *ngIf="region">
-                <span class="metric-label">{{ 'RENDEMENT.PARAMETERS.REGION' | translate }}</span>
-                <span class="metric-value">{{ getTranslatedRegion(region) }}</span>
-              </div>
-              <div class="metric-item" *ngIf="weatherCondition">
-                <span class="metric-label">{{ 'RENDEMENT.PARAMETERS.WEATHER_CONDITION' | translate }}</span>
-                <span class="metric-value">{{ getTranslatedWeatherCondition(weatherCondition) }}</span>
-              </div>
-              <div class="metric-item" *ngIf="fertilizerUsed">
-                <span class="metric-label">{{ 'RENDEMENT.PARAMETERS.FERTILIZER_USED' | translate }}</span>
-                <span class="metric-value">{{ getTranslatedFertilizer(fertilizerUsed) }}</span>
-              </div>
-            </div>
-            <div class="result-actions">
-              <ion-button color="primary" fill="outline" size="small" (click)="savePrediction()">
-                <ion-icon slot="start" name="bookmark-outline"></ion-icon>
-                {{ 'RENDEMENT.RESULTS.SAVE_PREDICTION' | translate }}
-              </ion-button>
-              <ion-button color="secondary" fill="outline" size="small" (click)="exportCsv()">
-                <ion-icon slot="start" name="download-outline"></ion-icon>
-                {{ 'RENDEMENT.RESULTS.EXPORT_CSV' | translate }}
-              </ion-button>
+            <div class="negative-factors" *ngIf="explanationFactors.negative.length">
+              <div class="factor-title"><i class="fas fa-exclamation-triangle"></i> Points d'amélioration</div>
+              <ul><li *ngFor="let f of explanationFactors.negative"><span>{{ f.text }}</span><span class="impact negative">{{ f.impact }}%</span></li></ul>
             </div>
           </div>
-        </section>
+          <div class="summary"><i class="fas fa-lightbulb"></i><p>{{ explanationFactors.summary }}</p></div>
+        </div>
+        <div class="action-buttons">
+          <button class="export-btn" (click)="exportCsv()"><i class="fas fa-download"></i> Exporter CSV</button>
+        </div>
       </div>
     </div>
   </div>
-
+    <!-- Footer -->
   <app-footer></app-footer>
+
   <app-chatbot-modal [isOpen]="chatbotOpen" [page]="'rendement'" (closeModal)="onChatbotClose()"></app-chatbot-modal>
 </div>

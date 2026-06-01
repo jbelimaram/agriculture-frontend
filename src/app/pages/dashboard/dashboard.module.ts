@@ -19,7 +19,8 @@ import { ChatbotModalModule } from '../../components/chatbot-modal/chatbot-modal
     TranslateModule,
     DashboardPageRoutingModule,
     SharedModule,
-    ChatbotModalModule
+    ChatbotModalModule,
+    TranslateModule
   ],
   declarations: [DashboardPage],
   providers: [DatePipe]

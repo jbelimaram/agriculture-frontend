@@ -1,5 +1,5 @@
 // src/app/pages/accueil/accueil.page.ts
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { TranslationService } from '../../services/translation.service';
 
 @Component({
@@ -10,6 +10,7 @@ import { TranslationService } from '../../services/translation.service';
 })
 export class AccueilPage {
   currentLang: string = 'fr';
+  mobileMenuOpen: boolean = false;
 
   constructor(
     private translationService: TranslationService
@@ -25,5 +26,21 @@ export class AccueilPage {
 
   getCurrentLang(): string {
     return this.currentLang;
+  }
+
+  toggleMobileMenu() {
+    this.mobileMenuOpen = !this.mobileMenuOpen;
+  }
+
+  closeMobileMenu() {
+    this.mobileMenuOpen = false;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.mobile-menu-btn') && !target.closest('.mobile-menu')) {
+      this.mobileMenuOpen = false;
+    }
   }
 }

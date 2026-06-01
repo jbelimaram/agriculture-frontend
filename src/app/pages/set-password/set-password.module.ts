@@ -3,20 +3,28 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 
-import { AuthModalComponent } from './auth-modal.component';
+import { SetPasswordPage } from './set-password.page';
+import { SharedModule } from '../../shared/shared.module';
+
+const routes: Routes = [
+  {
+    path: '',
+    component: SetPasswordPage
+  }
+];
 
 @NgModule({
-  declarations: [AuthModalComponent],
   imports: [
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
     TranslateModule,
-    RouterModule
+    SharedModule,
+    RouterModule.forChild(routes)
   ],
-  exports: [AuthModalComponent]
+  declarations: [SetPasswordPage]
 })
-export class AuthModalModule {}
+export class SetPasswordPageModule {}

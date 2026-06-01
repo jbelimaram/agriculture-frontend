@@ -1,38 +1,15 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { ToastController } from '@ionic/angular';
+import { ToastController, AlertController } from '@ionic/angular';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { TranslationService } from '../../services/translation.service';
 import { TranslateService } from '@ngx-translate/core';
-
-interface TopicImage {
-  id: number;
-  url: string;
-  caption?: string;
-}
-
-interface Topic {
-  id: number;
-  title: string;
-  excerpt: string;
-  fullContent: string;
-  category: 'irrigation' | 'diseases';
-  author: string;
-  replies: number;
-  views: number;
-  solved: boolean;
-  date: string;
-  images?: TopicImage[];
-}
-
-interface Reply {
-  id: number;
-  topicId: number;
-  author: string;
-  content: string;
-  date: string;
-  helpfulCount: number;
-}
+import { ForumService, Topic, Reply } from '../../services/forum.service';
+import { AuthService } from '../../services/auth.service';
+import { WeatherService, WeatherData } from '../../services/weather.service';
+import { NotificationService, Notification } from '../../services/notification.service';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-forum',
@@ -41,10 +18,29 @@ interface Reply {
   standalone: false
 })
 export class ForumPage implements OnInit {
-  // Langue courante
+  // ========== LANGUE ET AFFICHAGE ==========
   currentLang: string = 'fr';
+  currentYear: number = new Date().getFullYear();
+  activeRoute: string = 'forum';
+  displayName: string = '';
+  userEmail: string = '';
+  isAdmin: boolean = false;
 
-  // Variables d'état
+  // ========== DRAWERS ET NOTIFICATIONS ==========
+  navDrawerOpen: boolean = false;
+  notificationsPanelOpen: boolean = false;
+  notifications: Notification[] = [];
+  unreadNotifications: number = 0;
+
+  // ========== MÉTÉO ==========
+  weatherData: WeatherData | null = null;
+  weatherLoading: boolean = false;
+  weatherError: boolean = false;
+
+  // ========== CHATBOT ==========
+  chatbotOpen: boolean = false;
+
+  // ========== FORUM ==========
   searchTerm = '';
   currentCategory = 'all';
   currentSort = 'recent';
@@ -52,139 +48,53 @@ export class ForumPage implements OnInit {
   itemsPerPage = 5;
   totalPages = 1;
   
-  // Navigation
-  activeRoute = 'forum';
-  currentYear = new Date().getFullYear();
-  
-  // Modal nouveau sujet
+  // New topic modal
   showTopicModal = false;
   newTopic = {
     title: '',
-    category: '' as 'irrigation' | 'diseases' | '',
+    category: '' as 'irrigation' | 'diseases' | 'yield' | '',
     content: ''
   };
   selectedImages: File[] = [];
   imagePreviews: string[] = [];
+  uploadingImages = false;
 
-  // Modal détail sujet
+  // Topic detail modal
   showTopicDetailModal = false;
   selectedTopic: Topic | null = null;
   topicReplies: Reply[] = [];
   newReplyContent = '';
+  replyImages: File[] = [];
+  replyImagePreviews: string[] = [];
+  uploadingReplyImages = false;
 
-  // Modal image agrandie
+  // Image modal
   selectedImageUrl: string | null = null;
   selectedImageCaption: string | null = null;
 
-  // Données des sujets
-  topicsData: Topic[] = [
-    {
-      id: 1,
-      title: "FORUM.TOPICS_DATA.TOMATO_MILDEW.TITLE",
-      excerpt: "FORUM.TOPICS_DATA.TOMATO_MILDEW.EXCERPT",
-      fullContent: "FORUM.TOPICS_DATA.TOMATO_MILDEW.CONTENT",
-      category: "diseases",
-      author: "Karim Ben Salah",
-      replies: 8,
-      views: 145,
-      solved: true,
-      date: "2025-10-15",
-      images: [
-        { id: 1, url: 'assets/photos/tomate1.jpg' },
-        { id: 2, url: 'assets/photos/tomate2.jpg' }
-      ]
-    },
-    {
-      id: 2,
-      title: "FORUM.TOPICS_DATA.IRRIGATION_OPTIMIZATION.TITLE",
-      excerpt: "FORUM.TOPICS_DATA.IRRIGATION_OPTIMIZATION.EXCERPT",
-      fullContent: "FORUM.TOPICS_DATA.IRRIGATION_OPTIMIZATION.CONTENT",
-      category: "irrigation",
-      author: "Fatma Trabelsi",
-      replies: 12,
-      views: 210,
-      solved: false,
-      date: "2025-10-18",
-      images: [
-        { id: 3, url: 'assets/photos/irrigation1.jpg' }
-      ]
-    },
-    {
-      id: 3,
-      title: "FORUM.TOPICS_DATA.DRIP_AUTOMATION.TITLE",
-      excerpt: "FORUM.TOPICS_DATA.DRIP_AUTOMATION.EXCERPT",
-      fullContent: "FORUM.TOPICS_DATA.DRIP_AUTOMATION.CONTENT",
-      category: "irrigation",
-      author: "Tarek Gharbi",
-      replies: 15,
-      views: 180,
-      solved: false,
-      date: "2025-10-23"
-    },
-    {
-      id: 4,
-      title: "FORUM.TOPICS_DATA.CITRUS_PESTS.TITLE",
-      excerpt: "FORUM.TOPICS_DATA.CITRUS_PESTS.EXCERPT",
-      fullContent: "FORUM.TOPICS_DATA.CITRUS_PESTS.CONTENT",
-      category: "diseases",
-      author: "Leila Mabrouk",
-      replies: 10,
-      views: 156,
-      solved: true,
-      date: "2025-10-24",
-      images: [
-        { id: 4, url: 'assets/photos/agrumes1.jpg' },
-        { id: 5, url: 'assets/photos/agrumes2.jpg' }
-      ]
-    },
-    {
-      id: 5,
-      title: "FORUM.TOPICS_DATA.SPRINKLER_ISSUE.TITLE",
-      excerpt: "FORUM.TOPICS_DATA.SPRINKLER_ISSUE.EXCERPT",
-      fullContent: "FORUM.TOPICS_DATA.SPRINKLER_ISSUE.CONTENT",
-      category: "irrigation",
-      author: "Mohamed Ali",
-      replies: 6,
-      views: 98,
-      solved: false,
-      date: "2025-10-25"
-    },
-    {
-      id: 6,
-      title: "FORUM.TOPICS_DATA.VINE_FUNGUS.TITLE",
-      excerpt: "FORUM.TOPICS_DATA.VINE_FUNGUS.EXCERPT",
-      fullContent: "FORUM.TOPICS_DATA.VINE_FUNGUS.CONTENT",
-      category: "diseases",
-      author: "Sophie Martin",
-      replies: 15,
-      views: 189,
-      solved: false,
-      date: "2025-10-26",
-      images: [
-        { id: 6, url: 'assets/photos/vigne1.jpg' }
-      ]
-    }
-  ];
-
-  // Données des réponses
-  repliesData: Reply[] = [
-    { id: 1, topicId: 1, author: "Ahmed Expert", content: "FORUM.REPLIES_DATA.MILDEW_GARLIC", date: "2025-10-16", helpfulCount: 12 },
-    { id: 2, topicId: 1, author: "Fatima Agricultrice", content: "FORUM.REPLIES_DATA.MILDEW_MILK", date: "2025-10-17", helpfulCount: 8 },
-    { id: 3, topicId: 2, author: "Ingénieur Irrigation", content: "FORUM.REPLIES_DATA.DRIP_ADVICE", date: "2025-10-19", helpfulCount: 15 },
-    { id: 4, topicId: 2, author: "Technicien Agricole", content: "FORUM.REPLIES_DATA.MULCHING", date: "2025-10-20", helpfulCount: 10 },
-    { id: 5, topicId: 3, author: "Utilisateur IoT", content: "FORUM.REPLIES_DATA.IOT_EXPERIENCE", date: "2025-10-24", helpfulCount: 7 }
-  ];
-
-  // Données modifiables
+  // Data
+  allTopics: Topic[] = [];
   filteredTopics: Topic[] = [];
   paginatedTopics: Topic[] = [];
 
+  userTopics: Topic[] = [];
+  showUserTopics = false;
+
+  // Current user info
+  currentUserName: string | null = null;
+  currentUserEmail: string | null = null;
+
   constructor(
     private toastController: ToastController,
+    private alertController: AlertController,
     private router: Router,
     private translationService: TranslationService,
     private translate: TranslateService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private forumService: ForumService,
+    private authService: AuthService,
+    private weatherService: WeatherService,
+    private notificationService: NotificationService
   ) {
     this.currentLang = this.translationService.getCurrentLang();
     
@@ -197,11 +107,123 @@ export class ForumPage implements OnInit {
   }
 
   ngOnInit() {
-    this.filterTopics();
+    this.loadUserData();
+    this.loadWeather();
+    this.loadNotifications();
+    this.loadCurrentUser();
+    this.loadTopics();
     this.setActiveRouteFromUrl(this.router.url);
+    document.addEventListener('keydown', this.handleEscapeKey.bind(this));
   }
 
-  // ============ GESTION DE LA LANGUE ============
+  ngOnDestroy() {
+    document.removeEventListener('keydown', this.handleEscapeKey.bind(this));
+  }
+
+  // ========== GESTION UTILISATEUR ==========
+  private loadUserData() {
+    const user = this.authService.getCurrentUser();
+    if (user) {
+      this.displayName = user.username || user.name || 'Agriculteur';
+      this.userEmail = user.email;
+      this.isAdmin = user.role === 'admin';
+    }
+  }
+
+  loadCurrentUser() {
+    const user = this.authService.getCurrentUser();
+    if (user) {
+      this.currentUserName = user.name;
+      this.currentUserEmail = user.email;
+    }
+  }
+
+  isCurrentUserAuthor(topic: Topic | null): boolean {
+    if (!topic || !this.currentUserEmail) return false;
+    return topic.author_email === this.currentUserEmail;
+  }
+
+  // ========== MÉTÉO ==========
+  private loadWeather() {
+    this.weatherLoading = true;
+    this.weatherService.getWeatherFallback().subscribe({
+      next: (data) => {
+        this.weatherData = data;
+        this.weatherLoading = false;
+        this.weatherError = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.weatherError = true;
+        this.weatherLoading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  retryWeather() {
+    this.loadWeather();
+  }
+
+  // ========== NOTIFICATIONS ==========
+  private async loadNotifications() {
+    try {
+      this.notifications = await firstValueFrom(this.notificationService.getNotifications());
+      this.unreadNotifications = this.notifications.filter(n => !n.read).length;
+      this.cdr.detectChanges();
+    } catch (error) {
+      console.error('Erreur chargement notifications:', error);
+    }
+  }
+
+  async markNotificationAsRead(notificationId: string) {
+    try {
+      await firstValueFrom(this.notificationService.markAsRead(notificationId));
+      const notif = this.notifications.find(n => n.id === notificationId);
+      if (notif) notif.read = true;
+      this.unreadNotifications = this.notifications.filter(n => !n.read).length;
+      this.cdr.detectChanges();
+    } catch (error) {
+      console.error('Erreur:', error);
+    }
+  }
+
+  async markAllNotificationsAsRead() {
+    try {
+      await firstValueFrom(this.notificationService.markAllAsRead());
+      this.notifications.forEach(n => n.read = true);
+      this.unreadNotifications = 0;
+      this.cdr.detectChanges();
+    } catch (error) {
+      console.error('Erreur:', error);
+    }
+  }
+
+  // ========== DRAWERS ==========
+  toggleNavDrawer() {
+    this.navDrawerOpen = !this.navDrawerOpen;
+  }
+
+  closeNavDrawer() {
+    this.navDrawerOpen = false;
+  }
+
+  toggleNotificationsPanel() {
+    this.notificationsPanelOpen = !this.notificationsPanelOpen;
+  }
+
+  closeNotificationsPanel() {
+    this.notificationsPanelOpen = false;
+  }
+
+  handleEscapeKey(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      if (this.navDrawerOpen) this.closeNavDrawer();
+      if (this.notificationsPanelOpen) this.closeNotificationsPanel();
+    }
+  }
+
+  // ========== LANGUE ==========
   changeLanguage(lang: string): void {
     this.translationService.switchLanguage(lang);
     this.currentLang = lang;
@@ -212,127 +234,87 @@ export class ForumPage implements OnInit {
     return this.currentLang;
   }
 
-  // ============ GESTION DES ERREURS D'IMAGES ============
-  onImageError(event: any, name: string) {
-    console.log(`Image non trouvée pour ${name}, utilisation du fallback`);
-    const img = event.target as HTMLImageElement;
-    img.src = `https://ui-avatars.com/api/?name=${name}&background=4CAF50&color=fff&size=128`;
+  // ========== CHATBOT ==========
+  toggleChatbot(): void {
+    this.chatbotOpen = !this.chatbotOpen;
   }
 
-  // ============ MÉTHODES POUR OBTENIR LES TRADUCTIONS ============
-  getTopicTitle(topicId: number | undefined): string {
-    if (!topicId) return '';
-    const topic = this.topicsData.find(t => t.id === topicId);
-    return topic ? topic.title : '';
+  onChatbotClose(): void {
+    this.chatbotOpen = false;
   }
 
-  getTopicExcerpt(topicId: number | undefined): string {
-    if (!topicId) return '';
-    const topic = this.topicsData.find(t => t.id === topicId);
-    return topic ? topic.excerpt : '';
-  }
-
-  getTopicFullContent(topicId: number | undefined): string {
-    if (!topicId) return '';
-    const topic = this.topicsData.find(t => t.id === topicId);
-    return topic ? topic.fullContent : '';
-  }
-
-  getReplyContent(replyId: number): string {
-    const reply = this.repliesData.find(r => r.id === replyId);
-    return reply ? reply.content : '';
-  }
-
-  getCategoryName(category: string | undefined): string {
-    if (!category) return 'FORUM.CATEGORIES.ALL';
-    
-    const categories: { [key: string]: string } = {
-      'irrigation': 'FORUM.CATEGORIES.IRRIGATION',
-      'diseases': 'FORUM.CATEGORIES.DISEASES'
-    };
-    return categories[category] || 'FORUM.CATEGORIES.ALL';
-  }
-
-  // Navigation
-  setActiveRoute(route: string) {
-    this.activeRoute = route;
-  }
-
+  // ========== NAVIGATION ==========
   setActiveRouteFromUrl(url: string) {
-    if (url.includes('/dashboard')) {
-      this.activeRoute = 'dashboard';
-    } else if (url.includes('/irrigation')) {
-      this.activeRoute = 'irrigation';
-    } else if (url.includes('/diseases')) {
-      this.activeRoute = 'maladies';
-    } else if (url.includes('/forum')) {
-      this.activeRoute = 'forum';
-    } else if (url.includes('/history')) {
-      this.activeRoute = 'history';
-    } else if (url.includes('/rendement')) {
-      this.activeRoute = 'rendement';
+    if (url.includes('/dashboard')) this.activeRoute = 'dashboard';
+    else if (url.includes('/irrigation')) this.activeRoute = 'irrigation';
+    else if (url.includes('/diseases')) this.activeRoute = 'maladies';
+    else if (url.includes('/forum')) this.activeRoute = 'forum';
+    else if (url.includes('/history')) this.activeRoute = 'history';
+    else if (url.includes('/rendement')) this.activeRoute = 'rendement';
+  }
+
+  // ========== FORUM ==========
+  async loadTopics() {
+    try {
+      const topics = await firstValueFrom(this.forumService.getTopics(this.currentCategory, this.currentSort));
+      this.allTopics = topics;
+      this.filterTopics();
+    } catch (error) {
+      console.error('Erreur chargement sujets:', error);
+      this.showNotification('FORUM.NOTIFICATIONS.LOAD_ERROR', 'error');
     }
   }
 
-  // Recherche
+  async loadMyTopics() {
+    try {
+      const topics = await firstValueFrom(this.forumService.getMyTopics());
+      this.userTopics = topics;
+    } catch (error) {
+      console.error('Erreur chargement mes sujets:', error);
+      this.showNotification('FORUM.NOTIFICATIONS.LOAD_ERROR', 'error');
+    }
+  }
+
+  getCategoryName(category: string): string {
+    const categories: { [key: string]: string } = {
+      'irrigation': 'FORUM.CATEGORIES.IRRIGATION',
+      'diseases': 'FORUM.CATEGORIES.DISEASES',
+      'yield': 'FORUM.CATEGORIES.YIELD'
+    };
+    return this.translate.instant(categories[category] || 'FORUM.CATEGORIES.ALL');
+  }
+
   onSearch() {
     this.currentPageNum = 1;
     this.filterTopics();
   }
 
-  // Filtrage des sujets
   filterTopics() {
-    if (this.currentCategory === 'all') {
-      this.filteredTopics = [...this.topicsData];
-    } else {
-      this.filteredTopics = this.topicsData.filter(topic => 
-        topic.category === this.currentCategory
+    let filtered = [...this.allTopics];
+    if (this.searchTerm.trim() !== '') {
+      const term = this.searchTerm.toLowerCase().trim();
+      filtered = filtered.filter(topic =>
+        topic.title.toLowerCase().includes(term) ||
+        topic.excerpt.toLowerCase().includes(term)
       );
     }
-
-    if (this.searchTerm.trim() !== '') {
-      const searchLower = this.searchTerm.toLowerCase().trim();
-      this.filteredTopics = this.filteredTopics.filter(topic => {
-        const title = this.translate.instant(topic.title).toLowerCase();
-        const excerpt = this.translate.instant(topic.excerpt).toLowerCase();
-        return title.includes(searchLower) || excerpt.includes(searchLower);
-      });
-    }
-
-    this.applySort();
+    this.filteredTopics = filtered;
     this.updatePagination();
   }
 
   changeCategory(category: string) {
     this.currentCategory = category;
+    this.showUserTopics = false;
     this.currentPageNum = 1;
-    this.filterTopics();
+    this.loadTopics();
   }
 
-  // Tri
   onSortChange() {
-    this.applySort();
-    this.updatePagination();
-  }
-
-  applySort() {
-    switch(this.currentSort) {
-      case 'recent':
-        this.filteredTopics.sort((a, b) => 
-          new Date(b.date).getTime() - new Date(a.date).getTime()
-        );
-        break;
-      case 'popular':
-        this.filteredTopics.sort((a, b) => b.views - a.views);
-        break;
-      case 'unsolved':
-        this.filteredTopics = this.filteredTopics.filter(topic => !topic.solved)
-          .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-        break;
+    if (!this.showUserTopics) {
+      this.loadTopics();
     }
   }
 
-  // Pagination
   updatePagination() {
     this.totalPages = Math.max(1, Math.ceil(this.filteredTopics.length / this.itemsPerPage));
     const startIndex = (this.currentPageNum - 1) * this.itemsPerPage;
@@ -354,36 +336,40 @@ export class ForumPage implements OnInit {
     }
   }
 
-  // Gestion des images
-  onImageSelect(event: any) {
-    const files = event.target.files;
+  onTopicImagesSelected(event: any) {
+    const files: FileList = event.target.files;
     if (files) {
-      this.selectedImages = Array.from(files);
-      this.generateImagePreviews();
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (file.type.startsWith('image/')) {
+          this.selectedImages.push(file);
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            this.imagePreviews.push(e.target?.result as string);
+            this.cdr.detectChanges();
+          };
+          reader.readAsDataURL(file);
+        }
+      }
     }
   }
 
-  generateImagePreviews() {
-    this.imagePreviews = [];
-    this.selectedImages.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        this.imagePreviews.push(e.target.result);
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  removeImage(index: number) {
+  removeTopicImage(index: number) {
     this.selectedImages.splice(index, 1);
     this.imagePreviews.splice(index, 1);
   }
 
-  // Modal nouveau sujet
+  async uploadImages(files: File[]): Promise<string[]> {
+    const uploadPromises = files.map(file => firstValueFrom(this.forumService.uploadImage(file)));
+    const results = await Promise.all(uploadPromises);
+    return results.map(r => r.url);
+  }
+
   openNewTopicModal() {
     this.showTopicModal = true;
     this.selectedImages = [];
     this.imagePreviews = [];
+    this.newTopic = { title: '', category: '', content: '' };
   }
 
   closeNewTopicModal() {
@@ -392,11 +378,7 @@ export class ForumPage implements OnInit {
   }
 
   resetNewTopic() {
-    this.newTopic = {
-      title: '',
-      category: '',
-      content: ''
-    };
+    this.newTopic = { title: '', category: '', content: '' };
     this.selectedImages = [];
     this.imagePreviews = [];
   }
@@ -415,65 +397,97 @@ export class ForumPage implements OnInit {
       return;
     }
 
-    const topicImages: TopicImage[] = [];
+    this.uploadingImages = true;
+    let imageUrls: string[] = [];
     if (this.selectedImages.length > 0) {
-      this.selectedImages.forEach((file, index) => {
-        const imageUrl = URL.createObjectURL(file);
-        topicImages.push({
-          id: index + 1,
-          url: imageUrl,
-          caption: `Image ${index + 1}`
-        });
-      });
+      try {
+        imageUrls = await this.uploadImages(this.selectedImages);
+      } catch (error) {
+        console.error('Erreur upload images:', error);
+        await this.showNotification('FORUM.NOTIFICATIONS.IMAGE_UPLOAD_ERROR', 'error');
+        this.uploadingImages = false;
+        return;
+      }
     }
 
-    const newTopicId = this.topicsData.length + 1;
-    const newTopic: Topic = {
-      id: newTopicId,
+    const payload = {
       title: this.newTopic.title,
-      excerpt: this.newTopic.content.substring(0, 100) + (this.newTopic.content.length > 100 ? '...' : ''),
+      category: this.newTopic.category,
       fullContent: this.newTopic.content,
-      category: this.newTopic.category as 'irrigation' | 'diseases',
-      author: "Vous",
-      replies: 0,
-      views: 0,
-      solved: false,
-      date: new Date().toISOString().split('T')[0],
-      images: topicImages.length > 0 ? topicImages : undefined
+      images: imageUrls
     };
 
-    this.topicsData.unshift(newTopic);
-    this.resetNewTopic();
-    this.closeNewTopicModal();
-
-    this.currentCategory = 'all';
-    this.searchTerm = '';
-    this.currentPageNum = 1;
-    this.filterTopics();
-
-    await this.showNotification('FORUM.NOTIFICATIONS.TOPIC_CREATED', 'success');
-  }
-
-  // Modal détail sujet
-  openTopicDetail(topic: Topic) {
-    this.selectedTopic = { ...topic };
-    this.topicReplies = this.repliesData.filter(reply => reply.topicId === topic.id);
-    this.newReplyContent = '';
-    this.showTopicDetailModal = true;
-    
-    const topicIndex = this.topicsData.findIndex(t => t.id === topic.id);
-    if (topicIndex !== -1) {
-      this.topicsData[topicIndex].views++;
-      this.filterTopics();
+    try {
+      await firstValueFrom(this.forumService.createTopic(payload));
+      await this.loadTopics();
+      if (this.showUserTopics) {
+        await this.loadMyTopics();
+      }
+      this.closeNewTopicModal();
+      await this.showNotification('FORUM.NOTIFICATIONS.TOPIC_CREATED', 'success');
+    } catch (error) {
+      console.error('Erreur création sujet:', error);
+      await this.showNotification('FORUM.NOTIFICATIONS.CREATE_ERROR', 'error');
+    } finally {
+      this.uploadingImages = false;
     }
   }
+
+  // forum.page.ts - Dans openTopicDetail, après avoir chargé les réponses
+async openTopicDetail(topic: Topic) {
+  try {
+    const fullTopic = await firstValueFrom(this.forumService.getTopic(topic.id));
+    this.selectedTopic = fullTopic;
+    const replies = await firstValueFrom(this.forumService.getReplies(topic.id));
+    
+    // ⭐ Marquer les réponses déjà likées par l'utilisateur actuel
+    const currentUserEmail = this.authService.getCurrentUser()?.email;
+    this.topicReplies = replies.map(reply => ({
+      ...reply,
+      userHasMarkedHelpful: reply.helpful_users?.includes(currentUserEmail) || false
+    }));
+    
+    this.newReplyContent = '';
+    this.replyImages = [];
+    this.replyImagePreviews = [];
+    this.showTopicDetailModal = true;
+  } catch (error) {
+    console.error('Erreur chargement sujet:', error);
+    this.showNotification('FORUM.NOTIFICATIONS.LOAD_ERROR', 'error');
+  }
+}
 
   closeTopicDetail() {
     this.showTopicDetailModal = false;
     this.selectedTopic = null;
     this.topicReplies = [];
     this.newReplyContent = '';
+    this.replyImages = [];
+    this.replyImagePreviews = [];
     this.closeImageModal();
+  }
+
+  onReplyImagesSelected(event: any) {
+    const files: FileList = event.target.files;
+    if (files) {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (file.type.startsWith('image/')) {
+          this.replyImages.push(file);
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            this.replyImagePreviews.push(e.target?.result as string);
+            this.cdr.detectChanges();
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    }
+  }
+
+  removeReplyImage(index: number) {
+    this.replyImages.splice(index, 1);
+    this.replyImagePreviews.splice(index, 1);
   }
 
   async addReply() {
@@ -482,44 +496,134 @@ export class ForumPage implements OnInit {
       return;
     }
 
-    const newReply: Reply = {
-      id: this.repliesData.length + 1,
-      topicId: this.selectedTopic.id,
-      author: "Vous",
-      content: this.newReplyContent,
-      date: new Date().toISOString().split('T')[0],
-      helpfulCount: 0
-    };
-
-    this.repliesData.push(newReply);
-    this.topicReplies.push(newReply);
-    
-    const topicIndex = this.topicsData.findIndex(t => t.id === this.selectedTopic!.id);
-    if (topicIndex !== -1) {
-      this.topicsData[topicIndex].replies++;
-    }
-    
-    this.newReplyContent = '';
-    this.filterTopics();
-    
-    await this.showNotification('FORUM.NOTIFICATIONS.REPLY_ADDED', 'success');
-  }
-
-  markHelpful(replyId: number) {
-    const replyIndex = this.repliesData.findIndex(r => r.id === replyId);
-    if (replyIndex !== -1) {
-      this.repliesData[replyIndex].helpfulCount++;
-      
-      const displayedReplyIndex = this.topicReplies.findIndex(r => r.id === replyId);
-      if (displayedReplyIndex !== -1) {
-        this.topicReplies[displayedReplyIndex].helpfulCount++;
+    this.uploadingReplyImages = true;
+    let imageUrls: string[] = [];
+    if (this.replyImages.length > 0) {
+      try {
+        imageUrls = await this.uploadImages(this.replyImages);
+      } catch (error) {
+        console.error('Erreur upload images réponse:', error);
+        await this.showNotification('FORUM.NOTIFICATIONS.IMAGE_UPLOAD_ERROR', 'error');
+        this.uploadingReplyImages = false;
+        return;
       }
-      
-      this.showNotification('FORUM.NOTIFICATIONS.FEEDBACK_THANKS', 'info');
+    }
+
+    try {
+      await firstValueFrom(this.forumService.addReply(this.selectedTopic.id, this.newReplyContent, imageUrls));
+      const replies = await firstValueFrom(this.forumService.getReplies(this.selectedTopic.id));
+      this.topicReplies = replies;
+      this.newReplyContent = '';
+      this.replyImages = [];
+      this.replyImagePreviews = [];
+      const idx = this.allTopics.findIndex(t => t.id === this.selectedTopic!.id);
+      if (idx !== -1) {
+        this.allTopics[idx].replies++;
+        this.filterTopics();
+      }
+      await this.showNotification('FORUM.NOTIFICATIONS.REPLY_ADDED', 'success');
+    } catch (error) {
+      console.error('Erreur ajout réponse:', error);
+      await this.showNotification('FORUM.NOTIFICATIONS.REPLY_ERROR', 'error');
+    } finally {
+      this.uploadingReplyImages = false;
     }
   }
 
-  // Gestion des images agrandies
+  // forum.page.ts - Modifier la méthode markHelpful
+async markHelpful(replyId: string) {
+  try {
+    await firstValueFrom(this.forumService.markHelpful(replyId));
+    
+    // Mettre à jour l'affichage local
+    const reply = this.topicReplies.find(r => r.id === replyId);
+    if (reply) {
+      reply.helpfulCount++;
+      // Optionnel : désactiver le bouton pour ce reply
+      // reply.userHasMarkedHelpful = true;
+    }
+    
+    await this.showNotification('Merci ! Votre feedback a été enregistré.', 'success');
+  } catch (error: any) {
+    console.error('Erreur marque utile:', error);
+    const errorMessage = error.error?.detail || 'Vous avez déjà marqué cette réponse comme utile.';
+    this.showNotification(errorMessage, 'error');
+  }
+}
+
+  // Remplacer la méthode reportTopic existante par celle-ci
+async reportTopic(topicId: string | undefined) {
+  if (!topicId) return;
+  
+  if (this.selectedTopic && this.isCurrentUserAuthor(this.selectedTopic)) {
+    await this.showNotification('FORUM.NOTIFICATIONS.CANNOT_REPORT_OWN', 'error');
+    return;
+  }
+  
+  try {
+    await firstValueFrom(this.forumService.reportTopic(topicId));
+    this.showNotification('FORUM.NOTIFICATIONS.REPORT_SUCCESS', 'success');
+    
+    // Optionnel : fermer le modal après signalement
+    // this.closeTopicDetail();
+  } catch (error: any) {
+    console.error('Erreur signalement:', error);
+    const errorMessage = error.error?.detail || 'FORUM.NOTIFICATIONS.REPORT_ERROR';
+    this.showNotification(errorMessage, 'error');
+  }
+}
+
+  async deleteTopic(topic: Topic, event?: Event) {
+    if (event) {
+      event.stopPropagation();
+    }
+
+    const confirm = await this.showConfirmDialog(
+      'Supprimer le sujet',
+      `Voulez-vous vraiment supprimer "${topic.title}" ? Cette action est irréversible.`
+    );
+    if (!confirm) return;
+
+    try {
+      await firstValueFrom(this.forumService.deleteTopic(topic.id));
+      await this.showNotification('Sujet supprimé avec succès', 'success');
+
+      if (this.showUserTopics) {
+        await this.loadMyTopics();
+      } else {
+        await this.loadTopics();
+      }
+
+      if (this.selectedTopic?.id === topic.id) {
+        this.closeTopicDetail();
+      }
+    } catch (error) {
+      console.error('Erreur suppression:', error);
+      this.showNotification('Erreur lors de la suppression', 'error');
+    }
+  }
+
+  async showConfirmDialog(header: string, message: string): Promise<boolean> {
+    return new Promise(async (resolve) => {
+      const alert = await this.alertController.create({
+        header,
+        message,
+        buttons: [
+          {
+            text: 'Annuler',
+            role: 'cancel',
+            handler: () => resolve(false)
+          },
+          {
+            text: 'Supprimer',
+            handler: () => resolve(true)
+          }
+        ]
+      });
+      await alert.present();
+    });
+  }
+
   openImageModal(imageUrl: string, caption?: string) {
     this.selectedImageUrl = imageUrl;
     this.selectedImageCaption = caption || null;
@@ -530,26 +634,44 @@ export class ForumPage implements OnInit {
     this.selectedImageCaption = null;
   }
 
-  // Utilitaires
   async showNotification(key: string, type: 'success' | 'error' | 'warning' | 'info' = 'success') {
     const message = this.translate.instant(key);
-    
     const toast = await this.toastController.create({
-      message: message,
+      message,
       duration: 3000,
       position: 'top',
-      color: type === 'success' ? 'success' : 
-             type === 'error' ? 'danger' : 
-             type === 'warning' ? 'warning' : 'primary'
+      color: type === 'success' ? 'success' : type === 'error' ? 'danger' : type === 'warning' ? 'warning' : 'primary'
     });
     await toast.present();
   }
 
   logout() {
-    this.showNotification('FORUM.NOTIFICATIONS.LOGOUT', 'info');
-    setTimeout(() => {
-      localStorage.removeItem('isAuthenticated');
-      this.router.navigate(['/login']);
-    }, 1500);
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  }
+
+  // Ajoutez cette méthode pour le drag & drop des images
+onImageDrop(event: DragEvent) {
+  event.preventDefault();
+  const files = event.dataTransfer?.files;
+  if (files) {
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      if (file.type.startsWith('image/')) {
+        this.selectedImages.push(file);
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          this.imagePreviews.push(e.target?.result as string);
+          this.cdr.detectChanges();
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  }
+}
+
+  onImageError(event: any, name: string) {
+    const img = event.target as HTMLImageElement;
+    img.src = `https://ui-avatars.com/api/?name=${name}&background=4CAF50&color=fff&size=128`;
   }
 }

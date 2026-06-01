@@ -1,38 +1,14 @@
 {
-  "RESET_PASSWORD": {
-    "TITLE": "إعادة تعيين كلمة المرور",
-    "INSTRUCTION": "أدخل كلمة المرور الجديدة الخاصة بك.",
-    "NEW_PASSWORD": "كلمة المرور الجديدة",
-    "CONFIRM_PASSWORD": "تأكيد كلمة المرور",
-    "SUBMIT": "إعادة تعيين",
-    "INVALID_TOKEN": "رابط إعادة التعيين غير صالح أو انتهت صلاحيته.",
-    "SUCCESS": "تم تحديث كلمة المرور بنجاح.",
-    "ERROR": "حدث خطأ. يرجى المحاولة مرة أخرى.",
-    "SENDING": "جاري الإرسال...",
-    "UPDATING": "جاري التحديث...",
-    "EMAIL_SENT": "إذا كان هذا البريد الإلكتروني موجودًا، فقد تم إرسال رابط إعادة التعيين إلى {{email}}.",
-    "ERRORS": {
-      "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
-      "PASSWORD_MINLENGTH": "6 أحرف على الأقل",
-      "CONFIRM_PASSWORD_REQUIRED": "تأكيد كلمة المرور مطلوب",
-      "PASSWORD_MISMATCH": "كلمتا المرور غير متطابقتين"
-    }
-  },
-
-  "FORGOT_PASSWORD": {
-    "TITLE": "نسيت كلمة المرور",
-    "INSTRUCTION": "أدخل بريدك الإلكتروني لاستلام رابط إعادة التعيين.",
-    "SEND": "إرسال الرابط",
-    "SENT_TITLE": "تم إرسال البريد الإلكتروني!",
-    "SENT_MESSAGE": "إذا كان البريد الإلكتروني {{email}} موجودًا في قاعدة بياناتنا، فقد تم إرسال رابط إعادة التعيين.",
-    "ERROR": "حدث خطأ. يرجى المحاولة مرة أخرى."
-  },
-
   "COMMON": {
-    "YES": "نعم",
-    "NO": "لا",
+    "CLOSE": "إغلاق",
+    "BACK_TO_HOME": "العودة إلى الصفحة الرئيسية",
     "REDIRECTING": "جاري إعادة التوجيه...",
+    "YES": "نعم",
+    "DELETE": "حذف",
+    "CONFIRM_DELETE": "هل أنت متأكد من حذف هذا العنصر؟",
+    "NO": "لا",
     "OR": "أو",
+    "BACK_TO_LOGIN": "العودة إلى تسجيل الدخول",
     "DEMO": "تجريبي",
     "LOGIN": "تسجيل الدخول",
     "REGISTER": "اشتراك",
@@ -43,31 +19,32 @@
     "PRIVACY": "خصوصية",
     "TERMS": "شروط الاستخدام",
     "OK": "موافق",
-    "CLOSE": "إغلاق",
     "ACTIVATED": "نشط",
     "DEACTIVATED": "متوقف",
     "WARNING": "تحذير",
     "ERROR": "خطأ",
     "LOGOUT": "تسجيل الخروج",
     "DETAILS": "تفاصيل",
+    "EDIT": "تعديل",
+    "DELETE_ALL": "حذف السجل بالكامل",
+    "VIEW": "استشارة",
     "CANCEL": "إلغاء",
-    "BACK_TO_HOME": "العودة إلى الرئيسية",
-    "BACK_TO_LOGIN": "العودة إلى تسجيل الدخول"
+    "SAVE": "حفظ",
+    "SUSPEND": "تعليق",
+    "ACTIVATE": "تفعيل"
   },
-
   "HEADER": {
     "LOGO": "Agri{{accent}}",
     "LOGO_ACCENT": "تونس"
   },
-
   "HERO": {
     "TITLE": "الزراعة <span class=\"accent-text\">الذكية</span>",
     "SUBTITLE": "حسن الري وزد إنتاجيتك باستخدام الذكاء الاصطناعي",
     "SOIL_MOISTURE": "رطوبة التربة",
     "TEMPERATURE": "درجة الحرارة",
+    "LUMINOSITY": "شدة الضوء",
     "PLANT_HEALTH": "صحة النباتات"
   },
-
   "FEATURES": {
     "TITLE": "لماذا تختارنا؟",
     "SUBTITLE": "حل متكامل لمزرعتك",
@@ -84,11 +61,11 @@
       "DESC": "زد إنتاجك بتوقعات دقيقة"
     },
     "DISEASE": {
-      "TITLE": "كشف الأمراض",
+      "TITLE": "صحة النبات",
+    "SUBTITLE": "كشف وتشخيص أمراض محاصيلك",
       "DESC": "اكتشف الأمراض قبل انتشارها"
     }
   },
-
   "ADVANTAGES": {
     "TITLE": "مميزاتنا",
     "SUBTITLE": "ما يميزنا عن الآخرين",
@@ -109,14 +86,12 @@
       "DESC": "ميزات جديدة بدون تكلفة"
     }
   },
-
   "CTA": {
     "TITLE": "مستعد للبدء؟",
     "SUBTITLE": "انضم مجانًا إلى مجتمع AgriTunisie",
     "TRY_DEMO": "جرب النسخة التجريبية",
     "REGISTER": "اشتراك"
   },
-
   "FOOTER": {
     "COPYRIGHT": "© 2026 AgriTunisie",
     "CONTACT_EMAIL": "contact@agritunisie.tn",
@@ -127,7 +102,6 @@
     "CONTACT": "اتصال",
     "RIGHTS": "جميع الحقوق محفوظة"
   },
-
   "DEMO": {
     "TABS": {
       "IRRIGATION": "الري",
@@ -136,13 +110,17 @@
     },
     "IRRIGATION": {
       "TITLE": "الري الذكي",
+      "SUBTITLE": "إدارة ري محاصيلك باستخدام الذكاء الاصطناعي",
       "SELECT_PLOT": "اختر قطعة أرض",
       "AI_DECISION": "قرار الذكاء الاصطناعي",
       "ACTIVE": "الري نشط",
       "INACTIVE": "الري متوقف",
       "CONFIDENCE": "الثقة",
       "SOIL_MOISTURE": "رطوبة التربة",
-      "TEMPERATURE": "درجة الحرارة"
+      "TEMPERATURE": "درجة الحرارة",
+      "CHART": {
+        "HOUR": "الساعة"
+      }
     },
     "HEALTH": {
       "TITLE": "صحة النباتات",
@@ -165,6 +143,7 @@
         "SPINACH": "سبانخ",
         "LETTUCE": "خس",
         "TOMATO": "طماطم",
+        "ORANGE": "برتقال",
         "OLIVE": "زيتون",
         "POTATO": "بطاطس"
       },
@@ -180,8 +159,10 @@
       "TREATMENT": "العلاج"
     }
   },
-
   "DASHBOARD": {
+    "MAP": {
+      "TITLE": "موقع المزرعة"
+    },
     "WELCOME": "مرحباً، {{name}} 👋",
     "LOGOUT": "تسجيل الخروج",
     "FARM_INFO": {
@@ -229,7 +210,9 @@
       "IDEAL": "مثالي",
       "TOO_WET": "رطب جداً",
       "THRESHOLD": "الحد الأدنى",
-      "OPTIMAL": "أمثل"
+      "OPTIMAL": "أمثل",
+      "LIGHT_INTENSITY" : "شدة الضوء"
+
     },
     "IRRIGATION": {
       "TITLE": "الري الذكي",
@@ -303,9 +286,73 @@
     "NO_FARM": "لم يتم تكوين ضيعة بعد",
     "SETUP_FARM": "تكوين الضيعة"
   },
-
+  "ADMIN": {
+    "DASHBOARD": {
+      "USERS": "المستخدمين",
+      "PARCELLES": "القطع",
+      "FORUM_TOPICS": "مواضيع المنتدى",
+      "DISEASES": "الأمراض",
+      "RECENT_USERS": "آخر المسجلين"
+    },
+    "TABLE": {
+      "NAME": "الاسم",
+      "EMAIL": "البريد الإلكتروني",
+      "DATE": "التاريخ",
+      "STATUS": "الحالة",
+      "ROLE": "الدور",
+      "PARCELLES": "القطع",
+      "ACTIONS": "الإجراءات",
+      "TITLE": "العنوان",
+      "AUTHOR": "المؤلف",
+      "REPLIES": "الردود"
+    },
+    "USERS": {
+      "TITLE": "إدارة المستخدمين",
+      "ADD": "مستخدم جديد",
+      "SEARCH_PLACEHOLDER": "البحث عن مستخدم...",
+      "NO_RESULTS": "لم يتم العثور على مستخدمين"
+    },
+    "DISEASES": {
+      "SUBTITLE": "كشف وتشخيص أمراض محاصيلك",
+      "TITLE": "قاعدة الأمراض",
+      "ADD": "إضافة مرض",
+      "SEARCH_PLACEHOLDER": "البحث عن مرض...",
+      "NO_RESULTS": "لم يتم العثور على أمراض"
+    },
+    "FORUM": {
+    "TITLE": "منتدى النقاش",
+    "SUBTITLE": "شارك تجاربك ونصائحك مع المجتمع",
+    "WELCOME": {
+      "TITLE": "منتدى النقاش",
+      "SUBTITLE": "شارك تجاربك ونصائحك مع المجتمع"
+    },
+      "REPORTED_TOPICS": "المواضيع المبلغ عنها",
+      "REPORTS_COUNT": "تبليغات",
+      "BY": "بواسطة",
+      "APPROVE": "موافقة",
+      "NO_REPORTS": "لا توجد بلاغات في الانتظار",
+      "RECENT_TOPICS": "آخر المواضيع"
+    },
+    "MODERATION": {
+      "TITLE": "الإشراف على المواضيع",
+      "PENDING": "قيد الانتظار",
+      "APPROVE": "موافقة",
+      "REJECT": "رفض",
+      "NO_PENDING": "لا توجد مواضيع في انتظار الإشراف"
+    },
+    "MODAL": {
+      "FULL_NAME": "الاسم الكامل",
+      "EMAIL": "البريد الإلكتروني",
+      "ROLE": "الدور",
+      "STATUS": "الحالة",
+      "CONFIRM_DELETE_TITLE": "تأكيد الحذف",
+      "CONFIRM_DELETE_MESSAGE": "هل أنت متأكد من حذف",
+      "IRREVERSIBLE_WARNING": "هذا الإجراء لا رجعة فيه."
+    }
+  },
   "DISEASES": {
     "TITLE": "صحة النباتات",
+    "SUBTITLE": "كشف وتشخيص أمراض محاصيلك",
     "LOGOUT": "تسجيل الخروج",
     "NAV": {
       "DASHBOARD": "لوحة القيادة",
@@ -382,7 +429,6 @@
       "CONTACT": "اتصال"
     }
   },
-
   "FARM_SETUP": {
     "STEPS": {
       "FARM_INFO": "معلومات المزرعة",
@@ -399,6 +445,12 @@
       "SIZE_PLACEHOLDER": "مثال: 5.0"
     },
     "LOCATION": {
+      "SEARCH_CITY": "ابحث عن مدينة...",
+      "SEARCH": "تحديد",
+      "SEARCHING": "جاري البحث...",
+      "FOUND": "تم العثور على المدينة",
+      "NOT_FOUND": "المدينة غير موجودة",
+      "SEARCH_ERROR": "خطأ في البحث",
       "TITLE": "موقع مزرعتك",
       "INSTRUCTIONS": "حدد موقع مزرعتك على الخريطة",
       "REGION": "المنطقة",
@@ -408,12 +460,10 @@
       "LOCATING": "جاري التحديد...",
       "YOUR_POSITION": "موقعك",
       "DEFAULT_POSITION": "الموقع الافتراضي",
-      "SEARCH_CITY": "ابحث عن مدينة...",
-      "SEARCH": "تحديد",
-      "SEARCHING": "جاري البحث...",
-      "FOUND": "تم العثور على المدينة",
-      "NOT_FOUND": "المدينة غير موجودة",
-      "SEARCH_ERROR": "خطأ في البحث"
+      "COORDINATES": "الإحداثيات",
+      "LATITUDE": "خط العرض",
+      "LONGITUDE": "خط الطول",
+      "ADDRESS": "العنوان"
     },
     "PLOTS": {
       "PLOT": "القطعة {{number}}",
@@ -429,20 +479,20 @@
       "AREA_PLACEHOLDER": "مثال: 2.0",
       "SOIL_TYPE": "نوع التربة",
       "SELECT_SOIL": "اختر نوع التربة...",
+      "ADD_PLOT": "إضافة قطعة أخرى",
       "IRRIGATION_TYPE": "نوع الري",
-      "SELECT_IRRIGATION": "اختر نوع الري...",
-      "ADD_PLOT": "إضافة قطعة ثالثة"
+      "SELECT_IRRIGATION": "اختر نوع الري..."
+    },
+    "IRRIGATION_TYPES": {
+      "DRIP": "ري بالتنقيط",
+      "SPRINKLER": "ري بالرش",
+      "SURFACE": "ري سطحي"
     },
     "SOIL_TYPES": {
       "CLAY": "طيني",
       "SANDY": "رملي",
       "LOAMY": "طمي",
       "PEATY": "خثي"
-    },
-    "IRRIGATION_TYPES": {
-      "DRIP": "ري بالتنقيط",
-      "SPRINKLER": "ري بالرش",
-      "SURFACE": "ري سطحي"
     },
     "CROPS": {
       "TITLE": "المحاصيل الرئيسية",
@@ -452,7 +502,8 @@
       "POTATO": "بطاطس",
       "OLIVE": "زيتون",
       "SPINACH": "سبانخ",
-      "LETTUCE": "خس"
+      "LETTUCE": "خس",
+      "SOIL_REQUIRED": "اختر نوع التربة أولاً"
     },
     "CONFIRMATION": {
       "TITLE": "اكتمل التكوين!",
@@ -500,8 +551,9 @@
       "CONFIGURED": "تم تكوين المزرعة بنجاح!"
     }
   },
-
   "FORUM": {
+    "TITLE": "منتدى النقاش",
+    "SUBTITLE": "اطرح أسئلتك، شارك تجاربك ونصائحك مع المجتمع الزراعي",
     "LOGOUT": "تسجيل الخروج",
     "NAV": {
       "DASHBOARD": "لوحة القيادة",
@@ -530,7 +582,8 @@
     "CATEGORIES": {
       "ALL": "جميع المواضيع",
       "IRRIGATION": "الري",
-      "DISEASES": "الأمراض"
+      "DISEASES": "الأمراض",
+      "YIELD": "الإنتاج"
     },
     "TOPICS": {
       "RECENT": "أحدث المواضيع",
@@ -545,7 +598,8 @@
       "REPLY_PLACEHOLDER": "شارك تجربتك أو نصيحتك...",
       "CLOSE": "إغلاق",
       "PUBLISH_REPLY": "نشر الرد",
-      "HELPFUL": "مفيد"
+      "HELPFUL": "مفيد",
+      "UPLOADING": "جاري التحميل..."
     },
     "SORT": {
       "BY": "ترتيب حسب",
@@ -565,10 +619,14 @@
         "IMAGES_LABEL": "إضافة صور (اختياري)",
         "SELECT_FILES": "اختر ملفات",
         "IMAGES_HINT": "انقر لاختيار الصور (الحد الأقصى 5)",
-        "PUBLISH": "نشر"
+        "PUBLISH": "نشر",
+        "UPLOADING": "جاري رفع الصور..."
       }
     },
     "NOTIFICATIONS": {
+      
+    "CANNOT_REPORT_OWN": "لا يمكنك الإبلاغ عن موضوعك الخاص.",
+    "REPLY_NOT_ALLOWED": "لا يمكنك الرد على هذا الموضوع لأنه غير معتمد.",
       "TITLE_REQUIRED": "الرجاء إدخال عنوان",
       "CATEGORY_REQUIRED": "الرجاء اختيار تصنيف",
       "CONTENT_REQUIRED": "الرجاء إدخال وصف",
@@ -576,7 +634,13 @@
       "REPLY_REQUIRED": "الرجاء إدخال رد",
       "REPLY_ADDED": "تم نشر ردك!",
       "FEEDBACK_THANKS": "شكراً لملاحظاتك!",
-      "LOGOUT": "جاري تسجيل الخروج..."
+      "LOGOUT": "جاري تسجيل الخروج...",
+      "CREATE_ERROR": "حدث خطأ أثناء نشر الموضوع. الرجاء إعادة المحاولة.",
+      "REPLY_ERROR": "حدث خطأ أثناء نشر الرد. الرجاء إعادة المحاولة.",
+      "LOAD_ERROR": "حدث خطأ أثناء تحميل المواضيع.",
+      "REPORT_SUCCESS": "تم الإبلاغ عن الموضوع بنجاح. شكراً لك!",
+      "REPORT_ERROR": "حدث خطأ أثناء الإبلاغ. الرجاء إعادة المحاولة.",
+      "IMAGE_UPLOAD_ERROR": "حدث خطأ أثناء رفع الصور. الرجاء إعادة المحاولة."
     },
     "FOOTER": {
       "RIGHTS_RESERVED": "جميع الحقوق محفوظة",
@@ -624,110 +688,123 @@
       "IOT_EXPERIENCE": "أستخدم نظاماً متصلاً منذ سنتين. راضٍ جداً! أستطيع التحكم بكل شيء من هاتفي. استثمار يعوض في موسمين."
     }
   },
-
   "HISTORY": {
-    "TITLE": "سجل العمليات",
-    "LOGOUT": "تسجيل الخروج",
-    "NAV": {
-      "DASHBOARD": "لوحة القيادة",
-      "IRRIGATION": "الري",
-      "HISTORY": "السجل",
-      "PLANT_HEALTH": "صحة النباتات",
-      "YIELD_PREDICTION": "توقع الإنتاج"
-    },
-    "SEARCH": {
-      "PLACEHOLDER": "البحث في السجل...",
-      "BUTTON": "بحث",
-      "SEARCHING": "جاري البحث..."
-    },
-    "FILTERS": {
-      "TYPE": "تصفية حسب النوع",
-      "ALL_TYPES": "جميع الأنواع",
-      "IRRIGATION": "الري",
-      "DISEASE": "كشف الأمراض",
-      "YIELD": "توقع الإنتاج",
-      "ALERT": "تنبيهات",
-      "DATE": "تصفية حسب التاريخ",
-      "ALL_DATES": "جميع التواريخ",
-      "TODAY": "اليوم",
-      "THIS_WEEK": "هذا الأسبوع",
-      "THIS_MONTH": "هذا الشهر"
-    },
-    "TABLE": {
-      "DATE": "التاريخ",
-      "TYPE": "النوع",
-      "OPERATION": "العملية",
-      "DETAILS": "التفاصيل",
-      "STATUS": "الحالة"
-    },
-    "TYPES": {
-      "IRRIGATION": "الري",
-      "DISEASE": "صحة النباتات",
-      "YIELD": "توقع الإنتاج",
-      "ALERT": "تنبيه"
-    },
-    "STATUS": {
-      "SUCCESS": "ناجح",
-      "WARNING": "تحذير",
-      "ERROR": "خطأ",
-      "INFO": "معلومات"
-    },
-    "NO_OPERATIONS_YET": "لا توجد عمليات مسجلة حتى الآن",
-    "WAITING_FOR_DATA": "ستظهر عمليات الري واكتشاف الأمراض وتوقعات الإنتاج هنا تلقائياً",
-    "NO_RESULTS": "لم يتم العثور على عمليات للفلاتر المحددة.",
-    "NO_RESULTS_FOR": "لم يتم العثور على نتائج لـ",
-    "RESET_FILTERS": "إعادة تعيين الفلاتر",
-    "PAGINATION": {
-      "SHOWING": "عرض",
-      "TO": "إلى",
-      "OF": "من",
-      "OPERATIONS": "عملية",
-      "ROWS_PER_PAGE": "عدد الصفوف"
-    },
-    "FOOTER": {
-      "RIGHTS_RESERVED": "جميع الحقوق محفوظة",
-      "PRIVACY": "الخصوصية",
-      "TERMS": "الشروط",
-      "CONTACT": "اتصال"
-    },
-    "MODAL": {
-      "TITLE": "تفاصيل العملية",
-      "FULL_DETAILS": "التفاصيل الكاملة",
-      "CLOSE": "إغلاق"
-    },
-    "CHATBOT": {
-      "TITLE": "مساعد AgriSmart",
-      "PLACEHOLDER": "اطرح سؤالك عن السجل...",
-      "GREETING": "مرحباً! أنا مساعد AgriSmart. كيف يمكنني مساعدتك مع سجل العمليات اليوم؟",
-      "DEFAULT_RESPONSE": "آسف، لا أستطيع الإجابة على هذا السؤال حالياً. دوري هو مساعدتك مع سجل العمليات.",
-      "HISTORY_RESPONSE": "السجل يعرض جميع العمليات المنفذة في مزرعتك. يمكنك التصفية حسب النوع (الري، الأمراض، الإنتاج، التنبيهات) أو حسب التاريخ.",
-      "IRRIGATION_RESPONSE": "بيانات الري تظهر عمليات الري المبرمجة واليدوية المنفذة، بالإضافة إلى فحوصات النظام.",
-      "DISEASE_RESPONSE": "قسم الأمراض يظهر اكتشافات المشاكل على محاصيلك والعلاجات المطبقة.",
-      "YIELD_RESPONSE": "توقعات الإنتاج تظهر تقديرات الإنتاج لمحاصيلك، بناءً على معايير التربة والمناخ والممارسات الزراعية.",
-      "ALERT_RESPONSE": "التنبيهات تخطرك بالأحداث المهمة مثل انخفاض منسوب المياه، أعطال الحساسات، أو توقعات الطقس الحرجة.",
-      "GREETING_RESPONSE": "مرحباً! كيف يمكنني مساعدتك بخصوص سجل عملياتك الزراعية؟",
-      "THANKS_RESPONSE": "العفو! لا تتردد في طرح أي أسئلة أخرى."
-    },
-    "EXPORT": "تصدير",
-    "OPERATIONS": {
-      "AUTO_IRRIGATION": "ري آلي",
-      "MANUAL_IRRIGATION": "ري يدوي",
-      "DISEASE_DETECTION": "كشف المرض",
-      "DISEASE_TREATMENT": "علاج المرض",
-      "YIELD_PREDICTION": "توقع الإنتاج",
-      "LOW_WATER_ALERT": "انخفاض منسوب المياه",
-      "SENSOR_FAILURE": "عطل في الحساس",
-      "WEATHER_ALERT": "تنبيه جوي"
-    },
-    "DETAILS": {
-      "IRRIGATION": "المدة: {{duree}}د - الحجم: {{volume}}لتر - القطعة: {{parcelle}}",
-      "DISEASE": "المرض: {{maladie}} - الاحتمال: {{probabilite}}% - العلاج: {{traitement}}",
-      "YIELD": "المحصول: {{culture}} - المساحة: {{superficie}}هكتار - الإنتاج: {{rendement}} كغ/هكتار - الإمكانية: {{potentiel}}%",
-      "ALERT": "{{message}}"
-    }
+  "TITLE": "سجل العمليات",
+  "SUBTITLE": "عرض سجل جميع أنشطتك",
+  "EXPORT": "تصدير",
+  "HISTORY.EXPORT.SUCCESS_TITLE": "تم التصدير بنجاح",
+  "HISTORY.EXPORT.SUCCESS_MESSAGE": "تم تصدير البيانات بنجاح.",
+  "EXPORT_DIALOG": {
+    "TITLE": "تصدير السجل",
+    "NO_DATA": "لا توجد بيانات للتصدير",
+    "SUCCESS_TITLE": "تم التصدير بنجاح",
+    "SUCCESS_MESSAGE": "تم تصدير {{count}} مدخلاً/مدخلات بنجاح"
   },
-
+  "LOGOUT": "تسجيل الخروج",
+  "NAV": {
+    "DASHBOARD": "لوحة التحكم",
+    "IRRIGATION": "الري",
+    "HISTORY": "السجل",
+    "PLANT_HEALTH": "صحة النباتات",
+    "YIELD_PREDICTION": "توقع الإنتاج"
+  },
+  "SEARCH": {
+    "PLACEHOLDER": "ابحث في السجل...",
+    "BUTTON": "بحث",
+    "SEARCHING": "جاري البحث..."
+  },
+  "OPERATION": {
+  "DISEASE_DETECTION": "تشخيص المرض",
+  "YIELD_PREDICTION": "توقع الإنتاجية",
+  "IRRIGATION_DECISION": "قرار الري",
+  "NO_LEAF_DETECTED": "لم يتم اكتشاف ورقة"
+},
+  "FILTERS": {
+    "TYPE": "تصفية حسب النوع",
+    "ALL_TYPES": "جميع الأنواع",
+    "IRRIGATION": "الري",
+    "DISEASE": "كشف الأمراض",
+    "YIELD": "توقع الإنتاج",
+    "ALERT": "تنبيهات",
+    "NO_LEAF_DETECTED": "لم يتم اكتشاف ورقة",
+    "DATE": "تصفية حسب التاريخ",
+    "ALL_DATES": "كل التواريخ",
+    "TODAY": "اليوم",
+    "THIS_WEEK": "هذا الأسبوع",
+    "THIS_MONTH": "هذا الشهر"
+  },
+  "TABLE": {
+    "ACTIONS": "إجراءات",
+    "DATE": "التاريخ",
+    "TYPE": "النوع",
+    "OPERATION": "العملية",
+    "DETAILS": "التفاصيل",
+    "STATUS": "الحالة"
+  },
+  "TYPES": {
+    "IRRIGATION": "الري",
+    "DISEASE": "صحة النباتات",
+    "YIELD": "توقع الإنتاج",
+    "ALERT": "تنبيه"
+  },
+  "STATUS": {
+    "SUCCESS": "ناجح",
+    "WARNING": "تحذير",
+    "ERROR": "خطأ",
+    "INFO": "معلومات"
+  },
+  "NO_OPERATIONS_YET": "لا توجد عمليات مسجلة حتى الآن",
+  "WAITING_FOR_DATA": "ستظهر عمليات الري وكشف الأمراض وتوقع الإنتاج هنا تلقائياً",
+  "NO_RESULTS": "لا توجد عمليات للفلاتر المحددة.",
+  "NO_RESULTS_FOR": "لا توجد نتائج لـ",
+  "RESET_FILTERS": "إعادة تعيين الفلاتر",
+  "PAGINATION": {
+    "SHOWING": "عرض",
+    "TO": "إلى",
+    "OF": "من",
+    "OPERATIONS": "عمليات",
+    "ROWS_PER_PAGE": "صفوف لكل صفحة"
+  },
+  "FOOTER": {
+    "RIGHTS_RESERVED": "جميع الحقوق محفوظة",
+    "PRIVACY": "الخصوصية",
+    "TERMS": "الشروط",
+    "CONTACT": "اتصل بنا"
+  },
+  "MODAL": {
+    "TITLE": "تفاصيل العملية",
+    "FULL_DETAILS": "التفاصيل الكاملة",
+    "CLOSE": "إغلاق"
+  },
+  "CHATBOT": {
+    "TITLE": "مساعد AgriSmart",
+    "PLACEHOLDER": "اطرح سؤالك حول السجل...",
+    "GREETING": "مرحباً! أنا مساعد AgriSmart. كيف يمكنني مساعدتك بخصوص سجلك اليوم؟",
+    "DEFAULT_RESPONSE": "عذراً، لا يمكنني الإجابة على هذا السؤال حالياً. دوري هو مساعدتك في سجل العمليات.",
+    "HISTORY_RESPONSE": "يُظهر السجل جميع العمليات التي تمت في مزرعتك. يمكنك التصفية حسب النوع (ري، مرض، إنتاج، تنبيه) أو حسب التاريخ.",
+    "IRRIGATION_RESPONSE": "بيانات الري تُظهر الريات المجدولة واليدوية التي تمت، بالإضافة إلى فحوصات النظام.",
+    "DISEASE_RESPONSE": "قسم الأمراض يُظهر اكتشافات المشاكل في محاصيلك والعلاجات المطبقة.",
+    "YIELD_RESPONSE": "توقعات الإنتاج تُظهر تقديرات الإنتاج لمحاصيلك، بناءً على معايير التربة والمناخ والممارسات الزراعية.",
+    "ALERT_RESPONSE": "التنبيهات تُعلمك بالأحداث الهامة مثل انخفاض منسوب المياه، أعطال المستشعرات، أو توقعات الطقس الحرجة.",
+    "GREETING_RESPONSE": "مرحباً! كيف يمكنني مساعدتك بخصوص سجل عملياتك الزراعية؟",
+    "THANKS_RESPONSE": "على الرحب والسعة! لا تتردد في طرح أي أسئلة أخرى."
+  },
+  "DELETE_ITEM": {
+    "TITLE": "حذف الإدخال",
+    "CONFIRM": "هل تريد حذف إدخال {{date}} ؟",
+    "SUCCESS": "تم حذف الإدخال",
+    "ERROR": "خطأ أثناء الحذف"
+  },
+  "DELETE_ALL": {
+    "TITLE": "حذف السجل بالكامل",
+    "CONFIRM": "هل تريد حذف {{count}} إدخال/إدخالات نهائياً؟",
+    "SUCCESS": "تم مسح السجل",
+    "ERROR": "خطأ أثناء الحذف"
+  }
+},
   "IRRIGATION": {
+    "TITLE": "إدارة الري",
+    "SUBTITLE": "تحسين ري محاصيلك باستخدام الذكاء الاصطناعي",
     "LOGOUT": "تسجيل الخروج",
     "NAV": {
       "DASHBOARD": "لوحة القيادة",
@@ -778,6 +855,9 @@
       "IA_ACTIVE": "تم تنشيط الري",
       "IA_INACTIVE": "تم إيقاف الري"
     },
+    "CHART": {
+      "HOUR": "الساعة"
+    },
     "FOOTER": {
       "PRIVACY": "الخصوصية",
       "TERMS": "الشروط",
@@ -790,13 +870,17 @@
       "DEFAULT_RESPONSE": "أنا مساعد الري الخاص بك."
     }
   },
-
   "RENDEMENT": {
-    "TITLE": "توقع الإنتاج المتقدم",
+    "TITLE": "توقع المحصول",
     "CROP_SELECTION": {
       "TITLE": "اختر محصولك"
     },
     "CROPS": {
+      "TOMATO": "طماطم",
+      "POTATO": "بطاطس",
+      "OLIVE": "زيتون",
+      "SPINACH": "سبانخ",
+      "LETTUCE": "خس",
       "COTTON": "قطن",
       "RICE": "أرز",
       "BARLEY": "شعير",
@@ -808,18 +892,16 @@
       "GROWTH_PERIOD": "فترة النمو",
       "WATER_NEED": "الاحتياج المائي",
       "TEMP_RANGE": "درجة الحرارة المثلى",
-      "COTTON_WATER": "متوسط",
-      "COTTON_TEMP": "20-30°م",
-      "RICE_WATER": "مرتفع",
-      "RICE_TEMP": "20-35°م",
-      "BARLEY_WATER": "منخفض إلى متوسط",
-      "BARLEY_TEMP": "15-25°م",
-      "SOYBEAN_WATER": "متوسط",
-      "SOYBEAN_TEMP": "20-30°م",
-      "WHEAT_WATER": "متوسط",
-      "WHEAT_TEMP": "15-25°م",
-      "MAIZE_WATER": "مرتفع",
-      "MAIZE_TEMP": "18-27°م"
+      "TOMATO_WATER": "متوسط",
+      "TOMATO_TEMP": "20-30°م",
+      "POTATO_WATER": "متوسط",
+      "POTATO_TEMP": "15-25°م",
+      "OLIVE_WATER": "منخفض",
+      "OLIVE_TEMP": "15-30°م",
+      "SPINACH_WATER": "مرتفع",
+      "SPINACH_TEMP": "10-20°م",
+      "LETTUCE_WATER": "مرتفع",
+      "LETTUCE_TEMP": "10-20°م"
     },
     "PARAMETERS": {
       "LOCATION": "الموقع",
@@ -862,11 +944,6 @@
       "RAINY": "ممطر",
       "CLOUDY": "غائم"
     },
-    "HARVEST": {
-      "HINT_MIN": "الحد الأدنى",
-      "HINT_MAX": "الحد الأقصى",
-      "DAYS": "يوم"
-    },
     "PREDICT_BUTTON": "توقع الإنتاج",
     "CALCULATING": "جاري الحساب...",
     "RESULTS": {
@@ -874,74 +951,7 @@
       "ESTIMATED_YIELD": "الإنتاج المقدر",
       "KG_PER_HA": "كجم/هكتار",
       "EXPORT_CSV": "تصدير كملف CSV",
-      "SAVE_PREDICTION": "حفظ التوقع",
-      "CONFIDENCE": "الموثوقية",
-      "YIELD_VS_TARGET": "الإنتاج / الهدف",
-      "FACTORS_ANALYSIS": "تحليل العوامل",
-      "TOTAL_YIELD": "إجمالي الإنتاج"
-    },
-    "EXPLANATION": {
-      "REGION_NORTH": "منطقة الشمال مواتية",
-      "REGION_SOUTH": "منطقة الجنوب أقل ملاءمة",
-      "REGION_EAST": "منطقة الشرق مواتية",
-      "REGION_WEST": "منطقة الغرب أقل ملاءمة",
-      "SOIL_LOAMY": "تربة طميية مثالية",
-      "SOIL_CLAY": "تربة طينية (احتفاظ جيد)",
-      "SOIL_SANDY": "تربة رملية (احتفاظ ضعيف)",
-      "SOIL_SILT": "تربة غرينية متوازنة",
-      "RAINFALL_OPTIMAL": "هطول أمطار مثالي",
-      "RAINFALL_LOW": "هطول أمطار غير كافٍ",
-      "RAINFALL_HIGH": "زيادة في هطول الأمطار",
-      "TEMPERATURE_OPTIMAL": "درجة حرارة مثالية",
-      "TEMPERATURE_STRESS": "درجة حرارة مرهقة",
-      "FERTILIZER_USED": "استخدام الأسمدة",
-      "FERTILIZER_NOT_USED": "بدون أسمدة",
-      "IRRIGATION_DRIP": "ري بالتنقيط فعال",
-      "IRRIGATION_SPRINKLER": "ري بالرش",
-      "IRRIGATION_SURFACE": "ري سطحي غير فعال",
-      "IRRIGATION_SUBSURFACE": "ري تحت سطحي اقتصادي",
-      "WEATHER_SUNNY": "ظروف مشمسة",
-      "WEATHER_RAINY": "ظروف ممطرة",
-      "WEATHER_CLOUDY": "ظروف غائمة معتدلة",
-      "HARVEST_LONG": "دورة طويلة مواتية",
-      "HARVEST_SHORT": "دورة قصيرة جداً",
-      "SUMMARY_EXCELLENT": "✅ إمكانية ممتازة! الظروف مواتية جداً.",
-      "SUMMARY_GOOD": "👍 إمكانية جيدة. حسن النقاط الضعيفة للتحسين.",
-      "SUMMARY_AVERAGE": "⚖️ إمكانية متوسطة. يمكن إجراء تعديلات.",
-      "SUMMARY_LIMITED": "⚠️ إمكانية محدودة. راجع الممارسات (الري، الأسمدة، اختيار المنطقة)."
-    },
-    "SAVE_PREDICTION": {
-      "TITLE": "اسم التوقع",
-      "MESSAGE": "الرجاء إعطاء اسم لهذا التوقع",
-      "PLACEHOLDER": "مثال: الحقل الشمالي 2025",
-      "SAVE": "حفظ",
-      "SUCCESS": "تم حفظ التوقع بنجاح!",
-      "ERROR": "خطأ أثناء الحفظ"
-    },
-    "EXPORT": {
-      "REPORT_TITLE": "تقرير توقع الإنتاج الزراعي",
-      "GENERATED_ON": "تم إنشاؤه في {{date}} الساعة {{time}}",
-      "NO_DATA": "لا توجد بيانات للتصدير",
-      "GENERAL_INFO": "معلومات عامة",
-      "CLIMATE_CONDITIONS": "الظروف المناخية",
-      "CULTURAL_PRACTICES": "الممارسات الزراعية",
-      "PREDICTION_RESULTS": "نتائج التوقع",
-      "ADDITIONAL_INFO": "معلومات إضافية",
-      "FACTORS_ANALYSIS": "تحليل العوامل",
-      "PARAMETER": "المعامل",
-      "VALUE": "القيمة",
-      "UNIT": "الوحدة",
-      "TYPE": "النوع",
-      "FACTOR": "العامل",
-      "IMPACT": "التأثير",
-      "POSITIVE": "إيجابي",
-      "NEGATIVE": "سلبي",
-      "SUMMARY": "الملخص",
-      "END_REPORT": "-- نهاية التقرير --",
-      "PREDICTION_ID": "معرف التوقع",
-      "PREDICTION_DATE": "تاريخ التوقع",
-      "PREDICTION_TIME": "وقت التوقع",
-      "SUCCESS": "تم تصدير التقرير بنجاح ({{fileName}})"
+      "SAVE_PREDICTION": "حفظ التوقع"
     },
     "CHATBOT": {
       "TITLE": "مساعد توقع الإنتاج بالذكاء الاصطناعي",
@@ -949,7 +959,6 @@
       "PLACEHOLDER": "اطرح سؤالك..."
     }
   },
-
   "WEATHER": {
     "DAYS": {
       "SUN": "الأحد",
@@ -961,8 +970,58 @@
       "SAT": "السبت"
     }
   },
-
+  "PASSWORD_CRITERIA": {
+    "LENGTH": "8+ أحرف",
+    "UPPERCASE": "حرف كبير",
+    "LOWERCASE": "حرف صغير",
+    "NUMBER": "رقم",
+    "SPECIAL": "رمز خاص"
+  },
+  "FORGOT_PASSWORD": {
+    "TITLE": "نسيت كلمة المرور",
+    "INSTRUCTION": "أدخل بريدك الإلكتروني لتلقي رابط إعادة التعيين",
+    "SEND": "إرسال",
+    "SENDING": "جاري الإرسال...",
+    "SENT_TITLE": "تم إرسال البريد",
+    "SENT_MESSAGE": "تم إرسال رابط إعادة التعيين إلى {{email}}",
+    "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
+    "ERROR": "حدث خطأ. الرجاء إعادة المحاولة.",
+    "SUCCESS": "إذا كان هناك حساب بهذا البريد الإلكتروني، فستتلقى رابط إعادة التعيين."
+  },
+  "SET_PASSWORD": {
+    "TITLE": "إنشاء كلمة مرور",
+    "NEW_PASSWORD": "كلمة المرور الجديدة",
+    "CONFIRM_PASSWORD": "تأكيد كلمة المرور",
+    "SUBMIT": "حفظ",
+    "UPDATING": "جاري الحفظ...",
+    "SUCCESS": "تم إنشاء كلمة المرور بنجاح",
+    "ERROR": "حدث خطأ. الرجاء إعادة المحاولة.",
+    "ERRORS": {
+      "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+      "PASSWORD_MINLENGTH": "يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل",
+      "CONFIRM_PASSWORD_REQUIRED": "الرجاء تأكيد كلمة المرور",
+      "PASSWORD_MISMATCH": "كلمات المرور غير متطابقة"
+    }
+  },
+  "RESET_PASSWORD": {
+    "TITLE": "إعادة تعيين كلمة المرور",
+    "INSTRUCTION": "أنشئ كلمة مرور جديدة وآمنة لحسابك",
+    "NEW_PASSWORD": "كلمة المرور الجديدة",
+    "CONFIRM_PASSWORD": "تأكيد كلمة المرور",
+    "SUBMIT": "إعادة تعيين",
+    "UPDATING": "جاري التحديث...",
+    "SUCCESS": "تم إعادة تعيين كلمة المرور بنجاح",
+    "ERROR": "حدث خطأ. الرجاء إعادة المحاولة",
+    "INVALID_TOKEN": "رابط إعادة التعيين غير صالح أو منتهي الصلاحية",
+    "ERRORS": {
+      "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+      "PASSWORD_MINLENGTH": "يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل",
+      "CONFIRM_PASSWORD_REQUIRED": "الرجاء تأكيد كلمة المرور",
+      "PASSWORD_MISMATCH": "كلمات المرور غير متطابقة"
+    }
+  },
   "LOGIN": {
+    "SECURE_CONNECTION": "اتصال آمن",
     "WELCOME_TITLE": "مرحباً بكم في AgriTunisie",
     "WELCOME_SUBTITLE": "منصة الزراعة الذكية لإدارة مثالية لمزرعتك",
     "TITLE": "تسجيل الدخول",
@@ -971,7 +1030,7 @@
     "PASSWORD": "كلمة المرور",
     "PASSWORD_PLACEHOLDER": "كلمة المرور الخاصة بك",
     "SHOW_PASSWORD": "إظهار/إخفاء كلمة المرور",
-    "CAPTCHA": "التحقق الأمني",
+    "CAPTCHA": "رمز التحقق",
     "CAPTCHA_PLACEHOLDER": "أدخل الرمز",
     "CAPTCHA_HINT": "رمز CAPTCHA في المربع الرمادي",
     "REFRESH_CAPTCHA": "تحديث CAPTCHA",
@@ -982,10 +1041,10 @@
     "GOOGLE_LOGIN": "تسجيل الدخول باستخدام Google",
     "OR": "أو",
     "CREATE_ACCOUNT": "إنشاء حساب",
-    "SECURE_CONNECTION": "اتصال آمن - مشروع طلابي",
     "BACK_TO_HOME": "العودة إلى الصفحة الرئيسية",
     "RESET_TITLE": "إعادة تعيين كلمة المرور",
     "RESET_INSTRUCTION": "أدخل بريدك الإلكتروني لاستلام رابط إعادة التعيين.",
+    "RESET_INFO": "الرابط صالح لمدة ساعة واحدة",
     "SEND_LINK": "إرسال الرابط",
     "SENDING": "جاري الإرسال...",
     "CANCEL": "إلغاء",
@@ -993,6 +1052,7 @@
     "RESET_SUCCESS": "إذا كان البريد الإلكتروني {{email}} موجودًا في قاعدة بياناتنا، فقد تم إرسال رابط إعادة التعيين.",
     "RESET_ERROR": "حدث خطأ. يرجى المحاولة مرة أخرى لاحقًا.",
     "WARNING_REMAINING_ATTEMPTS": "تبقى لديك {{count}} محاولة.",
+    "SUCCESS": "تم تسجيل الدخول بنجاح ! جاري إعادة التوجيه...",
     "ERRORS": {
       "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
       "EMAIL_INVALID": "بريد إلكتروني غير صالح",
@@ -1000,12 +1060,13 @@
       "PASSWORD_MINLENGTH": "6 أحرف على الأقل",
       "CAPTCHA_REQUIRED": "رمز CAPTCHA مطلوب",
       "CAPTCHA_INCORRECT": "رمز CAPTCHA غير صحيح",
+      "CAPTCHA_INVALID": "رمز CAPTCHA غير صحيح",
       "TOO_MANY_ATTEMPTS": "محاولات كثيرة. أعد تحميل الصفحة.",
       "INVALID_CREDENTIALS": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
-      "CONNECTION_ERROR": "خطأ في الاتصال"
+      "CONNECTION_ERROR": "خطأ في الاتصال",
+      "GOOGLE_ERROR": "فشل تسجيل الدخول عبر Google. الرجاء إعادة المحاولة."
     }
   },
-
   "REGISTER": {
     "ACCEPT_TERMS": "أوافق على",
     "TERMS": "شروط الاستخدام",
@@ -1041,21 +1102,25 @@
     "PRIVACY_LINK": "سياسة الخصوصية",
     "AND": "و",
     "TERMS_TITLE": "شروط الاستخدام",
-    "TERMS_CONTENT": "الشروط العامة للاستخدام\n\n1. القبول\nبإنشاء حساب، أنت توافق على شروطنا.\n\n2. الخدمة\nAgriTunisie تقدم أدوات مساعدة في اتخاذ القرارات الزراعية.\n\n3. الحساب\nأنت مسؤول عن سرية حسابك.\n\n4. البيانات\nتُستخدم بياناتك فقط لتحسين الخدمات.\n\n5. المسؤولية\nAgriTunisie غير مسؤولة عن القرارات الزراعية.\n\nمشروع طلابي - الإصدار 1.0",
+    "TERMS_CONTENT": "<div style='text-align: right; padding: 10px;'><h3>الشروط العامة للاستخدام</h3><p><strong>AgriTunisie - منصة الزراعة الذكية</strong></p><p><strong>1. قبول الشروط</strong></p><p>بإنشاء حساب، فإنك توافق على شروطنا.</p><p><strong>2. وصف الخدمة</strong></p><p>توفر AgriTunisie أدوات مساعدة في اتخاذ القرارات الزراعية.</p><p><strong>3. حساب المستخدم</strong></p><p>أنت مسؤول عن سرية حسابك.</p><p><strong>4. البيانات الزراعية</strong></p><p>تُستخدم بياناتك فقط لتحسين الخدمات.</p><p><strong>5. المسؤولية</strong></p><p>AgriTunisie غير مسؤولة عن القرارات الزراعية بناءً على التوقعات.</p><p><strong>مشروع طلابي - الإصدار 1.0</strong></p></div>",
     "PRIVACY_TITLE": "سياسة الخصوصية",
-    "PRIVACY_CONTENT": "سياسة الخصوصية\n\nAgriTunisie تحترم خصوصيتك.\n\n1. البيانات التي يتم جمعها\nالاسم، البريد الإلكتروني، رقم الهاتف، بيانات المزرعة (القطع، المحاصيل).\n\n2. استخدام البيانات\nلتقديم وتحسين خدماتنا الزراعية.\n\n3. حماية البيانات\nتشفير ووصول مقيد لبياناتك.\n\n4. حقوقك\nالوصول إلى بياناتك وتعديلها وحذفها.\n\nالاتصال: privacy@agritunisie.tn",
+    "PRIVACY_CONTENT": "<div style='text-align: right; padding: 10px;'><h3>سياسة الخصوصية</h3><p><strong>AgriTunisie تحترم خصوصيتك</strong></p><p><strong>1. البيانات التي يتم جمعها</strong></p><p>الاسم، البريد الإلكتروني، رقم الهاتف، بيانات المزرعة (القطع، المحاصيل).</p><p><strong>2. استخدام البيانات</strong></p><p>لتقديم وتحسين خدماتنا الزراعية.</p><p><strong>3. حماية البيانات</strong></p><p>تشفير ووصول مقيد لبياناتك.</p><p><strong>4. حقوقك</strong></p><p>الوصول إلى بياناتك وتعديلها وحذفها.</p><p><strong>الاتصال: privacy@agritunisie.tn</strong></p></div>",
     "ALREADY_MEMBER": "لديك حساب بالفعل؟",
     "LOGIN_LINK": "تسجيل الدخول",
     "REGISTER_BUTTON": "اشتراك",
     "REGISTERING": "جاري إنشاء الحساب...",
     "SECURE_DATA": "بيانات آمنة",
     "SUCCESS_MESSAGE": "تم إنشاء الحساب بنجاح!",
+    "SUCCESS": "تم التسجيل بنجاح ! يمكنك الآن تسجيل الدخول.",
     "ERRORS": {
+      "FIRST_NAME_MINLENGTH_4": "الاسم الأول يجب أن يحتوي على 4 أحرف على الأقل",
+      "LAST_NAME_MINLENGTH_4": "اسم العائلة يجب أن يحتوي على 4 أحرف على الأقل",
+      "EMAIL_LOCAL_MINLENGTH": "الجزء قبل @ يجب أن يحتوي على {{min}} أحرف على الأقل",
       "SERVER_ERROR": "خطأ في الاتصال بالخادم. الرجاء المحاولة مرة أخرى.",
       "CHECKING_EMAIL": "جاري التحقق من البريد الإلكتروني...",
       "EMAIL_ALREADY_USED_DESC": "هذا البريد الإلكتروني مستخدم بالفعل. الرجاء اختيار بريد آخر أو تسجيل الدخول.",
-      "EMAIL_ALREADY_USED": "هذا البريد الإلكتروني مستخدم بالفعل.",
-      "GENERIC": "حدث خطأ. الرجاء المحاولة مرة أخرى.",
+      "EMAIL_ALREADY_USED": "هذا البريد الإلكتروني مستخدم بالفعل",
+      "GENERIC": "حدث خطأ. الرجاء إعادة المحاولة.",
       "FIRST_NAME_REQUIRED": "الاسم الأول مطلوب",
       "FIRST_NAME_MINLENGTH": "حرفان على الأقل",
       "LAST_NAME_REQUIRED": "الاسم الأخير مطلوب",
@@ -1063,6 +1128,7 @@
       "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
       "EMAIL_INVALID": "بريد إلكتروني غير صالح",
       "PHONE_REQUIRED": "رقم الهاتف مطلوب",
+      "PHONE_INVALID": "رقم الهاتف غير صالح (8 أرقام مطلوبة)",
       "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
       "PASSWORD_MINLENGTH": "8 أحرف على الأقل",
       "CONFIRM_PASSWORD_REQUIRED": "تأكيد كلمة المرور مطلوب",
@@ -1071,13 +1137,5 @@
       "REGISTRATION_FAILED": "تعذر إنشاء الحساب.",
       "CONNECTION_ERROR": "حدث خطأ أثناء التسجيل."
     }
-  },
-
-  "CROPS": {
-    "SPINACH": "سبانخ",
-    "LETTUCE": "خس",
-    "TOMATO": "طماطم",
-    "OLIVE": "زيتون",
-    "POTATO": "بطاطس"
   }
 }

@@ -1,20 +1,22 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title slot="start">
-      <span class="logo-text">Agri<span class="accent">Tunisie</span></span>
-    </ion-title>
-    <div class="language-selector" slot="end">
-      <ion-button fill="clear" size="small" class="lang-btn" 
-                  [class.active]="currentLang === 'fr'" 
-                  (click)="changeLanguage('fr')">
-        FR
-      </ion-button>
-      <span class="lang-separator">|</span>
-      <ion-button fill="clear" size="small" class="lang-btn" 
-                  [class.active]="currentLang === 'ar'" 
-                  (click)="changeLanguage('ar')">
-        AR
-      </ion-button>
+    <div class="toolbar-container">
+      <div class="logo-section">
+        <span class="logo-text">Agri<span class="accent">Tunisie</span></span>
+        <div class="language-selector">
+          <ion-button fill="clear" size="small" class="lang-btn" 
+                      [class.active]="currentLang === 'fr'" 
+                      (click)="changeLanguage('fr')">
+            français 
+          </ion-button>
+          <span class="lang-separator">|</span>
+          <ion-button fill="clear" size="small" class="lang-btn" 
+                      [class.active]="currentLang === 'ar'" 
+                      (click)="changeLanguage('ar')">
+            عربي
+          </ion-button>
+        </div>
+      </div>
     </div>
   </ion-toolbar>
 </ion-header>
@@ -73,24 +75,23 @@
         <div class="map-instructions">
           <p><i class="fas fa-info-circle"></i> {{ 'FARM_SETUP.LOCATION.INSTRUCTIONS' | translate }}</p>
         </div>
-        <div class="search-city">
+        
+        <div class="search-city-row">
           <input type="text" #citySearchInput 
                  placeholder="{{ 'FARM_SETUP.LOCATION.SEARCH_CITY' | translate }}" 
                  (keyup.enter)="searchCity(citySearchInput.value)">
-          <ion-button size="small" (click)="searchCity(citySearchInput.value)">
+          <ion-button class="search-btn" (click)="searchCity(citySearchInput.value)">
+            <ion-icon name="search" slot="start"></ion-icon>
             {{ 'FARM_SETUP.LOCATION.SEARCH' | translate }}
           </ion-button>
         </div>
-        <div class="coordinates-display" *ngIf="mapCenter">
-          <p><strong>Lat:</strong> {{ mapCenter.lat | number:'1.4-4' }}° <strong>Long:</strong> {{ mapCenter.lng | number:'1.4-4' }}°</p>
-          <p *ngIf="locationAddress">{{ locationAddress }}</p>
-        </div>
+        
         <div class="map-section">
           <div class="map-container">
             <div #mapContainer id="farm-map" class="map-frame"></div>
             <div class="map-controls">
               <button type="button" class="map-btn locate-btn" (click)="locateMe()">
-                <i class="fas fa-location-arrow"></i> {{ 'FARM_SETUP.LOCATION.LOCATE_ME' | translate }}
+                <i class="fas fa-crosshairs"></i> {{ 'FARM_SETUP.LOCATION.LOCATE_ME' | translate }}
               </button>
               <button type="button" class="map-btn" (click)="toggleSatellite()">
                 <i class="fas fa-satellite"></i> {{ 'FARM_SETUP.LOCATION.SATELLITE' | translate }}
@@ -98,6 +99,19 @@
             </div>
           </div>
         </div>
+
+        <div class="coordinates-box" *ngIf="mapCenter">
+          <div class="coordinates-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="coordinates-text">
+            <span class="coord"><strong>Lat:</strong> {{ mapCenter.lat | number:'1.4-4' }}°</span>
+            <span class="coord-separator">|</span>
+            <span class="coord"><strong>Long:</strong> {{ mapCenter.lng | number:'1.4-4' }}°</span>
+          </div>
+        </div>
+        <div class="address-text" *ngIf="locationAddress">
+          <i class="fas fa-location-dot"></i> {{ locationAddress }}
+        </div>
+        
         <div class="input-group">
           <label for="farm-region">{{ 'FARM_SETUP.LOCATION.REGION' | translate }} *</label>
           <select id="farm-region" [(ngModel)]="farmData.region" name="region" required>
@@ -119,7 +133,6 @@
           </div>
         </div>
         
-        <!-- Boucle sur les parcelles -->
         <div *ngFor="let parcel of parcels; let i = index" class="parcel-card" [class.main-parcel]="i === 0">
           <div class="parcel-header">
             <h3>
@@ -164,7 +177,6 @@
           </div>
         </div>
 
-        <!-- Bouton pour ajouter une parcelle -->
         <div class="add-parcel-section" *ngIf="parcels.length < maxParcels">
           <button type="button" class="add-parcel-btn" (click)="addParcel()">
             <i class="fas fa-plus"></i> {{ 'FARM_SETUP.PLOTS.ADD_PLOT' | translate }}
@@ -185,8 +197,8 @@
               <div *ngFor="let crop of cropList" class="crop-option" 
                 [class.selected]="parcel.crop === crop.value"
                 (click)="selectCropForParcel(i, crop.value)">
-                <img [src]="'assets/photos/' + crop.image" alt="{{ crop.label | translate }}" class="crop-image">
-                <span>{{ crop.label | translate }}</span>
+                <img [src]="'assets/photos/' + crop.image" alt="{{ crop.label }}" class="crop-image">
+                <span>{{ crop.label }}</span>
               </div>
             </div>
           </div>
@@ -199,8 +211,7 @@
           <div class="confirmation-header">
             <div class="success-icon"><i class="fas fa-check-circle"></i></div>
             <h2>{{ 'FARM_SETUP.CONFIRMATION.TITLE' | translate }}</h2>
-            <p class="confirmation-subtitle">{{ 'FARM_SETUP.CONFIRMATION.SUBTITLE' | translate }}</p>
-          </div>
+            </div>
           <div class="summary-cards">
             <div class="summary-card">
               <div class="card-header"><i class="fas fa-home"></i><h3>{{ 'FARM_SETUP.FARM_INFO.TITLE' | translate }}</h3></div>
@@ -219,7 +230,7 @@
                     <div>{{ 'FARM_SETUP.PLOTS.AREA' | translate }}: {{ parcel.area }} ha</div>
                     <div>{{ 'FARM_SETUP.PLOTS.SOIL_TYPE' | translate }}: {{ getSoilTypeText(parcel.soilType) | translate }}</div>
                     <div>{{ 'FARM_SETUP.PLOTS.IRRIGATION_TYPE' | translate }}: {{ getIrrigationTypeText(parcel.irrigationType) | translate }}</div>
-                    <div>{{ 'FARM_SETUP.CROPS.TITLE' | translate }}: {{ getCropName(parcel.crop) | translate }}</div>
+                    <div>{{ 'FARM_SETUP.CROPS.TITLE' | translate }}: {{ getCropName(parcel.crop) }}</div>
                   </div>
                 </div>
               </div>
@@ -251,4 +262,7 @@
       </div>
     </form>
   </div>
+    <!-- Footer -->
+  <app-footer></app-footer>
+
 </ion-content>

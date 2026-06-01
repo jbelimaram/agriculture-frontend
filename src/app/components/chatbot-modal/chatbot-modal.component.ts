@@ -1,5 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { ChatbotService } from '../../services/chatbot.service';
+import { OverlayService } from '../../services/overlay.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-chatbot-modal',
@@ -17,24 +19,38 @@ export class ChatbotModalComponent implements OnInit, OnDestroy {
   messages: Array<{text: string, sender: 'user' | 'bot', timestamp: Date}> = [];
   userInput: string = '';
   isLoading: boolean = false;
-  quickQuestions: string[] = [];
   hasNewResponse: boolean = false;
   currentTime: Date = new Date();
   welcomeMessage: string = '';
 
   private timeInterval: any;
+  private overlaySubscription: Subscription | null = null;  // ⭐ Initialisé à null
 
-  constructor(private chatbotService: ChatbotService) {}
+  constructor(
+    private chatbotService: ChatbotService,
+    private overlayService: OverlayService
+  ) {}
 
   ngOnInit() {
-    this.quickQuestions = this.chatbotService.getQuickQuestions(this.page);
     this.setWelcomeMessage();
     this.startTimeUpdates();
+    
+    // S'abonner aux changements d'état des overlays
+    this.overlaySubscription = this.overlayService.overlayState$.subscribe(state => {
+      // Si un drawer (navigation ou notifications) s'ouvre, fermer le chatbot
+      if ((state.navDrawerOpen || state.notificationsPanelOpen) && this.isOpen) {
+        this.close();
+      }
+    });
   }
 
   ngOnDestroy() {
     if (this.timeInterval) {
       clearInterval(this.timeInterval);
+    }
+    if (this.overlaySubscription) {
+      this.overlaySubscription.unsubscribe();
+      this.overlaySubscription = null;
     }
   }
 
@@ -44,7 +60,8 @@ export class ChatbotModalComponent implements OnInit, OnDestroy {
       'diseases': 'Bonjour ! Je suis spécialiste en maladies des plantes. Quelle culture vous préoccupe ? 🔍',
       'irrigation': 'Bonjour ! Je vous conseille sur l\'irrigation. Quelle est votre question ? 💧',
       'history': 'Bonjour ! Je peux analyser l\'historique de votre ferme. 📊',
-      'forum': 'Bonjour ! Je suis là pour vous guider sur le forum. 💬'
+      'forum': 'Bonjour ! Je suis là pour vous guider sur le forum. 💬',
+      'admin': 'Bonjour ! Je suis votre assistant d\'administration. Comment puis-je vous aider ? 👑'
     };
     this.welcomeMessage = messages[this.page] || 'Bonjour ! Je suis votre assistant agricole. Comment puis-je vous aider ? 🌱';
   }
@@ -56,15 +73,25 @@ export class ChatbotModalComponent implements OnInit, OnDestroy {
   }
 
   toggle() {
-    this.isOpen = !this.isOpen;
     if (this.isOpen) {
-      this.hasNewResponse = false;
-      setTimeout(() => this.scrollToBottom(), 100);
+      this.close();
+    } else {
+      this.open();
     }
+  }
+
+  open() {
+    this.overlayService.setChatbotOpen(true);
+    // La variable isOpen sera mise à jour via le subscription
+    setTimeout(() => {
+      this.hasNewResponse = false;
+      this.scrollToBottom();
+    }, 100);
   }
 
   close() {
     this.isOpen = false;
+    this.overlayService.setChatbotOpen(false);
     this.closeModal.emit();
   }
 
@@ -81,46 +108,69 @@ export class ChatbotModalComponent implements OnInit, OnDestroy {
     this.scrollToBottom();
 
     this.isLoading = true;
+    
+    this.chatbotService.askQuestion(message, this.page).subscribe({
+      next: (response) => {
+        const botText = response.reponse || 'Je n\'ai pas compris votre question.';
+        this.messages.push({
+          text: botText,
+          sender: 'bot',
+          timestamp: new Date()
+        });
+        this.isLoading = false;
+        this.scrollToBottom();
+        this.hasNewResponse = true;
+      },
+      error: (error) => {
+        console.error('Erreur API chatbot:', error);
+        this.messages.push({
+          text: 'Désolé, une erreur est survenue. Veuillez réessayer plus tard. 🤔',
+          sender: 'bot',
+          timestamp: new Date()
+        });
+        this.isLoading = false;
+        this.scrollToBottom();
+      }
+    });
+  }
+
+  /**
+   * Copie le texte dans le presse-papier
+   * @param text Le texte à copier
+   */
+  copyToClipboard(text: string) {
+    navigator.clipboard.writeText(text).then(() => {
+      this.showCopyNotification('success');
+    }).catch(() => {
+      this.showCopyNotification('error');
+    });
+  }
+
+  /**
+   * Affiche une notification de copie
+   * @param type 'success' ou 'error'
+   */
+  private showCopyNotification(type: 'success' | 'error') {
+    const existingNotification = document.querySelector('.copy-notification');
+    if (existingNotification) {
+      existingNotification.remove();
+    }
+    
+    const notification = document.createElement('div');
+    notification.className = `copy-notification ${type === 'error' ? 'error' : ''}`;
+    notification.textContent = type === 'success' ? '✓ Texte copié !' : '❌ Erreur lors de la copie';
+    document.body.appendChild(notification);
+    
     setTimeout(() => {
-      const response = this.getBotResponse(message);
-      this.messages.push({
-        text: response,
-        sender: 'bot',
-        timestamp: new Date()
-      });
-      this.isLoading = false;
-      this.scrollToBottom();
-      this.hasNewResponse = true;
-    }, 1000);
+      if (notification && notification.remove) {
+        notification.remove();
+      }
+    }, 1500);
   }
 
-  private getBotResponse(question: string): string {
-    const lowerQ = question.toLowerCase();
-    
-    if (lowerQ.includes('bonjour') || lowerQ.includes('salut')) {
-      return 'Bonjour ! Comment puis-je vous aider aujourd\'hui ? 🌱';
-    }
-    
-    if (lowerQ.includes('merci')) {
-      return 'Je vous en prie ! N\'hésitez pas si vous avez d\'autres questions. 😊';
-    }
-    
-    switch(this.page) {
-      case 'dashboard':
-        return 'Votre tableau de bord affiche les métriques en temps réel. Les données sont mises à jour toutes les 30 secondes. 📊';
-      case 'diseases':
-        return 'Pour analyser une maladie, prenez une photo de la plante avec l\'option "Analyser". Je vous guiderai ensuite. 📸';
-      case 'irrigation':
-        return 'L\'irrigation est gérée par IA. Actuellement, l\'humidité du sol est optimale. 💧';
-      case 'history':
-        return 'L\'historique montre toutes vos opérations. Vous pouvez filtrer par date. 📅';
-      case 'forum':
-        return 'Le forum vous permet d\'échanger avec d\'autres agriculteurs. 💬';
-      default:
-        return 'Je suis désolé, je ne peux pas répondre à cette question pour le moment. Pouvez-vous reformuler ? 🤔';
-    }
-  }
-
+  /**
+   * Fait défiler la zone des messages vers le bas
+   */
   private scrollToBottom(): void {
     setTimeout(() => {
       if (this.messagesScrollContainer) {

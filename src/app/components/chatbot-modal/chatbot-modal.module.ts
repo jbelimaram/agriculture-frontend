@@ -16,4 +16,4 @@ import { ChatbotModalComponent } from './chatbot-modal.component';
   ],
   exports: [ChatbotModalComponent]
 })
-export class ChatbotModalModule {}
+export class ChatbotModalModule { }

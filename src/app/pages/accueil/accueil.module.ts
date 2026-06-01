@@ -5,7 +5,6 @@ import { IonicModule } from '@ionic/angular';
 import { SharedModule } from '../../shared/shared.module';
 import { AccueilPage } from './accueil.page';
 import { AccueilPageRoutingModule } from './accueil-routing.module';
-import { AuthModalComponent } from '../../components/auth-modal/auth-modal.component';
 
 @NgModule({
   imports: [
@@ -13,8 +12,7 @@ import { AuthModalComponent } from '../../components/auth-modal/auth-modal.compo
     FormsModule,
     IonicModule,
     AccueilPageRoutingModule,
-    SharedModule,
-    AuthModalComponent // standalone component
+    SharedModule
   ],
   declarations: [AccueilPage],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

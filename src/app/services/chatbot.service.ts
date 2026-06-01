@@ -1,44 +1,62 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface ChatbotResponse {
-  success: boolean;
-  response: string;
-  expert: string;
-  source: string;
-  timestamp: string;
-  question?: string;
+  reponse: string;
+  categorie: string;
+  trouve: boolean;
 }
 
-export interface ChatbotRequest {
+export interface QuestionRequest {
   question: string;
-  context?: {
-    page?: string;
-    region?: string;
-    culture?: string;
-    userType?: 'senior' | 'young';
-  };
+  page: string;
+  contexte?: any;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class ChatbotService {
-  private apiUrl = 'http://localhost:8001/api/chatbot/ask';  // Ton backend Python
+  private baseUrl = 'http://localhost:8002';
 
   constructor(private http: HttpClient) {}
 
-  askQuestion(question: string, context?: any): Observable<ChatbotResponse> {
-    const request: ChatbotRequest = {
-      question: question,
-      context: context
-    };
+  askQuestion(question: string, page: string = 'general'): Observable<ChatbotResponse> {
+    const token = sessionStorage.getItem('jwt_token');
+    console.log('Token récupéré :', token);   // ← clé corrigée
+    let headers = new HttpHeaders();
+    if (token) {
+        headers = headers.set('Authorization', `Bearer ${token}`);
+    }
 
-    return this.http.post<ChatbotResponse>(this.apiUrl, request);
+    // Déterminer l'endpoint selon la page
+    let endpoint = '/chat';
+    
+    switch(page) {
+      case 'irrigation':
+        endpoint = '/chat/irrigation';
+        break;
+      case 'diseases':
+        endpoint = '/chat/maladies';
+        break;
+      case 'rendement':
+        endpoint = '/chat/rendement';
+        break;
+      default:
+        endpoint = '/chat/general';
+        break;
+    }
+    
+    // Corps de la requête POST
+    const body: QuestionRequest = {
+      question: question,
+      page: page
+    };
+    
+    return this.http.post<ChatbotResponse>(`${this.baseUrl}${endpoint}`, body, { headers });
   }
 
-  // Questions rapides pré-définies par page
   getQuickQuestions(page: string): string[] {
     const questions: { [key: string]: string[] } = {
       'diseases': [
@@ -47,8 +65,8 @@ export class ChatbotService {
         'Feuilles jaunes, que faire ?'
       ],
       'irrigation': [
-        'Combien d\'eau pour les tomates ?',
-        'Meilleur moment pour arroser ?',
+        'Comment irriguer les tomates en été ?',
+        'Quelle est la meilleure période pour arroser ?',
         'Comment économiser l\'eau ?'
       ],
       'dashboard': [
@@ -67,7 +85,6 @@ export class ChatbotService {
         'Comment aider la communauté ?'
       ]
     };
-
     return questions[page] || ['Comment puis-je vous aider ?'];
   }
 }

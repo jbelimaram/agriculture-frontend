@@ -346,7 +346,25 @@ ion-input, ion-textarea {
 .slide-in {
   animation: slideIn 0.3s ease;
 }
-
+// Amélioration des cartes sur mobile
+@media (max-width: 576px) {
+  ion-card {
+    margin: 8px;
+    border-radius: 8px;
+  }
+  .auth-container {
+    flex-direction: column;
+  }
+  .metrics-grid {
+    gap: 8px;
+  }
+  .metric-card {
+    padding: 10px;
+  }
+  .metric-value {
+    font-size: 1.3rem;
+  }
+}
 // -------------------------------------------------------------------
 // CLASS POUR LE CHATBOT MODAL (déjà existante)
 // -------------------------------------------------------------------
@@ -363,5 +381,54 @@ ion-input, ion-textarea {
   @media (max-width: 768px) {
     --width: 90%;
     right: 5%;
+  }
+}
+.terms-alert, .privacy-alert {
+  --max-height: 80%;
+  --min-width: 300px;
+  
+  .alert-message {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 12px;
+    
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2e7d32;
+      margin: 16px 0 8px 0;
+    }
+    
+    h3:first-of-type {
+      margin-top: 0;
+    }
+    
+    p {
+      margin: 0 0 12px 0;
+      line-height: 1.4;
+    }
+    
+    ul {
+      margin: 8px 0 12px 20px;
+      padding: 0;
+    }
+    
+    li {
+      margin-bottom: 4px;
+    }
+    
+    strong {
+      color: #2e7d32;
+    }
+  }
+  
+  .alert-button-group {
+    justify-content: center;
+    
+    .alert-button {
+      color: #2e7d32;
+      font-weight: 600;
+      font-size: 16px;
+    }
   }
 }

@@ -22,15 +22,24 @@
         <p>{{ welcomeMessage }}</p>
         <span class="message-time">{{ currentTime | date:'HH:mm' }}</span>
       </div>
+      <button class="copy-btn" (click)="copyToClipboard(welcomeMessage)" title="Copier ce message">
+        <ion-icon name="copy-outline"></ion-icon>
+        <span class="copy-tooltip">Copier</span>
+      </button>
     </div>
 
-    <!-- Messages dynamiques -->
-    <div *ngFor="let message of messages" 
+    <!-- Messages dynamiques (questions et réponses) -->
+    <div *ngFor="let message of messages; let i = index" 
          [class]="message.sender === 'user' ? 'message user-message' : 'message bot-message'">
       <div class="message-content">
         <p>{{ message.text }}</p>
-        <span class="message-time">{{ message.timestamp | date:'dd-MM-yyyy HH:mm' }}</span>
+        <span class="message-time">{{ message.timestamp | date:'HH:mm' }}</span>
       </div>
+      <button class="copy-btn" (click)="copyToClipboard(message.text)" 
+              [title]="'Copier ' + (message.sender === 'user' ? 'la question' : 'la réponse')">
+        <ion-icon name="copy-outline"></ion-icon>
+        <span class="copy-tooltip">Copier</span>
+      </button>
     </div>
 
     <!-- Typing indicator -->

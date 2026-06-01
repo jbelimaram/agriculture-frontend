@@ -1,40 +1,48 @@
 <!-- src/app/pages/accueil/accueil.page.html -->
-<ion-header>
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <div class="header-left">
-      <span class="logo-text">Agri<span class="accent">Tunisie</span></span>
-      <div class="language-selector">
-        <ion-button fill="clear" size="small" class="lang-btn" 
-                    [class.active]="getCurrentLang() === 'fr'" 
-                    (click)="changeLanguage('fr')">
-          FR
+    <div class="header-container">
+      <!-- Partie gauche : Logo + Langue -->
+      <div class="header-left">
+        <span class="logo-text">Agri<span class="accent">Tunisie</span></span>
+        <div class="language-selector">
+          <button class="lang-btn" [class.active]="getCurrentLang() === 'fr'" (click)="changeLanguage('fr')">français </button>
+          <span class="lang-separator">|</span>
+          <button class="lang-btn" [class.active]="getCurrentLang() === 'ar'" (click)="changeLanguage('ar')">عربي</button>
+        </div>
+      </div>
+
+      <!-- Partie droite : Boutons d'action -->
+      <div class="header-actions">
+        <ion-button routerLink="/login" class="login-btn">
+          <ion-icon name="log-in" slot="start"></ion-icon>
+          <span>{{ 'COMMON.LOGIN' | translate }}</span>
         </ion-button>
-        <span class="lang-separator">|</span>
-        <ion-button fill="clear" size="small" class="lang-btn" 
-                    [class.active]="getCurrentLang() === 'ar'" 
-                    (click)="changeLanguage('ar')">
-          AR
+        <ion-button routerLink="/register" class="register-btn">
+          <ion-icon name="person-add" slot="start"></ion-icon>
+          <span>{{ 'COMMON.REGISTER' | translate }}</span>
+        </ion-button>
+      </div>
+
+      <!-- Menu burger (mobile) -->
+      <div class="mobile-menu-btn">
+        <ion-button (click)="toggleMobileMenu()" fill="clear">
+          <ion-icon name="menu-outline" slot="icon-only"></ion-icon>
         </ion-button>
       </div>
     </div>
-    <ion-buttons slot="end">
-      <ion-button routerLink="/demo" fill="clear">
-        <ion-icon name="play-circle" slot="start"></ion-icon>
-        {{ 'COMMON.DEMO' | translate }}
-      </ion-button>
-      <ion-button routerLink="/login" color="primary" class="login-btn">
-        <ion-icon name="log-in" slot="start"></ion-icon>
-        {{ 'COMMON.LOGIN' | translate }}
-      </ion-button>
-      <ion-button routerLink="/register" color="primary" class="register-btn">
-        <ion-icon name="person-add" slot="start"></ion-icon>
-        {{ 'COMMON.REGISTER' | translate }}
-      </ion-button>
-    </ion-buttons>
   </ion-toolbar>
+
+  <!-- Menu mobile déroulant -->
+  <div class="mobile-menu" [class.open]="mobileMenuOpen">
+    <a routerLink="/demo" (click)="closeMobileMenu()">{{ 'COMMON.DEMO' | translate }}</a>
+    <a routerLink="/login" (click)="closeMobileMenu()">{{ 'COMMON.LOGIN' | translate }}</a>
+    <a routerLink="/register" (click)="closeMobileMenu()">{{ 'COMMON.REGISTER' | translate }}</a>
+  </div>
 </ion-header>
 
-<ion-content>
+<ion-content class="ion-padding">
+  <!-- Hero Section -->
   <div class="hero-section">
     <div class="hero-content">
       <h1 [innerHTML]="'HERO.TITLE' | translate"></h1>
@@ -44,65 +52,79 @@
           <ion-icon name="rocket" slot="start"></ion-icon>
           {{ 'COMMON.TRY_DEMO' | translate }}
         </ion-button>
-        <ion-button routerLink="/register" size="large" fill="outline" class="register-btn">
+        <ion-button routerLink="/register" size="large" fill="outline" class="register-hero-btn">
           <ion-icon name="person-add" slot="start"></ion-icon>
           {{ 'COMMON.REGISTER' | translate }}
         </ion-button>
       </div>
     </div>
-    <div class="floating-elements">
-      <div class="float-card card-1">
-        <ion-icon name="water"></ion-icon>
-        <div>
-          <strong>{{ 'HERO.SOIL_MOISTURE' | translate }}</strong>
-          <span>68%</span>
-        </div>
-      </div>
-      <div class="float-card card-2">
-        <ion-icon name="thermometer"></ion-icon>
-        <div>
-          <strong>{{ 'HERO.TEMPERATURE' | translate }}</strong>
-          <span>24°C</span>
-        </div>
-      </div>
-      <div class="float-card card-3">
-        <ion-icon name="leaf"></ion-icon>
-        <div>
-          <strong>{{ 'HERO.PLANT_HEALTH' | translate }}</strong>
-          <span>98%</span>
-        </div>
-      </div>
+    <!-- ... existing code ... -->
+<div class="floating-elements">
+  <!-- carte existante : humidité -->
+  <div class="float-card card-1">
+    <ion-icon name="water"></ion-icon>
+    <div>
+      <strong>{{ 'HERO.SOIL_MOISTURE' | translate }}</strong>
+      <span>68%</span>
     </div>
   </div>
+  <!-- carte existante : température -->
+  <div class="float-card card-2">
+    <ion-icon name="thermometer"></ion-icon>
+    <div>
+      <strong>{{ 'HERO.TEMPERATURE' | translate }}</strong>
+      <span>24°C</span>
+    </div>
+  </div>
+  <!-- carte existante : santé des plantes -->
+  <div class="float-card card-3">
+    <ion-icon name="leaf"></ion-icon>
+    <div>
+      <strong>{{ 'HERO.PLANT_HEALTH' | translate }}</strong>
+      <span>98%</span>
+    </div>
+  </div>
+  <!-- NOUVELLE CARTE : luminosité -->
+  <div class="float-card card-4">
+    <ion-icon name="sunny"></ion-icon>
+    <div>
+      <strong>{{ 'HERO.LUMINOSITY' | translate }}</strong>
+      <span>1240 lux</span>
+    </div>
+  </div>
+</div>
+<!-- ... rest of the file unchanged ... -->
+  </div>
 
+  <!-- Section Fonctionnalités -->
   <div class="section-title">
     <h2>{{ 'FEATURES.TITLE' | translate }}</h2>
     <p>{{ 'FEATURES.SUBTITLE' | translate }}</p>
   </div>
   <div class="why-grid">
-    <div class="why-card">
-      <div class="card-icon" style="background: #2E7D32">
+    <div class="why-card" data-aos="fade-up">
+      <div class="card-icon">
         <ion-icon name="leaf"></ion-icon>
       </div>
       <h3>{{ 'FEATURES.PRECISION.TITLE' | translate }}</h3>
       <p>{{ 'FEATURES.PRECISION.DESC' | translate }}</p>
     </div>
-    <div class="why-card">
-      <div class="card-icon" style="background: #2E7D32">
+    <div class="why-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="card-icon">
         <ion-icon name="water"></ion-icon>
       </div>
       <h3>{{ 'FEATURES.WATER.TITLE' | translate }}</h3>
       <p>{{ 'FEATURES.WATER.DESC' | translate }}</p>
     </div>
-    <div class="why-card">
-      <div class="card-icon" style="background: #2E7D32">
+    <div class="why-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="card-icon">
         <ion-icon name="trending-up"></ion-icon>
       </div>
       <h3>{{ 'FEATURES.YIELD.TITLE' | translate }}</h3>
       <p>{{ 'FEATURES.YIELD.DESC' | translate }}</p>
     </div>
-    <div class="why-card">
-      <div class="card-icon" style="background: #2E7D32">
+    <div class="why-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="card-icon">
         <ion-icon name="bug"></ion-icon>
       </div>
       <h3>{{ 'FEATURES.DISEASE.TITLE' | translate }}</h3>
@@ -110,34 +132,35 @@
     </div>
   </div>
 
+  <!-- Section Avantages -->
   <div class="section-title">
     <h2>{{ 'ADVANTAGES.TITLE' | translate }}</h2>
     <p>{{ 'ADVANTAGES.SUBTITLE' | translate }}</p>
   </div>
   <div class="advantages-grid">
-    <div class="advantage-item">
-      <ion-icon name="checkmark-circle" style="color: #2E7D32"></ion-icon>
+    <div class="advantage-item" data-aos="fade-right">
+      <ion-icon name="checkmark-circle"></ion-icon>
       <div>
         <h4>{{ 'ADVANTAGES.TURNKEY.TITLE' | translate }}</h4>
         <p>{{ 'ADVANTAGES.TURNKEY.DESC' | translate }}</p>
       </div>
     </div>
-    <div class="advantage-item">
-      <ion-icon name="checkmark-circle" style="color: #2E7D32"></ion-icon>
+    <div class="advantage-item" data-aos="fade-left">
+      <ion-icon name="checkmark-circle"></ion-icon>
       <div>
         <h4>{{ 'ADVANTAGES.SUPPORT.TITLE' | translate }}</h4>
         <p>{{ 'ADVANTAGES.SUPPORT.DESC' | translate }}</p>
       </div>
     </div>
-    <div class="advantage-item">
-      <ion-icon name="checkmark-circle" style="color: #2E7D32"></ion-icon>
+    <div class="advantage-item" data-aos="fade-right">
+      <ion-icon name="checkmark-circle"></ion-icon>
       <div>
         <h4>{{ 'ADVANTAGES.TRAINING.TITLE' | translate }}</h4>
         <p>{{ 'ADVANTAGES.TRAINING.DESC' | translate }}</p>
       </div>
     </div>
-    <div class="advantage-item">
-      <ion-icon name="checkmark-circle" style="color: #2E7D32"></ion-icon>
+    <div class="advantage-item" data-aos="fade-left">
+      <ion-icon name="checkmark-circle"></ion-icon>
       <div>
         <h4>{{ 'ADVANTAGES.UPDATES.TITLE' | translate }}</h4>
         <p>{{ 'ADVANTAGES.UPDATES.DESC' | translate }}</p>
@@ -145,7 +168,8 @@
     </div>
   </div>
 
-  <div class="cta-section">
+  <!-- CTA Section -->
+  <div class="cta-section" data-aos="zoom-in">
     <h2>{{ 'CTA.TITLE' | translate }}</h2>
     <p>{{ 'CTA.SUBTITLE' | translate }}</p>
     <div class="cta-buttons">
@@ -160,5 +184,6 @@
     </div>
   </div>
 
+  <!-- Footer -->
   <app-footer></app-footer>
 </ion-content>

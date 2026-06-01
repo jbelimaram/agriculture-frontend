@@ -1,193 +1,260 @@
-<!-- src/app/pages/irrigation/irrigation.page.html -->
 <div class="page-wrapper">
-  <!-- HEADER COMPOSANT -->
-  <app-header></app-header>
+  <!-- HEADER (identique au dashboard) -->
+  <header class="content-header">
+    <div class="welcome-section">
+      <button class="menu-btn" (click)="toggleNavDrawer()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div>
+        <h1>{{ 'IRRIGATION.TITLE' | translate }}</h1>
+      </div>
+    </div>
+  </header>
 
+  <!-- DRAWER DE NAVIGATION (identique au dashboard) -->
+  <div class="nav-overlay" [class.open]="navDrawerOpen" (click)="closeNavDrawer()"></div>
+  <div class="nav-drawer" [class.open]="navDrawerOpen">
+    <div class="drawer-header">
+      <div class="logo-title">
+        <img src="assets/photos/logo.png" alt="AgriTunisie" class="sidebar-logo">
+        <h2>Agri<span class="tunisie">Tunisie</span></h2>
+      </div>
+      <button class="close-drawer" (click)="closeNavDrawer()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="drawer-content">
+      <div class="language-selector-drawer">
+        <button class="lang-btn" [class.active]="currentLang === 'fr'" (click)="changeLanguage('fr')">français </button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" [class.active]="currentLang === 'ar'" (click)="changeLanguage('ar')">عربي</button>
+      </div>
+
+      <!-- Informations utilisateur -->
+      <div class="farm-info-card">
+        <h3><i class="fas fa-user"></i> {{ 'DASHBOARD.USER.INFO' | translate }}</h3>
+        <div class="farm-details">
+          <div class="farm-item">
+            <span class="label">{{ 'DASHBOARD.USER.NAME' | translate }} :</span>
+            <span class="value">{{ displayName }}</span>
+          </div>
+          <div class="farm-item" *ngIf="userEmail">
+            <span class="label">Email :</span>
+            <span class="value">{{ userEmail }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <a [routerLink]="['/dashboard']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-home"></i> {{ 'DASHBOARD.NAV.DASHBOARD' | translate }}
+        </a>
+        <a [routerLink]="['/irrigation']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-tint"></i> {{ 'DASHBOARD.NAV.IRRIGATION' | translate }}
+        </a>
+        <a [routerLink]="['/diseases']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-bug"></i> {{ 'DASHBOARD.NAV.PLANT_HEALTH' | translate }}
+        </a>
+        <a [routerLink]="['/rendement']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-chart-bar"></i> {{ 'DASHBOARD.NAV.YIELD_PREDICTION' | translate }}
+        </a>
+        <a [routerLink]="['/history']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-history"></i> {{ 'DASHBOARD.NAV.HISTORY' | translate }}
+        </a>
+        <a [routerLink]="['/forum']" routerLinkActive="active" class="nav-item" (click)="closeNavDrawer()">
+          <i class="fas fa-comments"></i> {{ 'DASHBOARD.NAV.FORUM' | translate }}
+        </a>
+        <a *ngIf="isAdmin" [routerLink]="['/admin']" routerLinkActive="active" class="nav-item admin-link" (click)="closeNavDrawer()">
+          <i class="fas fa-crown"></i> Administration
+        </a>
+      </nav>
+
+      <!-- Déconnexion -->
+      <div class="sidebar-footer">
+        <button class="logout-btn" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i> {{ 'DASHBOARD.LOGOUT' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER NOTIFICATIONS -->
+  <div class="notifications-overlay" [class.open]="notificationsPanelOpen" (click)="closeNotificationsPanel()"></div>
+  <div class="notifications-drawer" [class.open]="notificationsPanelOpen">
+    <div class="drawer-header">
+      <h3><i class="fas fa-bell"></i> Notifications</h3>
+      <button class="close-drawer" (click)="closeNotificationsPanel()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-actions" *ngIf="notifications.length > 0">
+      <button class="mark-all-btn" (click)="markAllNotificationsAsRead()"><i class="fas fa-check-double"></i> Tout marquer comme lu</button>
+    </div>
+    <div class="drawer-content">
+      <div class="notifications-empty" *ngIf="notifications.length === 0"><i class="fas fa-check-circle"></i><p>Aucune notification</p></div>
+      <div class="notifications-list" *ngIf="notifications.length > 0">
+        <div class="notification-item" *ngFor="let notif of notifications" [class.unread]="!notif.read">
+          <i class="fas" [ngClass]="notif.icon"></i>
+          <div class="notification-content">
+            <div class="notification-header"><strong>{{ notif.title }}</strong><span class="notification-time">{{ notif.created_at | date:'dd/MM/yyyy HH:mm' }}</span></div>
+            <p>{{ notif.message }}</p>
+          </div>
+          <button *ngIf="!notif.read" class="mark-read-btn" (click)="markNotificationAsRead(notif.id); $event.stopPropagation()"><i class="fas fa-check"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENU PRINCIPAL DE L'IRRIGATION (inchangé) -->
   <div class="irrigation-container">
-    
     <!-- SECTION HAUT (parcelle + météo) -->
     <div class="top-section">
-      <!-- Carte de sélection de parcelle - COMPLÈTEMENT VIDÉE -->
       <div class="parcelle-selector-card">
         <h3><i class="fas fa-map"></i> {{ 'IRRIGATION.PARCELLE.TITLE' | translate }}</h3>
-        
         <div class="selector-container">
           <label for="parcelle-select">{{ 'IRRIGATION.PARCELLE.SELECT' | translate }} :</label>
-          <select id="parcelle-select" 
-                  [(ngModel)]="selectedParcelle" 
-                  (change)="onParcelleChange()"
-                  class="parcelle-dropdown">
-            <!-- AUCUNE OPTION DE PARCELLE - complètement vide -->
-            <option value="" disabled selected>
-              {{ 'IRRIGATION.PARCELLE.NO_PLOTS' | translate }}
-            </option>
+          <select id="parcelle-select" [(ngModel)]="selectedParcelle" (change)="onParcelleChange()" class="parcelle-dropdown">
+            <option *ngIf="parcelles.length === 0" value="" disabled selected>{{ 'IRRIGATION.PARCELLE.NO_PLOTS' | translate }}</option>
+            <option *ngFor="let parcelle of parcelles" [ngValue]="parcelle">{{ parcelle.name }} ({{ parcelle.cropName }})</option>
           </select>
         </div>
-        
-        <!-- AUCUNE INFORMATION DE PARCELLE -->
       </div>
-
-      <!-- Carte météo -->
-      <div class="weather-card" *ngIf="weatherData; else weatherLoading">
-        <div class="weather-current">
-          <div class="weather-main">
-            <img [src]="'https://openweathermap.org/img/wn/' + weatherData.icon + '@2x.png'" 
-                 [alt]="weatherData.description">
-            <div>
-              <div class="weather-temp">{{weatherData.temp}}°C</div>
-              <div class="weather-desc">{{weatherData.description}}</div>
-            </div>
-          </div>
-          <div class="weather-location">
-            <i class="fas fa-map-marker-alt"></i> {{weatherData.city}}
-          </div>
-          <div class="weather-details">
-            <div class="weather-detail">
-              <i class="fas fa-droplet"></i>
-              <span>{{weatherData.humidity}}%</span>
-            </div>
-            <div class="weather-detail">
-              <i class="fas fa-wind"></i>
-              <span>{{weatherData.wind}} km/h</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PRÉVISIONS 5 JOURS - CORRIGÉ -->
-        <div class="weather-forecast" *ngIf="forecastData">
-          <h4>{{ 'IRRIGATION.WEATHER.FORECAST' | translate }}</h4>
-          <div class="forecast-grid">
-            <div *ngFor="let day of forecastData" class="forecast-day">
-              <div class="forecast-date">{{ getTranslatedDay(day.date) }}</div>
-              <img [src]="'https://openweathermap.org/img/wn/' + day.icon + '.png'" [alt]="day.description">
-              <div class="forecast-temp">{{day.temp}}°</div>
-            </div>
-          </div>
+       <div class="weather-card" *ngIf="weatherData; else weatherLoading">
+    <div class="weather-current">
+      <div class="weather-main">
+        <img [src]="'https://openweathermap.org/img/wn/' + weatherData.icon + '@2x.png'"
+             [alt]="weatherData.description">
+        <div>
+          <div class="weather-temp">{{weatherData.temp}}°C</div>
+          <div class="weather-desc">{{weatherData.description}}</div>
         </div>
       </div>
-      <ng-template #weatherLoading>
-        <div class="weather-card loading">
-          <i class="fas fa-spinner fa-spin"></i> {{ 'IRRIGATION.WEATHER.LOADING' | translate }}
+      <div class="weather-location">
+        <i class="fas fa-map-marker-alt"></i> {{weatherData.city}}
+      </div>
+      <div class="weather-details">
+        <div class="weather-detail">
+          <i class="fas fa-droplet"></i>
+          <span>{{weatherData.humidity}}%</span>
         </div>
-      </ng-template>
+        <div class="weather-detail">
+          <i class="fas fa-wind"></i>
+          <span>{{weatherData.wind}} km/h</span>
+        </div>
+      </div>
     </div>
 
-    <!-- SECTION DÉCISION IA - CORRIGÉE SANS [object Object] -->
+    <div class="weather-forecast" *ngIf="forecastData">
+      <h4>{{ 'IRRIGATION.WEATHER.FORECAST' | translate }}</h4>
+      <div class="forecast-grid">
+        <div *ngFor="let day of forecastData" class="forecast-day">
+          <div class="forecast-date">{{ getTranslatedDay(day.date) }}</div>
+          <img [src]="'https://openweathermap.org/img/wn/' + day.icon + '.png'" [alt]="day.description">
+          <div class="forecast-temp">{{day.temp}}°</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-template #weatherLoading>
+    <div class="weather-card loading">
+      <i class="fas fa-spinner fa-spin"></i> {{ 'IRRIGATION.WEATHER.LOADING' | translate }}
+    </div>
+  </ng-template>
+</div>
+
+    <!-- SECTION DÉCISION IA -->
     <div class="ai-decision-section">
       <div class="ai-decision-card">
         <div class="ai-header">
           <h2><i class="fas fa-brain"></i> {{ 'IRRIGATION.AI.TITLE' | translate }}</h2>
-          <span class="ai-timestamp" *ngIf="lastDecisionTime">
-            {{ 'IRRIGATION.AI.LAST_DECISION' | translate }}: {{lastDecisionTime | date:'HH:mm'}}
-          </span>
+          <span class="ai-timestamp" *ngIf="lastDecisionTime">{{ 'IRRIGATION.AI.LAST_DECISION' | translate }}: {{lastDecisionTime | date:'HH:mm'}}</span>
         </div>
-        
         <div class="ai-status-main">
           <div class="ai-state-indicator" [ngClass]="{'ai-on': irrigationDecision === true, 'ai-off': irrigationDecision === false}">
-            <div class="ai-state-icon">
-              <i class="fas" [ngClass]="irrigationDecision === true ? 'fa-toggle-on' : 'fa-toggle-off'"></i>
-            </div>
+            <div class="ai-state-icon"><i class="fas" [ngClass]="irrigationDecision === true ? 'fa-toggle-on' : 'fa-toggle-off'"></i></div>
             <div class="ai-state-text">
               <h3>{{ getIrrigationStateText() }}</h3>
-              <p class="ai-confidence" *ngIf="aiConfidence !== null">
-                <i class="fas fa-chart-line"></i> {{ 'IRRIGATION.AI.CONFIDENCE' | translate }}: {{aiConfidence}}%
-              </p>
+              <p class="ai-confidence" *ngIf="aiConfidence !== null"><i class="fas fa-chart-line"></i> {{ 'IRRIGATION.AI.CONFIDENCE' | translate }}: {{aiConfidence}}%</p>
             </div>
           </div>
-          
           <div class="ai-explanation-box">
             <h4><i class="fas fa-info-circle"></i> {{ 'IRRIGATION.AI.EXPLANATION' | translate }}</h4>
             <p>{{ getDecisionExplanation() }}</p>
           </div>
         </div>
-        
         <div class="ai-factors">
           <h4><i class="fas fa-calculator"></i> {{ 'IRRIGATION.AI.FACTORS' | translate }}</h4>
           <div class="factors-grid">
-            <div class="factor">
-              <span class="factor-label">{{ 'IRRIGATION.SENSORS.SOIL_MOISTURE' | translate }}</span>
-              <span class="factor-value">--</span>
-            </div>
-            <div class="factor">
-              <span class="factor-label">{{ 'IRRIGATION.SENSORS.TEMPERATURE' | translate }}</span>
-              <span class="factor-value">--</span>
-            </div>
-            <div class="factor">
-              <span class="factor-label">{{ 'IRRIGATION.SENSORS.AIR_HUMIDITY' | translate }}</span>
-              <span class="factor-value">--</span>
-            </div>
+            <div class="factor"><span class="factor-label">{{ 'IRRIGATION.SENSORS.SOIL_MOISTURE' | translate }}</span><span class="factor-value">{{ soilMoistureValue !== null ? soilMoistureValue + '%' : '--' }}</span></div>
+            <div class="factor"><span class="factor-label">{{ 'IRRIGATION.SENSORS.TEMPERATURE' | translate }}</span><span class="factor-value">{{ temperatureValue !== null ? temperatureValue + '°C' : '--' }}</span></div>
+            <div class="factor"><span class="factor-label">{{ 'IRRIGATION.SENSORS.AIR_HUMIDITY' | translate }}</span><span class="factor-value">{{ airHumidityValue !== null ? airHumidityValue + '%' : '--' }}</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Grille des capteurs - SANS AUCUNE DONNÉE -->
-    <div class="sensors-section">
-      <h2><i class="fas fa-microchip"></i> {{ 'IRRIGATION.SENSORS.TITLE' | translate }}</h2>
-      <div class="sensors-grid">
-        
-        <div class="card">
-          <div class="card-header">
-            <h3><i class="fas fa-tint"></i> {{ 'IRRIGATION.SENSORS.SOIL_MOISTURE' | translate }}</h3>
-            <!-- AUCUNE VALEUR AFFICHÉE -->
-          </div>
-          <div class="chart-container">
-            <canvas #soilMoistureChart></canvas>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3><i class="fas fa-thermometer-half"></i> {{ 'IRRIGATION.SENSORS.TEMPERATURE' | translate }}</h3>
-            <!-- AUCUNE VALEUR AFFICHÉE -->
-          </div>
-          <div class="chart-container">
-            <canvas #temperatureChart></canvas>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3><i class="fas fa-cloud"></i> {{ 'IRRIGATION.SENSORS.AIR_HUMIDITY' | translate }}</h3>
-            <!-- AUCUNE VALEUR AFFICHÉE -->
-          </div>
-          <div class="chart-container">
-            <canvas #airHumidityChart></canvas>
-          </div>
-        </div>
+    <!-- Grille des capteurs -->
+    <!-- Dans la section sensors-grid, ajouter la carte luminosité -->
+<div class="sensors-section">
+  <h2><i class="fas fa-microchip"></i> {{ 'IRRIGATION.SENSORS.TITLE' | translate }}</h2>
+  <div class="sensors-grid">
+    <!-- Humidité du sol -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-tint"></i> {{ 'IRRIGATION.SENSORS.SOIL_MOISTURE' | translate }}</h3>
       </div>
+      <div class="chart-container">
+        <canvas #soilMoistureChart></canvas>
+      </div>
+      <div class="current-value">{{ soilMoistureValue }} %</div>
     </div>
+
+    <!-- Température -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-temperature-high"></i> {{ 'IRRIGATION.SENSORS.TEMPERATURE' | translate }}</h3>
+      </div>
+      <div class="chart-container">
+        <canvas #temperatureChart></canvas>
+      </div>
+      <div class="current-value">{{ temperatureValue }} °C</div>
+    </div>
+
+    <!-- Humidité de l'air -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-wind"></i> {{ 'IRRIGATION.SENSORS.AIR_HUMIDITY' | translate }}</h3>
+      </div>
+      <div class="chart-container">
+        <canvas #airHumidityChart></canvas>
+      </div>
+      <div class="current-value">{{ airHumidityValue }} %</div>
+    </div>
+
+    <!-- NOUVEAU : Luminosité -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-sun"></i> {{ 'IRRIGATION.SENSORS.LIGHT_INTENSITY' | translate }}</h3>
+      </div>
+      <div class="chart-container">
+        <canvas #lightIntensityChart></canvas>
+      </div>
+      <div class="current-value">{{ lightIntensityValue }} lx</div>
+    </div>
+  </div>
+</div>
 
     <!-- Section alertes -->
     <div class="alerts-section">
       <h2><i class="fas fa-exclamation-triangle"></i> {{ 'IRRIGATION.ALERTS.TITLE' | translate }}</h2>
       <div class="alerts-container">
         <div *ngFor="let alert of alerts" class="alert" [ngClass]="'alert-' + alert.priority">
-          <div class="alert-icon">
-            <i class="fas" [ngClass]="getAlertIcon(alert.priority)"></i>
-          </div>
-          <div class="alert-content">
-            <div class="alert-title">{{alert.title}}</div>
-            <div class="alert-message">{{alert.message}}</div>
-            <div class="alert-time">{{alert.timestamp | date:'HH:mm'}}</div>
-          </div>
+          <div class="alert-icon"><i class="fas" [ngClass]="getAlertIcon(alert.priority)"></i></div>
+          <div class="alert-content"><div class="alert-title">{{alert.title}}</div><div class="alert-message">{{alert.message}}</div><div class="alert-time">{{alert.timestamp | date:'HH:mm'}}</div></div>
         </div>
-        <div *ngIf="alerts.length === 0" class="no-alerts">
-          <i class="fas fa-check-circle"></i>
-          <p>{{ 'IRRIGATION.ALERTS.NO_ALERTS' | translate }}</p>
-        </div>
+        <div *ngIf="alerts.length === 0" class="no-alerts"><i class="fas fa-check-circle"></i><p>{{ 'IRRIGATION.ALERTS.NO_ALERTS' | translate }}</p></div>
       </div>
     </div>
-
   </div>
-
-  <!-- FOOTER COMPOSANT -->
   <app-footer></app-footer>
-
-  <!-- CHATBOT MODAL -->
-  <app-chatbot-modal 
-    [isOpen]="chatbotOpen"
-    [page]="'irrigation'"
-    (closeModal)="onChatbotClose()">
-  </app-chatbot-modal>
+  <app-chatbot-modal [isOpen]="chatbotOpen" [page]="'irrigation'" (closeModal)="onChatbotClose()"></app-chatbot-modal>
 </div>

@@ -2,54 +2,44 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, firstValueFrom } from 'rxjs';
-
+import { environment } from '../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://127.0.0.1:8000';
-
+  private apiUrl = environment.apiUrl;   // instead of 'http://127.0.0.1:8000'
   constructor(
     private http: HttpClient,
     private router: Router
   ) {}
 
-  /**
-   * Vérifie si un utilisateur existe déjà
-   */
   checkUserExists(email: string): Observable<boolean> {
     return this.http.get<boolean>(`${this.apiUrl}/check-user-exists`, { params: { email } });
   }
 
-  /**
-   * Vérifie si un email est disponible (pour l'inscription)
-   */
   checkEmail(email: string): Observable<{available: boolean}> {
     return this.http.get<{available: boolean}>(`${this.apiUrl}/check-email`, { params: { email } });
   }
 
-  /**
-   * Gère le token JWT reçu de Google ou autre OAuth
-   */
   handleToken(token: string): any {
     try {
-      // Décoder le token JWT
       const payload = JSON.parse(atob(token.split('.')[1]));
       console.log('✅ Token décodé:', payload);
       
-      // Construire l'objet utilisateur (format unifié)
       const user = {
         email: payload.email || payload.sub,
         username: payload.username || payload.email?.split('@')[0] || 'Utilisateur',
         hasFarm: payload.hasFarm === true,
-        role: payload.role || 'agriculteur'  // Rôle depuis le token
+        role: payload.role || 'agriculteur',
+        hasPassword: payload.has_password === true   // ← new
       };
       
-      // Stocker dans sessionStorage
       sessionStorage.setItem('current_user', JSON.stringify(user));
       sessionStorage.setItem('current_user_email', user.email);
       sessionStorage.setItem('farm_configured', user.hasFarm ? 'true' : 'false');
       sessionStorage.setItem('user_role', user.role);
+      sessionStorage.setItem('has_password', user.hasPassword ? 'true' : 'false');
+      sessionStorage.setItem('jwt_token', token);
       
       console.log('✅ Utilisateur stocké dans sessionStorage:', user);
       return user;
@@ -59,57 +49,70 @@ export class AuthService {
     }
   }
 
-  /**
-   * Login avec email/password
-   */
   async login(email: string, password: string): Promise<any> {
-    try {
-      const response: any = await firstValueFrom(
-        this.http.post(`${this.apiUrl}/login`, { email, password })
-      );
-      
-      if (!response.email || !response.username) {
-        throw new Error('Réponse invalide du serveur');
-      }
+  try {
+    const response: any = await firstValueFrom(
+      this.http.post(`${this.apiUrl}/login`, { email, password })
+    );
+    
+    if (!response.email || !response.username) {
+      throw new Error('Réponse invalide du serveur');
+    }
 
-      const user = {
-        email: response.email,
-        username: response.username,
-        hasFarm: response.hasFarm === true,
-        role: response.role || 'agriculteur'  // Rôle depuis la réponse
-      };
+    // Save token if present
+    if (response.token) {
+      sessionStorage.setItem('jwt_token', response.token);
+    }
 
-      // Stockage en sessionStorage
+    const user = {
+      email: response.email,
+      username: response.username,
+      hasFarm: response.hasFarm === true,
+      role: response.role || 'agriculteur',
+      hasPassword: true   // Email users always have a password
+    };
+
+    sessionStorage.setItem('current_user', JSON.stringify(user));
+    sessionStorage.setItem('current_user_email', email);
+    sessionStorage.setItem('farm_configured', user.hasFarm ? 'true' : 'false');
+    sessionStorage.setItem('user_role', user.role);
+    sessionStorage.setItem('has_password', 'true');
+
+    return user;
+  } catch (error) {
+    console.error('Erreur login:', error);
+    throw error;
+  }
+}
+  
+  setCurrentUser(user: any): void {
+    if (user) {
       sessionStorage.setItem('current_user', JSON.stringify(user));
-      sessionStorage.setItem('current_user_email', email);
+      sessionStorage.setItem('current_user_email', user.email);
       sessionStorage.setItem('farm_configured', user.hasFarm ? 'true' : 'false');
-      sessionStorage.setItem('user_role', user.role);
-
-      return user;
-    } catch (error) {
-      console.error('Erreur login:', error);
-      throw error;
+      sessionStorage.setItem('user_role', user.role || 'agriculteur');
+      sessionStorage.setItem('has_password', user.hasPassword ? 'true' : 'false');
     }
   }
 
-  /**
-   * Vérifie si l'utilisateur est authentifié
-   */
+  getCurrentUserEmail(): string | null {
+    return sessionStorage.getItem('current_user_email');
+  }
+
   isAuthenticated(): boolean {
     return !!sessionStorage.getItem('current_user');
   }
 
-  /**
-   * Récupère l'utilisateur courant
-   */
   getCurrentUser(): any {
     const userStr = sessionStorage.getItem('current_user');
     if (userStr) {
       try {
         const user = JSON.parse(userStr);
-        // Si le rôle manque (ancienne session), on le récupère du stockage séparé
         if (!user.role) {
           user.role = sessionStorage.getItem('user_role') || 'agriculteur';
+        }
+        if (user.hasPassword === undefined) {
+          user.hasPassword = sessionStorage.getItem('has_password') === 'true';
         }
         return user;
       } catch (e) {
@@ -119,53 +122,38 @@ export class AuthService {
     return null;
   }
 
-  /**
-   * Récupère le rôle de l'utilisateur
-   */
   getUserRole(): string | null {
     return sessionStorage.getItem('user_role');
   }
 
-  /**
-   * Vérifie si l'utilisateur est un administrateur
-   */
+  getToken(): string | null {
+    return sessionStorage.getItem('jwt_token');
+  }
+
   isAdmin(): boolean {
     const role = this.getUserRole();
     return role === 'admin';
   }
 
-  /**
-   * Vérifie si l'utilisateur est un agriculteur
-   */
   isFarmer(): boolean {
     const role = this.getUserRole();
     return role === 'agriculteur';
   }
 
-  /**
-   * Vérifie si l'utilisateur a une ferme configurée
-   */
   hasFarm(): boolean {
     const farmConfigured = sessionStorage.getItem('farm_configured');
     if (farmConfigured) {
       return farmConfigured === 'true';
     }
-    
     const user = this.getCurrentUser();
     return user?.hasFarm === true;
   }
 
-  /**
-   * Déconnexion
-   */
   logout(): void {
     sessionStorage.clear();
     this.router.navigate(['/accueil']);
   }
 
-  /**
-   * Validation d'email
-   */
   validateEmail(email: string): boolean {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(email);
